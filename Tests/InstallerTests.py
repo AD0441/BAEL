@@ -37,7 +37,8 @@ class InstallerTests(unittest.TestCase):
         app = self.root / version / 'Bael.app'
         executable = app / 'Contents/MacOS/Bael'
         executable.parent.mkdir(parents=True)
-        shutil.copy2('/usr/bin/true', executable)
+        shutil.copyfile('/usr/bin/true', executable)
+        executable.chmod(0o755)
         (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({
             'CFBundleIdentifier': installer.IDENTIFIER, 'CFBundleExecutable': 'Bael',
             'CFBundlePackageType': 'APPL', 'CFBundleShortVersionString': version,
