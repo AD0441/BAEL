@@ -3,18 +3,33 @@ import AppKit
 
 @main struct BaelApp: App {
     @AppStorage("language") private var language = "es"
-    @State private var model = AppModel()
+    @State private var model = Self.makeModel()
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    private static func makeModel() -> AppModel {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--capture-ui"), let defaults = UserDefaults(suiteName:"BaelUICapture") {
+            defaults.removePersistentDomain(forName:"BaelUICapture")
+            return AppModel(locations:ProjectLocations(defaults:defaults))
+        }
+        if ProcessInfo.processInfo.arguments.contains(where:{ $0.hasPrefix("--verify-external-project-") }), let defaults = UserDefaults(suiteName:"BaelExternalValidation") {
+            return AppModel(locations:ProjectLocations(defaults:defaults))
+        }
+        #endif
+        return AppModel()
+    }
     var body: some Scene {
         let _ = language
         Window("Bael", id: "workspace") {
             WorkspaceView(model: model)
                 .task {
                     #if DEBUG
-                    if ProcessInfo.processInfo.arguments.contains("--capture-ui") { await UICapture.run(model) }
+                    if ProcessInfo.processInfo.arguments.contains("--verify-external-project-create") { await ExternalProjectCheck.create(model) }
+                    else if ProcessInfo.processInfo.arguments.contains("--verify-external-project-reopen") { await ExternalProjectCheck.reopen(model) }
+                    else if ProcessInfo.processInfo.arguments.contains("--capture-ui") { await UICapture.run(model) }
                     else if ProcessInfo.processInfo.arguments.contains("--ui-fixture") { await model.prepareFixture() }
                     #endif
                 }
+                .onOpenURL { url in if url.pathExtension.lowercased() == "bael" { model.openProject(at:url) } }
                 .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.sessionDidResignActiveNotification)) { _ in model.lock() }
                 .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.screensDidSleepNotification)) { _ in model.lock() }
         }.defaultSize(width: 1280, height: 850)
@@ -29,7 +44,7 @@ import AppKit
             }
             CommandGroup(replacing: .help) { Button(L10n.text("Ayuda de Bael")) { delegate.showHelp() } }
         }
-        Settings { OptionsView().frame(width: 560, height: 640) }
+        Settings { OptionsView(model:model).frame(width: 560, height: 640) }
     }
 }
 final class AppDelegate: NSObject, NSApplicationDelegate {

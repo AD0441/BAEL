@@ -41,9 +41,13 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     var showNewProject = false
     var recoveryKey = ""
     var showRecovery = false
+    var showStoredProjects = false
+    var storedProjects: [ProjectSummary] = []
     var backupKey: String?
     var reviewed = false
     var activeSource: URL?
+    let locations: ProjectLocations
+    init(locations: ProjectLocations = ProjectLocations()) { self.locations = locations }
     let service = Workspace()
     private var task: Task<Void, Never>?
     private var lockedURL: URL?
@@ -72,23 +76,76 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         revision += 1; outputText = nil; outputSheet = nil; reviewed = false; issues = []
     }
     func clearSensitive() {
-        input = ""; rules = []; newValue = ""; workbook = nil; columns = []; selectedSheet = ""; activeSource = nil; recoveryKey = ""; backupKey = nil; invalidate()
+        storedProjects = []; input = ""; rules = []; newValue = ""; workbook = nil; columns = []; selectedSheet = ""; activeSource = nil; recoveryKey = ""; backupKey = nil; invalidate()
+    }
+    private func vaultSaveURL(name: String, directory: URL? = nil) -> URL? {
+        let panel = NSSavePanel(); panel.title = L10n.text("Guardar bóveda del proyecto")
+        panel.allowedContentTypes = [UTType(filenameExtension:"bael") ?? .data]
+        panel.nameFieldStringValue = VaultFileNames.fileName(for:name)
+        panel.directoryURL = directory ?? locations.folder
+        panel.canCreateDirectories = true; panel.isExtensionHidden = false
+        return panel.runModal() == .OK ? panel.url : nil
+    }
+    private func remember(_ url: URL, replacing previous: URL? = nil) {
+        do { try locations.remember(url,name:summary?.name,replacing:previous) }
+        catch { self.error = "La bóveda está guardada, pero no se pudo añadir a Recientes. Puedes abrir su archivo .bael manualmente." }
     }
     func create() {
-        let name = projectName
+        let name = projectName.trimmingCharacters(in:.whitespacesAndNewlines)
+        guard !name.isEmpty, let destination = vaultSaveURL(name:name) else { return }
         run {
-            let summary = try await self.service.create(name: name)
+            let summary = try await self.service.create(name:name,at:destination)
             try Task.checkCancellation(); self.clearSensitive(); self.summary = summary; self.lockedURL = summary.url; self.page = .protect
+            self.remember(summary.url)
             self.showNewProject = false; self.projectName = ""; self.status = "Proyecto creado. Bóveda cifrada y clave guardada en Keychain."
         }
     }
     func openProject() {
-        let panel = NSOpenPanel(); panel.title = L10n.text("Abrir bóveda local"); panel.allowedContentTypes = [UTType(filenameExtension: "bael") ?? .data]; panel.directoryURL = Workspace.directory
+        let panel = NSOpenPanel(); panel.title = L10n.text("Abrir bóveda local"); panel.allowedContentTypes = [UTType(filenameExtension:"bael") ?? .data]; panel.directoryURL = locations.folder
         guard panel.runModal() == .OK, let url = panel.url else { return }
+        openProject(at:url)
+    }
+    func openProject(at url: URL) {
         run {
-            let scope = url.startAccessingSecurityScopedResource(); defer { if scope { url.stopAccessingSecurityScopedResource() } }
             let summary = try await self.service.open(url); try Task.checkCancellation()
-            self.clearSensitive(); self.summary = summary; self.lockedURL = summary.url; self.page = .protect; self.status = "Bóveda abierta."
+            self.clearSensitive(); self.storedProjects = []; self.showStoredProjects = false; self.summary = summary; self.lockedURL = summary.url; self.page = .restore
+            self.remember(summary.url); self.status = "Bóveda abierta. Abre el documento con tokens en Restaurar, o cambia a Proteger para preparar otros datos."
+        }
+    }
+    func openRecent(_ record: RecentVault) {
+        do { openProject(at:try locations.resolve(record)) }
+        catch { self.error = "No se pudo localizar esta bóveda. Usa Abrir bóveda para elegir su ubicación actual." }
+    }
+    func browseStoredProjects() {
+        run {
+            self.storedProjects = await self.service.localProjects()
+            try Task.checkCancellation(); self.showStoredProjects = true
+            self.status = "Proyectos anteriores consultados. Elige uno para abrirlo y cambiar su nombre o ubicación."
+        }
+    }
+    func chooseVaultFolder() {
+        let panel = NSOpenPanel(); panel.title = L10n.text("Elegir carpeta de bóvedas")
+        panel.canChooseFiles = false; panel.canChooseDirectories = true; panel.canCreateDirectories = true
+        panel.directoryURL = locations.folder
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do { try locations.setFolder(url) }
+        catch { self.error = "No se pudo recordar la carpeta. Elígela de nuevo desde Opciones." }
+    }
+    func revealVaultFolder(legacy: Bool = false) {
+        let folder = legacy ? Workspace.directory : locations.folder
+        if folder == Workspace.directory { try? FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true) }
+        NSWorkspace.shared.open(folder)
+    }
+    func revealVault() {
+        guard let url = summary?.url else { return }
+        NSWorkspace.shared.activateFileViewerSelecting([url])
+    }
+    func relocateVault() {
+        guard let current = summary, let destination = vaultSaveURL(name:current.name,directory:current.url.deletingLastPathComponent()) else { return }
+        run {
+            let updated = try await self.service.relocate(to:destination); try Task.checkCancellation()
+            self.summary = updated; self.lockedURL = updated.url; self.remember(updated.url,replacing:current.url)
+            self.status = "Bóveda trasladada. Sus correspondencias y su clave se conservan."
         }
     }
     func unlock() {
@@ -194,7 +251,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         }
     }
     func backup() {
-        let panel = NSSavePanel(); panel.nameFieldStringValue = L10n.text("Bael-respaldo.baelbackup"); panel.allowedContentTypes = [UTType(filenameExtension: "baelbackup") ?? .data]
+        let panel = NSSavePanel(); panel.directoryURL = locations.folder; panel.nameFieldStringValue = summary.map { String(VaultFileNames.fileName(for:$0.name).dropLast(5)) + ".baelbackup" } ?? L10n.text("Bael-respaldo.baelbackup"); panel.allowedContentTypes = [UTType(filenameExtension: "baelbackup") ?? .data]
         guard panel.runModal() == .OK, let url = panel.url else { return }
         run {
             let scope = url.startAccessingSecurityScopedResource(); defer { if scope { url.stopAccessingSecurityScopedResource() } }
@@ -205,10 +262,11 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         let panel = NSOpenPanel(); panel.title = L10n.text("Importar respaldo cifrado"); panel.allowedContentTypes = [UTType(filenameExtension: "baelbackup") ?? .data]
         guard panel.runModal() == .OK, let url = panel.url else { return }
         let recovery = recoveryKey
+        guard let destination = vaultSaveURL(name:L10n.text("Proyecto recuperado")) else { return }
         run {
             let scope = url.startAccessingSecurityScopedResource(); defer { if scope { url.stopAccessingSecurityScopedResource() } }
-            let summary = try await self.service.recover(url, recovery: recovery); try Task.checkCancellation()
-            self.clearSensitive(); self.summary = summary; self.lockedURL = summary.url; self.showRecovery = false; self.page = .protect; self.status = "Respaldo recuperado como un proyecto independiente."
+            let summary = try await self.service.recover(url, recovery: recovery, to: destination); try Task.checkCancellation()
+            self.clearSensitive(); self.summary = summary; self.lockedURL = summary.url; self.showRecovery = false; self.page = .restore; self.remember(summary.url); self.status = "Respaldo recuperado como un proyecto independiente."
         }
     }
     func demo() {

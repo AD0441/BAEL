@@ -19,7 +19,7 @@ struct WorkspaceView: View {
                     switch model.page {
                     case .project: ProjectView(model: model)
                     case .vault: VaultView(model: model)
-                    case .options: OptionsView()
+                    case .options: OptionsView(model:model)
                     case .protect, .restore:
                         if model.unlocked { ProcessingView(model: model) }
                         else { LockedView(model: model) }
@@ -49,8 +49,8 @@ struct WorkspaceView: View {
             }
         }
         .toolbarRole(.editor)
-        .disabled(model.busy && !model.unlocked)
         .sheet(isPresented: $model.showNewProject) { NewProjectView(model: model) }
+        .sheet(isPresented: $model.showStoredProjects) { StoredProjectsView(model:model) }
         .sheet(isPresented: $model.showRecovery) { RecoveryView(model: model) }
         .sheet(isPresented: Binding(get: { model.backupKey != nil }, set: { if !$0 { model.backupKey = nil } })) { BackupKeyView(model: model) }
         .alert(L10n.text("No se pudo completar"), isPresented: Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil } })) { Button(L10n.text("Aceptar")) { model.error = nil } } message: { Text(L10n.text(model.error ?? "")) }
@@ -76,6 +76,24 @@ private struct ProjectView: View {
                     Button(L10n.text("Crear proyecto…")) { model.showNewProject = true }.buttonStyle(.borderedProminent)
                     Button(L10n.text("Abrir bóveda…")) { model.openProject() }
                 }
+                if !model.locations.recent.isEmpty {
+                    Divider()
+                    Text(L10n.text("Proyectos recientes")).font(.headline)
+                    ForEach(model.locations.recent.prefix(5)) { record in
+                        HStack(alignment:.top) {
+                            Image(systemName:"lock.doc").foregroundStyle(Brand.accent)
+                            VStack(alignment:.leading,spacing:4) {
+                                Button(record.title) { model.openRecent(record) }.buttonStyle(.link)
+                                Text(record.opened,format:.dateTime.day().month().year()).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                        }
+                    }
+                }
+                HStack {
+                    Button(L10n.text("Mostrar carpeta de bóvedas")) { model.revealVaultFolder() }.buttonStyle(.link)
+                    Button(L10n.text("Buscar proyectos anteriores…")) { model.browseStoredProjects() }.buttonStyle(.link)
+                }
                 Divider()
                 VStack(alignment: .leading, spacing: 18) {
                     WorkflowLine(symbol: "slider.horizontal.3", title: L10n.text("Elige qué proteger"), detail: L10n.text("Conserva los datos útiles y sustituye o retira los identificadores."))
@@ -89,7 +107,7 @@ private struct ProjectView: View {
                 }
                 Text(L10n.text("Simplicidad con impacto. Concéntrate en lo que vale la pena.")).font(.caption).foregroundStyle(.secondary)
             }.padding(40).frame(maxWidth: 780, alignment: .leading).frame(maxWidth: .infinity, alignment: .center)
-        }
+        }.disabled(model.busy)
     }
 }
 private struct WorkflowLine: View {
@@ -270,7 +288,6 @@ private struct OutputView: View {
 }
 private struct VaultView: View {
     @Bindable var model: AppModel
-    @State private var revealPath = false
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -284,7 +301,13 @@ private struct VaultView: View {
                     Divider()
                     HStack { Button(L10n.text("Crear respaldo cifrado…")) { model.backup() }.buttonStyle(.borderedProminent); Button(L10n.text("Bloquear bóveda")) { model.lock() } }
                     Text(L10n.text("El respaldo usa una clave de recuperación independiente. Guárdala por separado: la clave del llavero de este Mac no se incluye.")).font(.caption).foregroundStyle(.secondary)
-                    DisclosureGroup(L10n.text("Ubicación privada"), isExpanded: $revealPath) { Text(summary.url.path).font(.caption).textSelection(.enabled) }
+                    LabeledContent(L10n.text("Archivo de bóveda"),value:summary.url.lastPathComponent)
+                    Text(summary.url.deletingLastPathComponent().path).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                    HStack {
+                        Button(L10n.text("Mostrar en Finder")) { model.revealVault() }
+                        Button(L10n.text("Cambiar nombre o ubicación…")) { model.relocateVault() }
+                    }
+                    Text(L10n.text("La clave se guarda automáticamente en el Llavero de este Mac. La clave de recuperación solo se necesita al importar un respaldo cifrado.")).font(.caption).foregroundStyle(.secondary)
                 } else {
                     Label(L10n.text("Bóveda bloqueada"), systemImage: "lock.fill").font(.headline)
                     HStack { Button(L10n.text("Desbloquear")) { model.unlock() }.buttonStyle(.borderedProminent); Button(L10n.text("Abrir otra bóveda…")) { model.openProject() } }
@@ -303,10 +326,11 @@ private struct NewProjectView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             Text(L10n.text("Crear proyecto")).font(.title2).bold()
-            Text(L10n.text("Bael guardará una bóveda cifrada local y su clave en Keychain.")).foregroundStyle(.secondary)
+            Text(L10n.text("Elige el nombre del proyecto. Después podrás elegir la carpeta y el nombre de su archivo .bael. La clave se guarda automáticamente en el Llavero.")).foregroundStyle(.secondary)
+            Text(L10n.text("El nombre del archivo será visible en Finder. El contenido de la bóveda seguirá cifrado.")).font(.caption).foregroundStyle(.secondary)
             TextField(L10n.text("Nombre del proyecto"), text: $model.projectName).textFieldStyle(.roundedBorder).onSubmit { if !model.projectName.isEmpty { model.create() } }
-            HStack { Spacer(); Button(L10n.text("Cancelar")) { model.showNewProject = false }.keyboardShortcut(.cancelAction); Button(L10n.text("Crear")) { model.create() }.keyboardShortcut(.defaultAction).disabled(model.projectName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) }
-        }.padding(28).frame(width: 450).disabled(model.busy)
+            HStack { Spacer(); Button(L10n.text("Cancelar")) { model.showNewProject = false }.keyboardShortcut(.cancelAction); Button(L10n.text("Elegir ubicación…")) { model.create() }.keyboardShortcut(.defaultAction).disabled(model.projectName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) }
+        }.padding(28).frame(width: 450).background(Color(nsColor:.windowBackgroundColor)).disabled(model.busy)
     }
 }
 private struct RecoveryView: View {
@@ -331,5 +355,30 @@ private struct BackupKeyView: View {
             Toggle(L10n.text("He guardado esta clave por separado"), isOn: $saved)
             HStack { Spacer(); Button(L10n.text("Cerrar")) { model.backupKey = nil }.disabled(!saved) }
         }.padding(28).frame(width: 540).interactiveDismissDisabled(!saved)
+    }
+}
+
+struct StoredProjectsView: View {
+    @Bindable var model: AppModel
+    var body: some View {
+        VStack(alignment:.leading,spacing:16) {
+            Text(L10n.text("Proyectos anteriores")).font(.title2).bold()
+            Text(L10n.text("Elige una bóveda para abrirla. Desde Bóveda puedes cambiar su nombre o ubicación sin perder sus correspondencias.")).foregroundStyle(.secondary)
+            if model.storedProjects.isEmpty {
+                Text(L10n.text("No se encontraron bóvedas en la carpeta privada anterior. Usa Abrir bóveda para buscar en otra ubicación.")).padding(.vertical)
+            } else {
+                List(model.storedProjects,id:\.url) { project in
+                    HStack {
+                        VStack(alignment:.leading,spacing:4) {
+                            Text(project.name).font(.headline)
+                            Text(project.url.lastPathComponent).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        }
+                        Spacer()
+                        Button(L10n.text("Abrir")) { model.showStoredProjects = false; model.openProject(at:project.url) }
+                    }.padding(.vertical,6)
+                }.frame(height:260)
+            }
+            HStack { Button(L10n.text("Mostrar carpeta")) { model.revealVaultFolder(legacy:true) }; Spacer(); Button(L10n.text("Cerrar")) { model.showStoredProjects = false; model.storedProjects = [] }.keyboardShortcut(.cancelAction) }
+        }.padding(28).frame(width:600).background(Color(nsColor:.windowBackgroundColor))
     }
 }

@@ -1,7 +1,7 @@
 import Foundation
 
 /// Keeps a user-selected URL accessible for the lifetime of a workspace session.
-public final class ScopedFileAccess: @unchecked Sendable {
+public final class ScopedFileAccess: Sendable {
     public let url: URL
     private let active: Bool
     public init(_ url: URL) { self.url = url; active = url.startAccessingSecurityScopedResource() }
