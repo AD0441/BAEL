@@ -18,6 +18,7 @@ jobs:
         run: |
           python3 script/check_localizations.py
           python3 -m py_compile script/install_app.py
+          python3 Tests/InstallerTests.py
       - name: Test Debug
         run: ./script/test.sh
       - name: Test Release

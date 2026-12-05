@@ -36,3 +36,5 @@ Incluye datos sintéticos, tokens de nombre, RUT retirado, columna de análisis 
 0.2.0 añade pruebas de capacidad, traducción con argumentos opacos, alias estables entre idiomas y espacios de borde en XLSX. El escritor omite xml:space cuando no hace falta, conservándolo para espacios iniciales/finales; esto reduce XML/atributos en tablas de texto densas sin elevar el presupuesto de bytes.
 
 BaelBench admite `--validate-file /ruta/al/archivo.xlsx` para validación local explícita, sin guardar datos ni claves: usa columnas Nombre/Name y RUT cuando existen y comprueba además conservar todas las columnas. Solo imprime cantidades y booleanos; no nombres, rutas, tokens ni valores. No envíes sus entradas o resultados privados al repositorio.
+
+Instalador: `python3 Tests/InstallerTests.py` comprueba restauración de la app anterior ante fallo después de sustituirla, retención de solo dos versiones tras tres instalaciones y rechazo de actualización con sesión activa. Usa bundles desechables firmados con `/usr/bin/true`, sin abrir apps ni tocar Aplicaciones reales.
