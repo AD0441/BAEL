@@ -7,6 +7,9 @@ public struct ProjectSummary: Sendable {
     public var mappings: Int
     public var records: Int
     public var url: URL
+    public init(name: String, mappings: Int, records: Int, url: URL) {
+        self.name = name; self.mappings = mappings; self.records = records; self.url = url
+    }
 }
 public struct ProtectedResult: Sendable {
     public var text: String?
@@ -15,7 +18,7 @@ public struct ProtectedResult: Sendable {
     public var summary: ProjectSummary
 }
 public actor Workspace {
-    private struct Session { var vault: Vault; var key: Data; var url: URL; var fingerprint: Data? = nil }
+    private struct Session { var vault: Vault; var key: Data; var url: URL; var fingerprint: Data? = nil; var access: ScopedFileAccess? = nil }
     private var session: Session?
     public init() {}
     public static var directory: URL {
@@ -24,34 +27,68 @@ public actor Workspace {
     private func summary(_ session: Session) -> ProjectSummary {
         ProjectSummary(name: session.vault.name, mappings: session.vault.mappings.count, records: session.vault.records.count, url: session.url)
     }
-    public func create(name: String) throws -> ProjectSummary {
+    public func create(name: String, at destination: URL? = nil) throws -> ProjectSummary {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty, name.count <= 120 else { throw BaelError.invalid("Escribe un nombre de proyecto de hasta 120 caracteres.") }
-        return try storeNew(Vault(name: name))
+        return try storeNew(Vault(name: name), at: destination)
     }
-    private func storeNew(_ vault: Vault) throws -> ProjectSummary {
-        try FileManager.default.createDirectory(at: Self.directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-        let key = VaultCipher.key(), url = Self.directory.appendingPathComponent(vault.id.uuidString + ".bael")
+    private func storeNew(_ vault: Vault, at destination: URL? = nil) throws -> ProjectSummary {
+        if destination == nil { try FileManager.default.createDirectory(at: Self.directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700]) }
+        let url = destination ?? VaultFileNames.availableURL(name: vault.name, directory: Self.directory)
+        guard url.isFileURL, url.pathExtension.lowercased() == "bael" else { throw BaelError.invalid("Elige un archivo de bóveda con extensión .bael.") }
+        let access = ScopedFileAccess(url)
         guard !FileManager.default.fileExists(atPath: url.path) else { throw BaelError.invalid("La bóveda ya existe.") }
+        let key = VaultCipher.key(), encrypted = try VaultCipher.seal(vault, key: key)
         try KeychainStore.save(key, id: vault.id)
-        let encrypted = try VaultCipher.seal(vault, key: key)
-        do { try PrivateFiles.write(encrypted, to: url) }
+        do { try PrivateFiles.create(encrypted, to: url) }
         catch { KeychainStore.delete(id: vault.id); throw error }
-        let new = Session(vault: vault, key: key, url: url, fingerprint: Data(SHA256.hash(data: encrypted)))
+        let new = Session(vault: vault, key: key, url: url, fingerprint: Data(SHA256.hash(data: encrypted)), access: access)
         session = new; return summary(new)
     }
     public func open(_ url: URL) throws -> ProjectSummary {
+        let access = ScopedFileAccess(url)
         let bytes = try PrivateFiles.read(url, maximum: 48_000_000)
         let id = try VaultCipher.id(in: bytes), key = try KeychainStore.load(id: id)
         let vault = try VaultCipher.open(bytes, key: key)
-        // Operate on a private local copy; opening a backup never modifies that source.
-        let local = Self.directory.appendingPathComponent(id.uuidString + ".bael")
-        if url.standardizedFileURL != local.standardizedFileURL {
-            guard !FileManager.default.fileExists(atPath: local.path) else { throw BaelError.invalid("Ya existe una copia local de esta bóveda. Abre la copia local o importa un respaldo como proyecto nuevo.") }
-            try FileManager.default.createDirectory(at: Self.directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-            try PrivateFiles.write(bytes, to: local)
+        let new = Session(vault: vault, key: key, url: url, fingerprint: Data(SHA256.hash(data: bytes)), access: access)
+        session = new; return summary(new)
+    }
+    public func relocate(to destination: URL) throws -> ProjectSummary {
+        let old = try current()
+        guard destination.isFileURL, destination.pathExtension.lowercased() == "bael" else { throw BaelError.invalid("Elige un archivo de bóveda con extensión .bael.") }
+        if old.url.standardizedFileURL == destination.standardizedFileURL { return summary(old) }
+        let access = ScopedFileAccess(destination)
+        guard !FileManager.default.fileExists(atPath: destination.path) else { throw BaelError.invalid("La bóveda ya existe.") }
+        let bytes = try PrivateFiles.read(old.url, maximum: 48_000_000)
+        guard old.fingerprint == Data(SHA256.hash(data: bytes)) else { throw BaelError.invalid("La bóveda cambió fuera de esta sesión. Bloquéala y vuelve a abrirla antes de continuar.") }
+        try Task.checkCancellation()
+        try PrivateFiles.create(bytes, to: destination)
+        do {
+            _ = try VaultCipher.open(PrivateFiles.read(destination, maximum:48_000_000), key:old.key)
+            try Task.checkCancellation()
+            let source = try PrivateFiles.read(old.url, maximum:48_000_000)
+            guard source == bytes else { throw BaelError.invalid("La bóveda cambió fuera de esta sesión. Bloquéala y vuelve a abrirla antes de continuar.") }
+            try FileManager.default.removeItem(at: old.url)
+        } catch { try? FileManager.default.removeItem(at: destination); throw error }
+        let new = Session(vault:old.vault,key:old.key,url:destination,fingerprint:old.fingerprint,access:access)
+        session = new; return summary(new)
+    }
+
+    /// User-invoked inspection of old private vaults; never switches the active session.
+    public func localProjects() -> [ProjectSummary] {
+        let files = (try? FileManager.default.contentsOfDirectory(at:Self.directory,includingPropertiesForKeys:[.contentModificationDateKey],options:.skipsHiddenFiles)) ?? []
+        return files.filter { $0.pathExtension.lowercased() == "bael" }.sorted { left,right in
+            let a = (try? left.resourceValues(forKeys:[.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+            let b = (try? right.resourceValues(forKeys:[.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+            return a > b
+        }.prefix(50).map { url in
+            do {
+                try Task.checkCancellation()
+                let bytes = try PrivateFiles.read(url,maximum:48_000_000), id = try VaultCipher.id(in:bytes)
+                let vault = try VaultCipher.open(bytes,key:KeychainStore.load(id:id))
+                return ProjectSummary(name:vault.name,mappings:vault.mappings.count,records:vault.records.count,url:url)
+            } catch { return ProjectSummary(name:url.deletingPathExtension().lastPathComponent,mappings:0,records:0,url:url) }
         }
-        let new = Session(vault: vault, key: key, url: local, fingerprint: Data(SHA256.hash(data: bytes))); session = new; return summary(new)
     }
     public func lock() { session = nil }
     private func current() throws -> Session {
@@ -67,7 +104,7 @@ public actor Workspace {
             guard Data(SHA256.hash(data: currentBytes)) == fingerprint else { throw BaelError.invalid("La bóveda cambió fuera de esta sesión. Bloquéala y vuelve a abrirla antes de continuar.") }
         }
         try PrivateFiles.write(encrypted, to: old.url)
-        let updated = Session(vault: vault, key: old.key, url: old.url, fingerprint: Data(SHA256.hash(data: encrypted)))
+        let updated = Session(vault: vault, key: old.key, url: old.url, fingerprint: Data(SHA256.hash(data: encrypted)), access: old.access)
         session = updated; return summary(updated)
     }
     public func protectText(_ text: String, rules: [TextRule]) throws -> ProtectedResult {
@@ -104,10 +141,10 @@ public actor Workspace {
         _ = try VaultCipher.open(data, key: key); try Task.checkCancellation(); try PrivateFiles.write(data, to: url)
         return VaultCipher.recoveryString(key)
     }
-    public func recover(_ url: URL, recovery: String) throws -> ProjectSummary {
+    public func recover(_ url: URL, recovery: String, to destination: URL? = nil) throws -> ProjectSummary {
         var vault = try VaultCipher.open(PrivateFiles.read(url, maximum: 48_000_000), key: VaultCipher.recoveryKey(recovery))
         vault.id = UUID(); vault.name += " · recuperado"
-        return try storeNew(vault)
+        return try storeNew(vault, at: destination)
     }
     public func fixture() throws -> ProjectSummary {
         // Explicit developer UI fixture: synthetic session only, no Keychain or disk writes.

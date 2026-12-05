@@ -1,6 +1,7 @@
 import Foundation
 import CryptoKit
 import Security
+import Darwin
 
 public enum VaultCipher {
     private struct Envelope: Codable { var format: String; var version: Int; var id: UUID; var sealed: Data }
@@ -82,6 +83,14 @@ public enum PrivateFiles {
               (before[.systemFileNumber] as? NSNumber) == (after[.systemFileNumber] as? NSNumber),
               (after[.size] as? NSNumber)?.intValue == data.count else { throw BaelError.invalid("La fuente cambió durante la lectura. Vuelve a abrir una copia estable.") }
         return data
+    }
+    /// Creates a private file exclusively: an existing destination is never replaced.
+    public static func create(_ data: Data, to url: URL) throws {
+        let descriptor = Darwin.open(url.path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, S_IRUSR | S_IWUSR)
+        guard descriptor >= 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno)) }
+        let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
+        do { try handle.write(contentsOf: data); try handle.synchronize(); try handle.close() }
+        catch { try? handle.close(); try? FileManager.default.removeItem(at: url); throw error }
     }
     public static func write(_ data: Data, to url: URL) throws {
         try data.write(to: url, options: [.atomic])
