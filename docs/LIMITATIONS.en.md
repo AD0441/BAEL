@@ -1,0 +1,22 @@
+# Bael 0.2.0 limits
+
+[Español](LIMITATIONS.md)
+
+- Reversible pseudonymization does not guarantee anonymity. Retained fields and context may identify people. No statistical reidentification assessment or AI classification is provided.
+- UTF-8 text and unencrypted XLSX only. One selected sheet per export, with unique headers in the first row. Layout, charts, comments and full original workbook structure are not reconstructed.
+- Fields you keep are exported as approved. Equivalent mentions elsewhere are not replaced automatically. Names require manual selection.
+- Formulas, Excel errors, hidden rows/columns and ambiguous custom date/time formats are rejected. Hidden sheets are omitted with a notice. Date serials preserve the 1900/1904 system and use a basic date style; previews show serials. No recalculation occurs.
+- Parsing: 16 MB compressed, 64 MB declared ZIP sizes, 16 MB per part, 1,024 entries, 32 XML levels, 681,000 nodes and 10 seconds per part, 20 visible sheets, 20,000 rows, 129 columns and 220,000 positions per sheet. Present cells across the workbook are also bounded to 220,000. Sparse expansion may be rejected.
+- Protection: 128 input columns and 200,000 positions including headers and empty cells. Vault: 100,000 mappings, 100,000 records, up to 32 MB JSON before encryption with a conservative preflight budget that may reject earlier; envelope reads up to 48 MB. Split projects when needed.
+- Original text: 2 MB, 500 rules and 20 seconds of protection. Protected output, restorable input and restored output: 4 MB. Exact, case-sensitive UTF-8 matching preserves whole graphemes. No matches is an error. Reserved `[[` and `]]` delimiters are rejected during protection.
+- Table restoration needs unique known IDs, the same source export and date system, and unchanged headers. Added analysis columns are supported. A protected column’s token must belong to its row ID.
+- Text restoration recognizes exact tokens only. It cannot recover removed references or detect all incorrect semantic attributions of valid tokens. No fuzzy or recursive replacement occurs.
+- No automatic entity resolution or homonym merging between files. Record IDs and value tokens are distinct.
+- Locking removes visible data and logical session access. Physical memory zeroing, clipboard clearing and deletion of other copies are not guaranteed. Keys use the non-synchronizing macOS login Keychain; no Data Protection Keychain/ThisDeviceOnly claim is made.
+- Retention/deletion is manual. Backups and restored files remain sensitive. A backup requires its independent recovery key; Bael cannot recover a lost key.
+- Atomic file saves, fingerprints and read metadata checks protect ordinary operations. There is no multi-process transaction or concurrent writer lock. Use one instance per vault.
+- Deployment target: macOS 14; executed tests: M1 with 8 GB, macOS 27.3. Other systems/hardware, full keyboard/VoiceOver access and independent comprehensive security audit remain unverified.
+- Local ad hoc signed App Sandbox bundle. No Developer ID, notarization or Mac App Store validation. Public source does not imply a notarized public binary.
+- Spanish/English UI selection persists. User data, names, tokens and persisted aliases stay unchanged. System menus/panels may follow macOS language.
+
+Position counts are only one budget. Byte size, parser time, nodes, records and mappings can require splitting a file before the position limit is reached.

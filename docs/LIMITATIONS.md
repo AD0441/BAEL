@@ -1,0 +1,21 @@
+# Límites de 0.2.0
+
+- Seudonimización reversible, sin garantía de anonimato. No evaluación estadística de reidentificación ni clasificación semántica mediante IA.
+- Solo texto UTF-8 y libros XLSX sin contraseña. Una hoja seleccionada por operación; primera fila como encabezado único. No reconstrucción del estilo, gráficos, comentarios o estructura original de Excel.
+- Los campos conservados se exportan tal como el usuario los aprobó. No se sustituyen automáticamente menciones equivalentes en otras columnas o texto libre.
+- Fórmulas, errores Excel, filas/columnas ocultas y algunos formatos personalizados de fecha se rechazan. Hojas ocultas se omiten con aviso. Fechas seriales se conservan con su sistema 1900/1904 y un formato de fecha básico; la previsualización muestra seriales. Las fechas ISO son texto. No se recalcula nada.
+- Parsing: 16 MB comprimidos, 64 MB de tamaños ZIP declarados, 16 MB por parte, 1.024 entradas, 32 niveles XML, 681.000 nodos por parte, 10 s por parte, 20 hojas visibles, 20.000 filas, 129 columnas y 220.000 posiciones por hoja. La suma de celdas presentes del libro se limita a 220.000. Hojas muy dispersas se rechazan si expanden demasiadas posiciones.
+- Protección: 128 columnas, 200.000 posiciones incluidas cabeceras y vacíos por hoja, 100.000 correspondencias y 100.000 registros por bóveda. Bóveda hasta 32 MB JSON antes de cifrar, con presupuesto conservador previo que puede rechazar antes según estructura/escapado; envelope hasta 48 MB al leer. Los proyectos deben dividirse al superar límites.
+- Texto original 2 MB/500 reglas y 20 s de protección; salida protegida, entrada restaurable y salida restaurada hasta 4 MB. Coincidencia de fragmentos exactos, sensible a mayúsculas y bytes UTF-8, sin dividir grafemas (acentos combinantes o emoji). Cero coincidencias se rechaza. Los delimitadores reservados [[ y ]] se rechazan al proteger.
+- Restaurar tablas exige IDs conocidos únicos, la misma exportación de origen y sistema de fechas. Cabeceras conservadas; columnas nuevas admitidas. Cambiar/eliminar cabeceras originales o mezclar batches exige corregir antes de continuar. Un token de una columna protegida debe corresponder al ID de su fila.
+- Restaurar texto solo reconoce tokens exactos. No puede recuperar referencias eliminadas ni detectar todas las atribuciones semánticas incorrectas de tokens válidos en un informe. No aplica aproximación ni sustitución recursiva.
+- No hay resolución automática de entidades/homónimos entre archivos. Los IDs de registro son distintos de los tokens de valor; no se deduce identidad de persona por compartir nombre.
+- El bloqueo retira datos visibles y sesión lógica, sin garantizar zeroización física de memoria, borrado de portapapeles o eliminación de otras copias. El llavero usado es el login de macOS no sincronizable; no se declara Data Protection Keychain/ThisDeviceOnly.
+- Datos conservados hasta eliminación manual; sin borrado/retención automática desde la interfaz en esta versión. Los respaldos y restauraciones también son sensibles. Se requiere la clave independiente del respaldo para recuperarlo.
+- Guardado atómico por archivo, fingerprint para detectar cambios externos normales y metadatos antes/después de adquirir archivos. No hay transacción distribuida ni bloqueo entre múltiples procesos concurrentes. Usar una instancia de Bael por bóveda.
+- Mínimo de despliegue macOS 14; pruebas ejecutadas en M1 8 GB, macOS 27.3. No comprobación de todos los macOS/hardware ni auditoría integral VoiceOver, accesibilidad o seguridad.
+- Bundle firmado ad hoc con App Sandbox; sin Developer ID, notarización o validación de Mac App Store. Código fuente público; distribución local ad hoc, sin binario público notarizado.
+
+Opciones comparte preferencias de idioma (español/inglés) y apariencia entre la sidebar y Ajustes de macOS. El idioma cambia la interfaz y los mensajes; nombres, celdas, tokens y alias persistidos conservan su contenido. Los menús y selectores propios de macOS pueden seguir el idioma del sistema. Los límites de bytes, tiempo, nodos, registros y correspondencias se aplican además del total de posiciones: alcanzar uno puede requerir dividir el archivo antes.
+
+[English](LIMITATIONS.en.md)

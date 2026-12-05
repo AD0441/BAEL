@@ -1,0 +1,7 @@
+{
+  "keychainAndVault" : true,
+  "portableBackup" : true,
+  "reopen" : true,
+  "restoration" : true,
+  "wrongKeyRejected" : true
+}

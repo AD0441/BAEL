@@ -1,0 +1,31 @@
+# Cambios
+
+[English](CHANGELOG.en.md)
+
+## 0.2.0 · 2026-12-05 · preliminar
+
+- Opciones en la barra lateral y Ajustes nativos de macOS con idioma y apariencia compartidos y persistentes.
+- Interfaz, ayuda, avisos y errores en español e inglés; datos, tokens e identificadores persistidos estables.
+- Capacidad XLSX ampliada a 200.000 posiciones de entrada y 220.000 de salida para IDs; se mantienen los demás límites de bytes, tiempo y bóveda.
+- Errores separados para encabezados repetidos, IDs reservados y exceso de capacidad, indicando su causa real.
+- Validación sintética de 5.566 × 21 posiciones y máximo de texto corto, incluidos exportación, lectura y restauración.
+- Presentación de familia, guías bilingües, licencia AGPL-3.0 y financiación Ko-fi para el repositorio.
+- 41 pruebas en 13 suites pasan en Debug y Release. Paquete local ad hoc, sin notarización.
+
+## 0.1.0 · 2026-12-04 · preliminar local
+
+### Añadido
+- Protección y restauración exacta/selectiva de texto con tokens por proyecto.
+- Importación XLSX, tratamientos por columna, IDs persistentes y exportación limpia de una hoja.
+- Restauración tabular tras reordenar/filtrar y añadir análisis, con bloqueo de asociaciones ambiguas.
+- Bóveda AES-256-GCM, Keychain, reapertura, bloqueo y respaldo portable con clave independiente.
+- Interfaz SwiftUI nativa en español, Claro/Oscuro/Sistema, atajos y marca geométrica propia.
+- Scripts de pruebas, construcción, iconos, acción Run y ejemplo Excel sintético independiente.
+
+### Corregido durante la implementación
+- Índice de restauración reutilizado en lugar de reconstruirlo por celda.
+- Layout del editor acotado y scroll exterior en ventanas pequeñas.
+- Límites compatibles entre exportación y lectura, expansión de texto y colisiones de cabeceras.
+- Bloqueo conjunto de interfaz/bóveda al cancelar y conservación exacta de variantes Unicode.
+
+Paquete local; no publicación ni instalación sobre otras aplicaciones. Alcance de verificación en docs/VALIDATION.md.

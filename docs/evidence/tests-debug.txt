@@ -1,0 +1,2 @@
+Command: ./script/test.sh
+Test run with 33 tests in 11 suites passed after 1.637 seconds

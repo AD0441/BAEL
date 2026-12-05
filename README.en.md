@@ -1,0 +1,90 @@
+<div align="center">
+  <img src="Resources/Brand/icon-256.png" width="112" alt="Bael icon">
+  <h1>BAEL</h1>
+  <p><strong>Protect the data. Recover its context.</strong></p>
+  <p>Reversible pseudonymization of Excel and text on your Mac.</p>
+  <p>
+    <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-183B4A?style=flat-square&amp;logo=apple&amp;logoColor=white">
+    <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-arm64-365D72?style=flat-square">
+    <img alt="Source 0.2.0" src="https://img.shields.io/badge/source-0.2.0-58616B?style=flat-square">
+    <img alt="AGPL-3.0 license" src="https://img.shields.io/badge/license-AGPL--3.0-58616B?style=flat-square">
+  </p>
+  <p><a href="README.md">Español</a> · <strong>English</strong> · <a href="#getting-started">Get started</a> · <a href="docs/OPTIONS.en.md">Options</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Support</a></p>
+</div>
+
+![Bael welcome screen in English, using fictional data](docs/evidence/welcome-en-light.png)
+
+**Bael** prepares Excel files and text for analysis with external tools. It replaces identifiers with tokens, stores their mappings in an encrypted local vault, and restores them afterward. Table tokens can also be restored inside a narrative report.
+
+**Creado por Sebastián Pastén F.** Native tools, local processing and voluntary support, following the visual family of [METATRON](https://github.com/AD0441/METATRON), [NABERIUS](https://github.com/AD0441/NABERIUS), [PAIMON](https://github.com/AD0441/PAIMON), [VAPULA](https://github.com/AD0441/VAPULA), [RAZIEL](https://github.com/AD0441/RAZIEL) and [ASTAROTH](https://github.com/AD0441/ASTAROTH).
+
+**0.2.0 · build 2 · preview.** Adds Options, Spanish and English UI, and a 200,000-position input budget. AGPL-3.0 source; locally built, ad hoc signed development package. No Developer ID or notarization. Tested on M1/macOS 27.3; macOS 14 is the deployment target and has not been tested directly.
+
+## Simplicity with impact
+
+**Focus on what matters.** Choose what to protect, review a copy and recover its context with your vault. Bael works offline, without accounts, telemetry or AI services. External analysis is a separate action you choose and perform outside Bael.
+
+## What it supports
+
+| Task | Result and scope |
+| --- | --- |
+| Protect text | Exact fragments; local suggestions for email, Chilean RUT IDs and mobile numbers. Names require manual selection. |
+| Protect Excel | Keep, replace with token, or remove and retain columns. `_SAFE_ID` preserves each record’s identity. |
+| Restore tables | Reordered/filtered rows and added analysis columns. Ambiguous IDs, changed headers and swapped record tokens are rejected. |
+| Restore reports | Exact tokens, repeated references and selected categories. Unknown references remain visible as issues. |
+| Keep mappings | AES-256-GCM vault, Keychain key, reopening and backups with independent recovery keys. |
+| Choose your workspace | Options with Spanish/English and System/Light/Dark, original icons and native macOS controls. |
+
+## Getting started
+
+1. Build and open Bael using the commands below. The local ZIP is `dist/Bael-0.2.0.zip`.
+2. Create a project. Its encrypted vault is stored in the app’s private container and its key in Keychain.
+3. In **Protect**, paste text and add exact fragments, or open an XLSX and choose treatments by column.
+4. Select **Review protection**, inspect the result and confirm before copying or saving. The AI instructions help preserve tokens.
+5. In **Restore**, open the response with the same vault and select categories. A narrative report uses Text even when the source was Excel.
+6. In **Vault**, create an encrypted backup and store its recovery key separately.
+7. In **Options**, choose language and appearance. Preferences persist; data, tokens and identifiers keep their content.
+
+Start with the [fully synthetic Excel fixture](Tests/BaelTests/Fixtures/Registro-sintetico.xlsx): tokenize Nombre, remove RUT and keep Promedio/Asistencia. Its [independent generator](script/make_examples.py) does not use Bael’s writer. Load fictional example also provides text data. All public screenshots and fixtures use fictional data.
+
+## Options
+
+![Bael Options in English and Dark appearance](docs/evidence/options-en-minimum-dark.png)
+
+The same section is available in the sidebar and **Bael → Settings…** (`⌘,`). It groups language, appearance, capacity, privacy and About. [Options guide](docs/OPTIONS.en.md).
+
+## Limits you should know
+
+Pseudonymization is reversible and does not guarantee anonymity. Retained data and context may identify people. Bael does not verify an AI’s conclusions or the semantic attribution of a valid token in a report. Review before sharing.
+
+Unencrypted XLSX only, one sheet per export, with unique headers in the first row. Output is a new data workbook; full original layout is not retained. Formulas, errors, hidden rows/columns and ambiguous custom date formats are rejected. Hidden sheets are omitted with a notice. Active content is not executed.
+
+Original text: up to 2 MB and 500 rules. Results and restorable text: up to 4 MB. Excel input: up to 128 columns, 20,000 rows and 200,000 positions, including headers and empty cells. Output reserves up to 129 columns and 220,000 positions for `_SAFE_ID`. Byte, time and storage budgets also apply. [Full limits](docs/LIMITATIONS.en.md).
+
+## Build and run
+
+Requires macOS, Swift 6.2 or later and a compatible SDK. Initial ZIPFoundation resolution may require network access during development; the product works offline.
+
+```sh
+python3 script/check_localizations.py
+./script/test.sh
+./script/test.sh -c release
+RELEASE=1 ./script/build_and_run.sh --build-only
+./script/build_and_run.sh
+```
+
+The script builds and verifies the signature outside the synchronized Desktop, creates a ZIP and a `dist/Bael.app` symlink. If macOS removes the temporary copy, extract the ZIP or rebuild. It does not replace installed apps. Additional modes: `--verify`, `--debug`, `--logs`, `--telemetry`; the last reads local logs and does not transmit data.
+
+The development machine uses SDK 26.5 to avoid a missing macro in another CLT installation. `BAEL_SDK` selects another compatible SDK without changing global configuration.
+
+## Tests and documentation
+
+41 tests in 13 suites pass in Debug and Release. They cover encryption, original integrity, restoration, Unicode, hostile input, localization, and synthetic tables with 116,886 and 200,000 positions. [Validation evidence](docs/VALIDATION.md) records what was executed and its limits.
+
+[Options](docs/OPTIONS.en.md) · [Privacy](docs/PRIVACY.en.md) · [Security](SECURITY.en.md) · [Limits](docs/LIMITATIONS.en.md) · [Changes](CHANGELOG.en.md) · [Architecture, Spanish](docs/ARCHITECTURE.md) · [Design, Spanish](DESIGN.md)
+
+## Source and support
+
+[AGPL-3.0](LICENSE). ZIPFoundation retains its MIT license: [third-party notices](THIRD_PARTY_LICENSES.md). Use synthetic data only in issues and contributions. Never attach originals, vaults, backups or keys.
+
+**Creado por Sebastián Pastén F.** · [Support on Ko-fi](https://ko-fi.com/C0C51WQ1T0)

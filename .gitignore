@@ -1,0 +1,11 @@
+.build/
+dist/
+.DS_Store
+*.bael
+*.baelbackup
+*.key
+.impeccable/review/
+.local/
+*.pem
+.env
+.env.*

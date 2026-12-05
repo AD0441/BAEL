@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-04",
+  "method": "System Events, existing accessibility permission",
+  "cmdNModalOpened": true,
+  "escapeClosedNewProject": true,
+  "cmdOOpenedNamedPanel": "Abrir bóveda local",
+  "escapeClosedOpenPanel": true,
+  "lockShortcutSent": true,
+  "lockShortcutVisibleVerified": false,
+  "lockShortcutObservation": "El sondeo de AXValue no confirmó la etiqueta; no se considera validado el efecto del atajo."
+}

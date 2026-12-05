@@ -1,0 +1,2 @@
+Command: ./script/test.sh -c release
+Test run with 33 tests in 11 suites passed after 1.789 seconds

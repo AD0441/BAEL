@@ -1,0 +1,10 @@
+{
+  "correct" : true,
+  "protectionMs" : 90.287541000000004,
+  "restorationMs" : 122.46525,
+  "rows" : 10000,
+  "totalMs" : 985.49304099999995,
+  "vaultBytes" : 4954133,
+  "xlsxBytes" : 628926,
+  "xlsxRoundTripMs" : 467.09841699999998
+}

@@ -1,0 +1,38 @@
+# Pruebas y medición
+
+Entradas reproducibles:
+
+```sh
+python3 script/check_localizations.py
+./script/test.sh
+./script/test.sh -c release
+RELEASE=1 ./script/build_and_run.sh --build-only
+```
+
+Los scripts usan SDK 26.5 instalado y cargan TestingMacros de las CLT. Pueden emplear otro SDK compatible mediante BAEL_SDK. El producto no depende de frameworks de pruebas.
+
+La suite contiene pruebas Swift Testing de coincidencias exactas y scopes, longest match, restauración selectiva/no recursiva, referencias desconocidas, IDs duplicados/ajenos y tokens intercambiados, tipos, cifrado/tampering, archivo atómico, contenedor hostil, fórmulas, entidades, texto CDATA, límites de filas/columnas, expansión, colisiones de cabeceras, cancelación coordinada, integridad del original, variantes Unicode y grafemas, presupuesto de almacenamiento y fixture OOXML independiente.
+
+`script/make_examples.py` crea un XLSX sintético con la biblioteca estándar Python, sin llamar al escritor de Bael: rutas de partes no convencionales resueltas por relaciones, cadenas compartidas, una hoja visible, otra oculta y marcadores privados sintéticos. No son datos de estudiantes ni una muestra de un usuario.
+
+Una mutación temporal invirtió el guard de IDs duplicados: la suite de tablas falló como se esperaba. Se restauró el archivo original y volvieron a ejecutarse las suites completas. Evidencia en evidence/mutation.json.
+
+Comprobación del bundle Debug dentro de App Sandbox: creación de proyecto real sintético con Keychain, protección/restauración, bloqueo y reapertura, respaldo con clave independiente y rechazo de clave incorrecta. Los archivos y entradas Keychain creados por ese control se limpiaron. El fixture visual es una sesión sintética temporal independiente. `integration.json` registra únicamente booleanos, no claves.
+
+Seis capturas de contenido de la ventana real: inicio, texto protegido/restaurado y Excel protegido/restaurado, en apariencia clara/oscura y tamaños de partida/mínimo. Control visual CUA no pudo arrancar por raíz de workspace con symlink; se usaron capturas de contenido AppKit y un control de ventana por screencapture para diagnosticar el primer layout. Capturas inválidas iniciales sustituidas. Las capturas no son una prueba de interacción completa.
+
+System Events con accesibilidad previamente disponible comprobó Cmd+N, Escape y el panel nombrado de Cmd+O. Se envió Cmd+Shift+L, pero el sondeo AXValue no confirmó su resultado: ese atajo no se considera validado. La lógica de bloqueo/cancelación se comprueba por unidad/integración. No se afirma auditoría VoiceOver o navegación completa por teclado.
+
+Benchmark CLI Release:
+
+```sh
+SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk swift build --sdk /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -c release --product BaelBench
+/usr/bin/time -l .build/out/Products/Release/BaelBench 10000
+```
+
+Incluye datos sintéticos, tokens de nombre, RUT retirado, columna de análisis de texto añadida, escritura/lectura XLSX, restauración y cifrado/reapertura. Registra correct=true y tiempos por tramo, no una garantía universal ni un perfil Instruments. Los resultados actuales y su entorno están en VALIDATION.
+
+
+0.2.0 añade pruebas de capacidad, traducción con argumentos opacos, alias estables entre idiomas y espacios de borde en XLSX. El escritor omite xml:space cuando no hace falta, conservándolo para espacios iniciales/finales; esto reduce XML/atributos en tablas de texto densas sin elevar el presupuesto de bytes.
+
+BaelBench admite `--validate-file /ruta/al/archivo.xlsx` para validación local explícita, sin guardar datos ni claves: usa columnas Nombre/Name y RUT cuando existen y comprueba además conservar todas las columnas. Solo imprime cantidades y booleanos; no nombres, rutas, tokens ni valores. No envíes sus entradas o resultados privados al repositorio.

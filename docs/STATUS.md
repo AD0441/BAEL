@@ -1,0 +1,37 @@
+# Bael · estado de 0.2.0
+
+2026-12-05 · build 2 · preliminar.
+
+## Implementado
+
+Proyecto independiente en BAEL/. Motor texto/XLSX, tokens por proyecto, IDs de registro, campos retirados, restauración selectiva y narrativa, detección acotada, vista previa y confirmación antes de compartir. Bóveda AES-256-GCM, Keychain, reapertura, bloqueo y respaldo con clave independiente. UI SwiftUI, Opciones compartidas con Ajustes, español/inglés, Claro/Oscuro/Sistema, icono/sello propios reproducibles y controles nativos.
+
+Scripts de prueba/build/ejecución, acción Run por proyecto, benchmark CLI y fixture XLSX independiente. Bundle Release arm64 firmado ad hoc con App Sandbox; ZIP reextraído y firma verificada. App abierta en su inicio normal. Código preparado para repositorio público; no instalación sobre otras apps.
+
+## Cobertura comprobada
+
+41 pruebas en 13 suites pasan en Debug y Release. Cinco comprobaciones reales del bundle Debug dentro del sandbox pasan. Nueve capturas de contenido de ventana, controles básicos de teclado e icono resuelto por macOS. Benchmark final de 10.000 registros: 0.99 s totales, correct=true. Evidencia y límites en VALIDATION.md.
+
+## Aceptación y límites
+
+| Criterio | Estado y evidencia |
+| --- | --- |
+| B-01 | Comprobado en fixture: bytes/hash del original sin cambios al importar y exportar nuevos archivos. |
+| B-02 | Tokens opacos, scopes y registro separados, con estabilidad y colisiones comprobadas. Entidad multarchivo automática aplazada. |
+| B-03 | Exportación de seis partes nuevas; fixture independiente con hoja oculta y marcadores no presentes en salida. |
+| B-04 | Reordenamiento, columnas nuevas/ordenadas e IDs/token incompatibles comprobados. Subconjunto soportado y límites en LIMITATIONS. |
+| B-05 | Tokens de tabla recuperados en texto narrativo; no recupera asociaciones eliminadas o inventadas semánticamente. |
+| B-06 | Restauración selectiva probada en tabla y texto. |
+| B-07 | Desconocidos, delimitadores, expansiones, Unicode y no recursión comprobados en pruebas sintéticas. |
+| B-08 | Cifrado, tampering, clave incorrecta, reapertura y respaldo probados; sin auditoría criptográfica integral. |
+| B-09 | Guardado atómico y cancelación coordinada probados; sin inyección exhaustiva de fallos de disco ni transacción multiproceso. |
+| B-10 | Controles de contenedor/XML y entradas hostiles sintéticas; no fuzzing exhaustivo ni garantía de ausencia de fallos. |
+| B-11 | Bundle, icono, claro/oscuro y pantallas verificadas. Cmd+N/Cmd+O/Escape comprobados; efecto del atajo de bloqueo no confirmado por el sondeo AX. VoiceOver/teclado integral pendientes. |
+| B-12 | Evidencia de pruebas, build, firma, capturas y medición registrada. No certifica producción, notarización o Mac App Store. |
+
+## Siguientes etapas propuestas
+
+Validación con una selección más amplia de libros sintéticos creados en Excel/Numbers, pruebas integrales de accesibilidad/teclado, recuperación y fallos de IO, revisión de seguridad independiente completa y ciclo Developer ID/notarización antes de distribución pública. CSV/JSON, DOCX/PDF, entidades entre archivos y detección semántica permanecen fuera de esta versión.
+
+## Ampliación 0.2.0
+Entrada de 200.000 posiciones; salida de 220.000 para IDs, 128/129 columnas y 20.000 filas. Prueba de 5.566×21 posiciones y frontera de 200.000 con texto corto; otros presupuestos de bytes/tiempo/bóveda siguen vigentes. Mensajes y controles en catálogos ES/EN (266 claves), argumentos de usuario opacos y alias de intercambio estables. Revisión visual de Opciones: ship acotado a tres capturas; ver OPTIONS_DESIGN_REVIEW.md. Documentación principal y guías de uso, privacidad, seguridad y límites bilingües.

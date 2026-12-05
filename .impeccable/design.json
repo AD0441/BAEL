@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T00:24:27.516658Z",
+  "title": "Design System: Bael",
+  "extensions": {
+    "colorMeta": {
+      "petroleum-light": {
+        "role": "primary",
+        "displayName": "Petróleo profundo",
+        "tonalRamp": [
+          "oklch(15.0% 0.05779 235.515)",
+          "oklch(26.43% 0.05779 235.515)",
+          "oklch(37.86% 0.05779 235.515)",
+          "oklch(49.29% 0.05779 235.515)",
+          "oklch(60.71% 0.05779 235.515)",
+          "oklch(72.14% 0.05779 235.515)",
+          "oklch(83.57% 0.05779 235.515)",
+          "oklch(95.0% 0.05779 235.515)"
+        ]
+      },
+      "petroleum-dark": {
+        "role": "primary",
+        "displayName": "Petróleo luminoso",
+        "tonalRamp": [
+          "oklch(15.0% 0.05791 218.376)",
+          "oklch(26.43% 0.05791 218.376)",
+          "oklch(37.86% 0.05791 218.376)",
+          "oklch(49.29% 0.05791 218.376)",
+          "oklch(60.71% 0.05791 218.376)",
+          "oklch(72.14% 0.05791 218.376)",
+          "oklch(83.57% 0.05791 218.376)",
+          "oklch(95.0% 0.05791 218.376)"
+        ]
+      },
+      "brand-tile": {
+        "role": "neutral",
+        "displayName": "Azul profundo de baldosa",
+        "tonalRamp": [
+          "oklch(15.0% 0.02618 251.403)",
+          "oklch(26.43% 0.02618 251.403)",
+          "oklch(37.86% 0.02618 251.403)",
+          "oklch(49.29% 0.02618 251.403)",
+          "oklch(60.71% 0.02618 251.403)",
+          "oklch(72.14% 0.02618 251.403)",
+          "oklch(83.57% 0.02618 251.403)",
+          "oklch(95.0% 0.02618 251.403)"
+        ]
+      },
+      "brand-ivory": {
+        "role": "neutral",
+        "displayName": "Marfil del sello",
+        "tonalRamp": [
+          "oklch(15.0% 0.01748 99.614)",
+          "oklch(26.43% 0.01748 99.614)",
+          "oklch(37.86% 0.01748 99.614)",
+          "oklch(49.29% 0.01748 99.614)",
+          "oklch(60.71% 0.01748 99.614)",
+          "oklch(72.14% 0.01748 99.614)",
+          "oklch(83.57% 0.01748 99.614)",
+          "oklch(95.0% 0.01748 99.614)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Mensaje inicial",
+        "purpose": "Frase de bienvenida; SwiftUI system semibold."
+      },
+      "title": {
+        "displayName": "Título de trabajo",
+        "purpose": "Proteger, Restaurar y Bóveda."
+      },
+      "body": {
+        "displayName": "Cuerpo nativo",
+        "purpose": "Estilo semántico body sin tamaño global fijado."
+      }
+    },
+    "native": {
+      "platform": "macos",
+      "implementation": "0.1.0 · preliminar",
+      "sources": [
+        "Sources/BaelApp/Brand.swift",
+        "Sources/BaelApp/WorkspaceView.swift",
+        "Sources/BaelApp/BaelApp.swift",
+        "Sources/BaelApp/AppModel.swift",
+        "Sources/BaelCore/MarkGeometry.swift",
+        "script/make_brand.swift"
+      ],
+      "appearance": [
+        "Sistema",
+        "Claro",
+        "Oscuro"
+      ],
+      "surfaces": {
+        "window": "NSColor.windowBackgroundColor",
+        "table-header": "NSColor.controlBackgroundColor",
+        "data": "NSColor.textBackgroundColor",
+        "separator": "NSColor.separatorColor",
+        "secondary-text": "SwiftUI.secondary",
+        "issues": "SwiftUI.orange"
+      },
+      "navigation": "NavigationSplitView + List.sidebar",
+      "sidebarWidthPt": {
+        "min": 195,
+        "ideal": 225,
+        "max": 290
+      },
+      "windowPt": {
+        "defaultWidth": 1280,
+        "defaultHeight": 850,
+        "minWidth": 940,
+        "minHeight": 640
+      },
+      "controlGeometry": "Native macOS; no custom radius or shadow scale.",
+      "motion": "No explicit app animation tokens. System behavior is authoritative.",
+      "componentPreviewLimit": "Illustrative HTML/CSS translations only; not SwiftUI/AppKit rendering or functional evidence.",
+      "tonalRampLimit": "Synthesized OKLCH strips for the design panel, not colors used in the app.",
+      "evidence": [
+        "docs/evidence/welcome-light.png",
+        "docs/evidence/protect-light.png",
+        "docs/evidence/protect-minimum-dark.png",
+        "docs/evidence/restore-minimum-dark.png",
+        "docs/evidence/excel-protect-light.png",
+        "docs/evidence/excel-restore-minimum-dark.png"
+      ],
+      "verificationLimit": "Source extraction and inspection of six existing synthetic content-window captures only. Independent closeout verdict is scoped to four corrections and valid captures; no comprehensive audit, accessibility certification or distribution approval."
+    }
+  },
+  "components": [
+    {
+      "name": "Acción principal",
+      "kind": "button",
+      "description": "Traducción ilustrativa de Button.borderedProminent; el control real, su radio y sus estados son nativos de macOS.",
+      "html": "<button class=\"ds-primary\">Revisar protección</button>",
+      "css": ".ds-primary {font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;accent-color:rgb(13.7% 29% 37.6%);} .ds-primary:hover{filter:brightness(1.05);} .ds-primary:focus-visible{outline:auto;} .ds-primary:active{filter:brightness(.95);} .ds-primary:disabled{opacity:.5;}"
+    },
+    {
+      "name": "Acción secundaria",
+      "kind": "button",
+      "description": "Traducción ilustrativa del botón nativo secundario; sin medidas de AppKit inventadas.",
+      "html": "<button class=\"ds-secondary\">Abrir bóveda…</button>",
+      "css": ".ds-secondary{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;} .ds-secondary:hover{filter:brightness(1.05);} .ds-secondary:focus-visible{outline:auto;} .ds-secondary:active{filter:brightness(.95);}"
+    },
+    {
+      "name": "Fragmento a proteger",
+      "kind": "input",
+      "description": "Traducción ilustrativa del TextField con roundedBorder. Foco y forma reales los resuelve macOS.",
+      "html": "<input class=\"ds-fragment\" aria-label=\"Dato o fragmento exacto a proteger\" placeholder=\"Dato o fragmento exacto a proteger\">",
+      "css": ".ds-fragment{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;background:Field;color:FieldText;} .ds-fragment:hover{cursor:text;} .ds-fragment:focus-visible{outline:auto;}"
+    },
+    {
+      "name": "Navegación de proyecto",
+      "kind": "nav",
+      "description": "Las cuatro páginas reales. Selección ilustrativa con colores de sistema del navegador; la app usa List.sidebar y SF Symbols.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Bael\"><button>Proyecto</button><button aria-current=\"page\">Proteger</button><button>Restaurar</button><button>Bóveda</button></nav>",
+      "css": ".ds-nav{font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:grid;gap:6pt;color-scheme:light dark;} .ds-nav button{text-align:left;} .ds-nav button[aria-current]{background:Highlight;color:HighlightText;} .ds-nav button:hover{filter:brightness(1.05);} .ds-nav button:focus-visible{outline:auto;}"
+    },
+    {
+      "name": "Vista previa de texto",
+      "kind": "custom",
+      "description": "Traducción ilustrativa de la salida seleccionable. La altura real se acota entre 70 y 130 pt.",
+      "html": "<div class=\"ds-preview\" tabindex=\"0\">Informe sintético: Alicia Ejemplo tiene promedio 4,2.</div>",
+      "css": ".ds-preview{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;background:Field;color:FieldText;padding:10pt;min-height:70pt;max-height:130pt;overflow:auto;border:1px solid GrayText;user-select:text;} .ds-preview:focus-visible{outline:auto;}"
+    },
+    {
+      "name": "Pie de marca",
+      "kind": "custom",
+      "description": "Geometría original de MarkGeometry, sello de 30 pt con trazo equivalente a 1,3 pt; autoría y apoyo voluntario reales.",
+      "html": "<footer class=\"ds-footer\"><div class=\"ds-brand\"><svg viewBox=\"0 0 100 100\" width=\"30\" height=\"30\" aria-hidden=\"true\"><path d=\"M26 24V66Q26 82 42 82Q58 82 58 66V24 M42 76V34Q42 18 58 18Q74 18 74 34V76 M18 44H82 M18 56H82\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.333333\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>BAEL</span></div><span class=\"ds-credit\">Creado por Sebastián Pastén F.</span><a href=\"https://ko-fi.com/C0C51WQ1T0\">Apoyar en Ko-fi</a></footer>",
+      "css": ".ds-footer{font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:grid;gap:9pt;padding:18pt;color-scheme:light dark;} .ds-brand{display:flex;align-items:center;gap:9pt;color:rgb(13.7% 29% 37.6%);font-size:14pt;font-weight:600;letter-spacing:1.2pt;} .ds-credit{font-size:10pt;color:GrayText;} .ds-footer a{font-size:11pt;} .ds-footer a:hover{text-decoration:underline;} .ds-footer a:focus-visible{outline:auto;} @media(prefers-color-scheme:dark){.ds-brand{color:rgb(51% 71% 77%);}}",
+      "refersTo": "brand-footer"
+    }
+  ],
+  "narrative": {
+    "northStar": "Simplicidad con impacto",
+    "overview": "Bael conserva el mundo visual de la familia: superficies semánticas de macOS, tipografía del sistema y un acento petróleo adaptativo. La marca se concentra en SF Symbols monocromos, el sello propio de dos puertas enlazadas y el pie de autoría. La densidad favorece leer, seleccionar tratamientos y revisar resultados en una ventana de trabajo.\n\nEl lenguaje de componentes es nativo y contenido. La separación se expresa mediante divisores, superficies de edición y agrupación espacial. El sello representa privacidad reversible como geometría original reproducible, sin atribución histórica.",
+    "keyCharacteristics": [
+      "Superficies y controles nativos de macOS.",
+      "Acento petróleo adaptativo y SF Symbols monocromos.",
+      "Revisión explícita antes de copiar o guardar.",
+      "Sello original compartido entre interfaz y recursos de marca."
+    ],
+    "rules": [
+      {
+        "name": "The Native Surface Rule",
+        "body": "El acento de marca no sustituye fondos, selección, texto ni estados semánticos de macOS.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do conservar los colores semánticos de macOS para fondos, datos, texto y divisores.",
+      "Do usar Brand.accent y SF Symbols monocromos en la navegación.",
+      "Do mantener el editor acotado y el scroll exterior para alcanzar el resultado en ventanas pequeñas.",
+      "Do conservar la autoría literal y el enlace Ko-fi en el pie.",
+      "Do indicar el alcance de la muestra y distinguir datos protegidos de restaurados."
+    ],
+    "donts": [
+      "Don't sustituir controles nativos por imitaciones web ni fijar sus radios o estados del sistema.",
+      "Don't atribuir antigüedad, tradición o procedencia histórica al sello original.",
+      "Don't presentar seudonimización como anonimización ni datos restaurados como protegidos.",
+      "Don't convertir estas capturas en una certificación integral de accesibilidad, seguridad o distribución."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+# ADR 001 · bóveda completa y contenedor XLSX limpio
+
+2026-12-04. Implementación inicial 0.1.0.
+
+Se cifra todo el modelo JSON con AES-256-GCM de CryptoKit. El sobre público contiene formato, versión e UUID; estos datos se autentican como AAD. Nombre, correspondencias, originales tipados, cabeceras y registros quedan cifrados. No se usa SQLite/GRDB: no necesitamos índices persistentes, WAL ni migraciones SQL para este tamaño acotado. Máximo 32 MB de plaintext antes de cifrar; lectura del sobre limitada a 48 MB.
+
+La clave aleatoria de cada bóveda se almacena como generic password no sincronizable del llavero login de macOS. Se elige el llavero clásico para el paquete ad hoc sin access group de Developer ID. No se afirma usar el Data Protection Keychain ni ThisDeviceOnly: la política del llavero login es distinta del bloqueo de pantalla. El bloqueo de Bael libera su sesión lógica y datos visibles; no garantiza zeroización física. Se bloquea también al desactivar la sesión o dormir pantallas. Se conserva el requisito de firma ad hoc predeterminado ligado al binario; no se fuerza confianza por identificador solamente. Una compilación distinta puede necesitar nueva autorización del llavero. Firma/Keychain deberán revisarse al distribuir con Developer ID.
+
+Respaldo: cifrar una copia con una clave aleatoria independiente de 256 bits, mostrada una sola vez en hexadecimal; el usuario la guarda por separado. Recuperar crea un proyecto nuevo, manteniendo los tokens. No se usa contraseña ni KDF improvisada. No se promete recuperación sin la clave. Atomicidad por archivo y persistencia de la bóveda antes de devolver resultados exportables. Una cancelación posterior a un commit puede conservar correspondencias adicionales, pero nunca entregar un archivo sin ellas.
+
+XLSX: única dependencia ZIPFoundation MIT 0.9.20 fijada. Parser OOXML acotado sobre snapshot en memoria; sin extracción al disco. Generador de seis partes nuevas, sin arrastrar propiedades, comentarios, imágenes o relaciones del original. No se adoptan CoreXLSX/libxlsxwriter/GRDB en esta versión: evitan capas no necesarias para el subconjunto implementado. Fórmulas, errores, filas/columnas ocultas y formatos personalizados ambiguos se rechazan; hojas ocultas se omiten con aviso. Una hoja por exportación. Primera fila como cabecera.
+
+Referencias oficiales consultadas: [CryptoKit AES.GCM](https://developer.apple.com/documentation/cryptokit/aes/gcm), [accesibilidad de Keychain](https://developer.apple.com/documentation/security/restricting-keychain-item-accessibility), [atributos macOS](https://developer.apple.com/documentation/security/ksecattraccessible), [API ZIPFoundation](https://github.com/weichsel/ZIPFoundation/tree/0.9.20). Estas fuentes describen APIs; no certifican la seguridad completa de Bael.
+
+Toolchain observado: Swift 6.4.2 arm64, CLT, macOS 27.3 en M1 8 GB. El SDK 27.2 contiene la macro SwiftUI State pero las CLT no incluyen SwiftUIMacros. Los scripts usan el SDK 26.5 instalado (BAEL_SDK permite cambiarlo) y cargan explícitamente el plugin TestingMacros de las CLT. No se alteran SDK ni configuración global del equipo.

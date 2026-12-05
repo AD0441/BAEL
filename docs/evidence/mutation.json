@@ -1,0 +1,5 @@
+{
+  "mutation": "Invert duplicate-ID guard",
+  "expectedTestFailure": true,
+  "exitCode": 1
+}

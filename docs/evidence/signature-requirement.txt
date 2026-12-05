@@ -1,0 +1,2 @@
+# designated => cdhash H"050b957469ec86d014f13dd9b0029b74f6bf5a5e"
+Executable=/private/tmp/bael-verify-tbk7mhxt/Bael.app/Contents/MacOS/Bael

@@ -1,0 +1,33 @@
+# BAEL
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+macos
+
+## Stack
+Swift 6, SwiftUI, Foundation/XMLParser, CryptoKit, Keychain y ZIPFoundation MIT 0.9.20. macOS 14+. SwiftPM; scripts usan SDK 26.5 disponible con CLT Swift 6.4.2. Bóveda JSON completa cifrada con AES-256-GCM; no SQLite ni dependencias Office externas.
+
+## Users
+Docentes, investigadores y profesionales que necesitan entregar datos protegidos a herramientas externas y recuperar sus identificadores localmente.
+
+## Product Purpose
+Crear proyecto → importar Excel o texto → seleccionar tratamientos → revisar → exportar contenido protegido → analizar externamente → restaurar tablas o texto usando la bóveda correcta.
+
+## Capabilities and Constraints
+Versión 0.2.0 preliminar implementada: XLSX y texto UTF-8/portapapeles por acción explícita. ID por registro, tokens de contenido, bóveda cifrada, restauración selectiva, revisión de incidencias y exportación limpia. Procesamiento local offline sin IA, cuentas, red ni telemetría. El análisis externo es una acción del usuario fuera de Bael. App local compilada, firmada ad hoc y comprobada dentro de App Sandbox. Cobertura y límites en docs/VALIDATION.md; no equivale a notarización o auditoría de seguridad integral.
+
+## Brand Commitments
+Familia METATRON/NABERIUS/PAIMON/VAPULA/RAZIEL y continuidad con ASTAROTH. Superficies semánticas, acento petróleo adaptativo, icono azul profundo/marfil y sello geométrico exclusivo. Autoría: Creado por Sebastián Pastén F. Apoyo voluntario Ko-fi C0C51WQ1T0.
+Descriptor provisional: Reversible Data Privacy Engine. Eslogan provisional: Protege los datos. Recupera su contexto.
+
+## Evidence on Hand
+Chat de referencia leído completo (dos turnos, sin adjuntos), encargo ASTAROTH aportado por el usuario y guías locales de familia leídas el 2026-12-04. Iconos PNG reales de NABERIUS y PAIMON inspeccionados. Procedencia en docs/BRAND.md. Pruebas Debug/Release, integración de bóveda y capturas de ventana real en docs/evidence.
+
+## Product Principles
+Control local, recuperación por identidad persistente, tratamientos explícitos, revisión antes de exportar, cobertura visible y eficiencia medida en Apple Silicon, incluido M1 con 8 GB cuando se disponga de ese hardware.
+
+## Accessibility & Inclusion
+Teclado, foco y controles nativos; Claro/Oscuro/Sistema; español e inglés con selección persistente en Opciones; etiquetas e iconos además de color; respeto de contraste y movimiento reducido.
+
+## Options Extension 0.2.0
+Opciones en la navegación y Settings nativo comparten idioma y apariencia. Muestra capacidad y privacidad, autoría y Ko-fi con el sistema visual heredado. Catálogos de interfaz/mensajes en español e inglés; datos, tokens y alias de intercambio permanecen estables. Entrada XLSX de 200.000 posiciones y salida de 220.000 con IDs, sujetas a los demás límites.

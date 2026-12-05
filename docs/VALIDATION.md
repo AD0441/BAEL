@@ -1,0 +1,56 @@
+# Evidencia de Bael 0.1.0
+
+Fecha del cliente: 2026-12-04, America/Santiago. Versión 0.1.0, build 1, preliminar local.
+
+## Entorno y construcción
+
+Apple M1, 8 GB; macOS 27.3; Apple Swift 6.4.2 arm64. CLT con SDK 26.5 seleccionado por scripts debido a la macro SwiftUIMacros ausente del SDK 27.2/CLT instalado. No cambios globales al equipo. Despliegue mínimo declarado macOS 14, sin ejecución verificada en ese sistema.
+
+`RELEASE=1 ./script/build_and_run.sh --build-only` pasó. Bundle Release con icono, Info.plist, licencia, App Sandbox y acceso a archivos elegidos. ZIP reextraído en directorio temporal y `codesign --verify --deep --strict` pasó. Entitlements inspeccionados sin capacidad de red. Dependencias dinámicas en rutas del sistema; sin Office/Homebrew o runtime de pruebas. Firma ad hoc, sin notarización.
+
+Paquete: dist/Bael-0.1.0.zip · 667271 bytes. SHA-256: `dd4ff80cc467495e2c6b80ce42fb1e1828194c08906476a5927614f3533ca0c0`. Manifest en [release.json](evidence/release.json).
+
+## Pruebas
+
+Debug: 33 pruebas/11 suites, 1.637 s. Release: 33 pruebas/11 suites, 1.789 s. Estos tiempos son de ejecución de suite y excluyen compilación. [Debug](evidence/tests-debug.txt) · [Release](evidence/tests-release.txt).
+
+La mutación deliberada del guard de IDs duplicados hizo fallar pruebas; se restauró el código y se volvieron a ejecutar las suites. [Control](evidence/mutation.json). Contenido y propósito de pruebas en TESTING.md.
+
+## Integración de bóveda
+
+El bundle Debug firmado dentro del sandbox creó un proyecto sintético real, usó Keychain, protegió/restauró, bloqueó/reabrió y recuperó respaldo con clave independiente. Cinco checks true en [integration.json](evidence/integration.json), incluida clave incorrecta rechazada. Se limpiaron los proyectos/entradas de llavero de ese control. Esta evidencia se limita a ese recorrido sintético, no a todos los escenarios de pérdida de claves o disco.
+
+## Interfaz y marca
+
+Seis capturas de contenido de la ventana real con datos ficticios: [inicio](evidence/welcome-light.png), [texto protegido](evidence/protect-light.png), [texto oscuro mínimo](evidence/protect-minimum-dark.png), [restauración oscura](evidence/restore-minimum-dark.png), [Excel](evidence/excel-protect-light.png) y [Excel restaurado](evidence/excel-restore-minimum-dark.png). El arnés configura 1280×850 y 940×640 pt; los PNG oscuros incluyen una altura de contenido mayor por el chrome/layout nativo. No confundirlos con capturas completas de toda la pantalla.
+
+Las primeras capturas revelaron un editor no acotado; se corrigió y se sustituyeron. Apariencia oscura efectiva e iconos adaptativos confirmados en la revisión independiente. `NSWorkspace.icon(forFile:)` resolvió el [icono del bundle](evidence/system-app-icon.png); PNG 32 y 1024 inspeccionados. No observación directa del Dock/Finder.
+
+CUA no inició por raíz de workspace con symlink. Se usaron AppKit, una captura de la ventana por screencapture y accesibilidad disponible con System Events. Cmd+N abrió sheet, Escape cerró y Cmd+O abrió el panel nombrado. El sondeo AXValue no confirmó el efecto de Cmd+Shift+L, por lo que no se declara verificado. [Registro](evidence/keyboard.json). Sin auditoría completa de foco/VoiceOver/contraste numérico.
+
+## Rendimiento
+
+Corpus sintético CLI Release, 10.000 registros, nombre tokenizado, RUT retirado, columna nueva de texto, XLSX ida/vuelta, restauración y bóveda cifrada reabierta. Resultado correct=true. Protección: 90.3 ms; XLSX ida/vuelta: 467.1 ms; restauración: 122.5 ms; total: 985.5 ms. Máximo RSS  observado por time: 133.1 MiB. [Datos](evidence/benchmark-10000.json) · [time](evidence/benchmark-10000-time.txt).
+
+Muestra de ventana de inicio Release: RSS 11.8 MiB, CPU 0.0% en un instante. [Muestra](evidence/app-memory.json). No es perfil de energía, latencia de arranque ni una medición de GUI cargada con 10.000 filas. Objetivos de partida para futuras regresiones: recorrido 10k<5 s y memoria GUI cargada<512 MiB; solo el recorrido CLI se comprobó aquí.
+
+Exploración durante desarrollo con 2.000 filas: restauración bajó de 8624 ms a 24 ms al reutilizar el índice; otras comprobaciones y optimizaciones se incorporaron después. Archivos before/after conservan esos puntos de desarrollo, no un experimento aislado o una promesa universal. No se capturó Instruments ni consumo sostenido/batería.
+
+## Revisión y alcance
+
+[Revisión independiente](REVIEW.md): cuatro hallazgos iniciales y un caso de grafemas resueltos. Ship acotado a las correcciones y capturas revisadas; la ejecución de pruebas y paquete fue del principal. Documentación de diseño extraída por otro contexto. No detector web por app nativa.
+
+Referencias de familia y texto adjunto se mantuvieron en lectura; sus hashes en REFERENCES.json. El launcher Impeccable falló por permiso en planificación y se usó lectura directa del contexto. No cambios en configuración global del sandbox.
+
+Límites materiales en LIMITATIONS.md: subconjunto XLSX, una hoja, fórmulas/errores/ocultos rechazados, tokens exactos, sin garantía de anonimato, una instancia por bóveda, sin distribución pública ni certificación integral.
+
+
+## 0.2.0 · 2026-12-05
+
+41 pruebas en 13 suites pasan en Debug (5,550 s de ejecución de pruebas) y Release (3,251 s), después de la ampliación de capacidad. La tabla sintética de 5.566 filas incluyendo encabezados × 21 columnas ocupa 116.886 posiciones; conservarlas y añadir _SAFE_ID produce 122.452 posiciones, que se escriben, vuelven a abrir y restauran exactamente. La prueba de 20.000×10 posiciones de texto corto produce 220.000 posiciones con IDs y también restaura. La frontera de bytes sigue independiente; no se garantiza que cualquier contenido de 200.000 posiciones quepa en 16 MB XML.
+
+Catálogos: 266 claves únicas por idioma y placeholders equivalentes; validador reproducible script/check_localizations.py. Pruebas verifican mensajes en ambos idiomas, argumentos opacos y restauración con alias persistidos estables. Tres capturas adicionales de contenido real: options-es-light, options-en-minimum-dark y welcome-en-light. La revisión independiente devolvió ship solo para estas superficies/estados. Ver OPTIONS_DESIGN_REVIEW.md para alcance y drift documental conservado. No hubo detector HTML/CSS: no aplica a SwiftUI.
+
+El paquete 0.2.0 incluye explícitamente BAEL_BaelCore.bundle con ambos lproj. Firma ad hoc y App Sandbox; sin Developer ID/notarización. Los nuevos registros públicos contienen solo datos sintéticos. Los resultados privados de archivos del usuario permanecen fuera de Git.
+
+ZIP final reextraído y firma estricta verificada. Se abrió la copia portable con idioma inglés por argumento temporal y se inspeccionó una captura directa de su ventana. Un sondeo AX devolvía cero ventanas pese a existir la ventana visible de CoreGraphics; no se interpreta como fallo de arranque. El sondeo AX tampoco confirma el panel Settings independiente. No se cambió el código de la aplicación por ese falso negativo. Hash y metadatos en evidence/release-0.2.json.

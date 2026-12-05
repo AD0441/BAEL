@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-04",
+  "references": [
+    {
+      "path": "../NABERIUS/docs/FAMILY.md",
+      "sha256": "981c9352763048e6fa4ba81c08c9bb99545123bd741f111a231db8cc0f56853a"
+    },
+    {
+      "path": "../NABERIUS/docs/BRAND.md",
+      "sha256": "90729c97e7d0cbff75a7eefcf864ec0b6eec1484b4022dab0eec32bddf5f68f6"
+    },
+    {
+      "path": "../NABERIUS/docs/BRAND_AUDIT.md",
+      "sha256": "95f54da8a269526c316844811a45305b2f47acbd192b2156772c28acc7fb49af"
+    },
+    {
+      "path": "../METATRON/DESIGN.md",
+      "sha256": "f722c2052f6aee16ec3439f69df94ef068e374ec6f4d08d2e4716f874272b942"
+    },
+    {
+      "path": "../NABERIUS/DESIGN.md",
+      "sha256": "ca6ec94063992bcbf6a8690b9e386d335c00a0d442e43ffdb429dc0cefb9cca4"
+    },
+    {
+      "path": "../PAIMON/docs/BRAND.md",
+      "sha256": "4211a92288be54bd33175248b59f14208aac624cbc36c28ddc8f447f8bc115d4"
+    },
+    {
+      "path": "../VAPULA/docs/BRAND.md",
+      "sha256": "2dcd790a9e18f8f79470f02f3eb9d6c668e37d93959ee7eb0638cbfdbc19e549"
+    },
+    {
+      "path": "../RAZIEL/docs/BRAND.md",
+      "sha256": "af096fb11f5f40f76f39ff689e9d5d1eaefe78a2f15eb2ee61ecd91c1b1bf404"
+    },
+    {
+      "path": "../NABERIUS/Resources/Brand/app-icon.png",
+      "sha256": "f563ea7c26a996dadd563cc6c84b1d3986885e98c9ddd0d5921d29229029f774"
+    },
+    {
+      "path": "../PAIMON/Resources/Brand/PAIMON-icon.png",
+      "sha256": "257cb97fc98a09ac5a913ad1f3f1cd72c2351928c4d1ff3577a48cf3cdff0649"
+    }
+  ],
+  "privateSource": "User-provided design brief, retained locally and not distributed."
+}

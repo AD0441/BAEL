@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "build": 2,
+  "architecture": "arm64",
+  "zipBytes": 715733,
+  "sha256": "7764e2d1f98ca290e3d644c6282967eb9bcc1c55eb0fce23d3e802288bc6f398",
+  "signatureVerifiedAfterExtraction": true,
+  "sandbox": true,
+  "networkEntitlement": false,
+  "coreResourceBundleIncluded": true,
+  "localizations": [
+    "es",
+    "en"
+  ],
+  "portableEnglishWindowCaptured": true,
+  "notarized": false
+}

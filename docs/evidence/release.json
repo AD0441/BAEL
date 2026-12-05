@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04",
+  "version": "0.1.0",
+  "build": 1,
+  "configuration": "release",
+  "architecture": "arm64",
+  "sdk": "26.5",
+  "toolchain": "Apple Swift 6.4.2",
+  "host": "Apple M1, 8 GB, macOS 27.3",
+  "archiveSHA256": "dd4ff80cc467495e2c6b80ce42fb1e1828194c08906476a5927614f3533ca0c0",
+  "archiveBytes": 667271,
+  "signatureVerifiedAfterExtraction": true,
+  "appSandbox": true,
+  "userSelectedFilesReadWrite": true,
+  "networkEntitlement": false,
+  "testsDebug": {
+    "passed": 33,
+    "suites": 11,
+    "seconds": 1.637
+  },
+  "testsRelease": {
+    "passed": 33,
+    "suites": 11,
+    "seconds": 1.789
+  },
+  "signatureRequirement": "macOS ad-hoc default (cdhash)"
+}
