@@ -4,6 +4,7 @@
 
 ## 0.2.0 · 2026-12-05 · preliminar
 
+- Instalador explícito para Aplicaciones con verificación y retención de dos versiones locales de respaldo.
 - Opciones en la barra lateral y Ajustes nativos de macOS con idioma y apariencia compartidos y persistentes.
 - Interfaz, ayuda, avisos y errores en español e inglés; datos, tokens e identificadores persistidos estables.
 - Capacidad XLSX ampliada a 200.000 posiciones de entrada y 220.000 de salida para IDs; se mantienen los demás límites de bytes, tiempo y bóveda.

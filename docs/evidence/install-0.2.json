@@ -1,0 +1,17 @@
+{
+  "installedVersion": "0.2.0",
+  "build": 2,
+  "signatureVerified": true,
+  "retainedBackups": [
+    {
+      "version": "0.1.0",
+      "sha256": "dd4ff80cc467495e2c6b80ce42fb1e1828194c08906476a5927614f3533ca0c0",
+      "canonicalRoot": true
+    },
+    {
+      "version": "0.2.0",
+      "sha256": "718fcc2f7ebc1f4b3f7c688145347409e860179380e14c484f3218acfe041c91",
+      "canonicalRoot": true
+    }
+  ]
+}

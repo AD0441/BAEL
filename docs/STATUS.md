@@ -6,7 +6,7 @@
 
 Proyecto independiente en BAEL/. Motor texto/XLSX, tokens por proyecto, IDs de registro, campos retirados, restauración selectiva y narrativa, detección acotada, vista previa y confirmación antes de compartir. Bóveda AES-256-GCM, Keychain, reapertura, bloqueo y respaldo con clave independiente. UI SwiftUI, Opciones compartidas con Ajustes, español/inglés, Claro/Oscuro/Sistema, icono/sello propios reproducibles y controles nativos.
 
-Scripts de prueba/build/ejecución, acción Run por proyecto, benchmark CLI y fixture XLSX independiente. Bundle Release arm64 firmado ad hoc con App Sandbox; ZIP reextraído y firma verificada. App abierta en su inicio normal. Código preparado para repositorio público; no instalación sobre otras apps.
+Scripts de prueba/build/ejecución, acción Run por proyecto, benchmark CLI y fixture XLSX independiente. Bundle Release arm64 firmado ad hoc con App Sandbox; ZIP reextraído y firma verificada. App abierta en su inicio normal. Repositorio público [AD0441/BAEL](https://github.com/AD0441/BAEL); instalación local en Aplicaciones autorizada por el usuario el 2026-12-05.
 
 ## Cobertura comprobada
 
@@ -35,3 +35,5 @@ Validación con una selección más amplia de libros sintéticos creados en Exce
 
 ## Ampliación 0.2.0
 Entrada de 200.000 posiciones; salida de 220.000 para IDs, 128/129 columnas y 20.000 filas. Prueba de 5.566×21 posiciones y frontera de 200.000 con texto corto; otros presupuestos de bytes/tiempo/bóveda siguen vigentes. Mensajes y controles en catálogos ES/EN (266 claves), argumentos de usuario opacos y alias de intercambio estables. Revisión visual de Opciones: ship acotado a tres capturas; ver OPTIONS_DESIGN_REVIEW.md. Documentación principal y guías de uso, privacidad, seguridad y límites bilingües.
+
+Instalador explícito con verificación de identidad/firma, staging, recuperación de app anterior ante fallo y retención local de dos versiones de la aplicación. No sustituye los respaldos de bóveda. Guía en INSTALL.md / INSTALL.en.md.

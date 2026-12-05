@@ -15,7 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Check localization catalogs
-        run: python3 script/check_localizations.py
+        run: |
+          python3 script/check_localizations.py
+          python3 -m py_compile script/install_app.py
       - name: Test Debug
         run: ./script/test.sh
       - name: Test Release

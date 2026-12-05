@@ -77,6 +77,10 @@ El script prepara y verifica la firma fuera del Escritorio sincronizado, crea el
 
 En el equipo de desarrollo se usa SDK 26.5 para evitar una macro ausente en otra instalación CLT. `BAEL_SDK` permite elegir un SDK compatible; no se modifica la configuración global.
 
+## Instalar y conservar respaldos
+
+La [guía de instalación](docs/INSTALL.md) explica cómo dejar Bael en Aplicaciones y conservar las dos versiones más recientes en `Respaldos/`, con SHA-256. El instalador es una acción explícita y no cierra una sesión en uso. Los respaldos de la aplicación son independientes de los respaldos de bóveda.
+
 ## Pruebas y documentación
 
 41 pruebas en 13 suites pasan en Debug y Release. Incluyen cifrado, integridad del original, restauración, Unicode, entradas hostiles, traducciones y tablas sintéticas de 116.886 y 200.000 posiciones. Los controles ejecutados y sus límites están en [Validación](docs/VALIDATION.md).

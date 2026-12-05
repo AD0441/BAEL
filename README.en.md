@@ -77,6 +77,10 @@ The script builds and verifies the signature outside the synchronized Desktop, c
 
 The development machine uses SDK 26.5 to avoid a missing macro in another CLT installation. `BAEL_SDK` selects another compatible SDK without changing global configuration.
 
+## Install and retain backups
+
+The [installation guide](docs/INSTALL.en.md) explains how to place Bael in Applications and retain the two newest versions in `Respaldos/`, with SHA-256. Installation is explicit and does not close a running session. App backups are separate from vault backups.
+
 ## Tests and documentation
 
 41 tests in 13 suites pass in Debug and Release. They cover encryption, original integrity, restoration, Unicode, hostile input, localization, and synthetic tables with 116,886 and 200,000 positions. [Validation evidence](docs/VALIDATION.md) records what was executed and its limits.

@@ -9,3 +9,6 @@ dist/
 *.pem
 .env
 .env.*
+Respaldos/
+__pycache__/
+*.py[cod]

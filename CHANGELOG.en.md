@@ -4,6 +4,7 @@
 
 ## 0.2.0 · 2026-12-05 · preview
 
+- Added explicit Applications installation with verification and retention of two local version backups.
 - Added Options in the sidebar and macOS Settings, sharing persistent language and appearance preferences.
 - Added Spanish and English application controls, help, notices and errors. Data, tokens and persisted identifiers remain stable across languages.
 - Increased XLSX input capacity to 200,000 positions, with up to 220,000 output positions for record IDs. Other byte/time/vault limits still apply.
