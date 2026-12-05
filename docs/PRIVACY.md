@@ -2,7 +2,7 @@
 
 Bael no envía archivos, texto, tokens, correspondencias, rutas o metadatos a la red. No contiene IA, cuentas, servicios remotos, telemetría ni comprobación de actualizaciones. Su sandbox no solicita capacidad de cliente/servidor de red. Ko-fi solo se abre por acción explícita del usuario.
 
-Bóvedas en el directorio privado Application Support/Bael/Vaults del contenedor de la app, con UUID como nombre de archivo. Nombre de proyecto, originales, correspondencias, cabeceras y registros quedan cifrados con AES-256-GCM. El sobre expone UUID, versión y formato. Claves en generic passwords del llavero login de macOS, servicio cl.sebastian.Bael.vault.v1 y cuenta UUID, no sincronizables. No se escribe contenido privado en logs propios del producto.
+Bóvedas en la ubicación elegida por el usuario, con nombre de archivo legible. El directorio privado Application Support/Bael/Vaults sigue disponible como destino predeterminado y conserva las bóvedas de versiones anteriores. Originales, correspondencias, cabeceras, registros y nombre interno del proyecto quedan cifrados con AES-256-GCM. El nombre del archivo es visible en Finder; los nombres, rutas y fechas de proyectos recientes se guardan como metadatos locales junto a bookmarks de acceso, sin claves ni contenido de documentos. El sobre expone UUID, versión y formato. Claves en generic passwords del llavero login de macOS, servicio cl.sebastian.Bael.vault.v1 y cuenta UUID, no sincronizables. No se escribe contenido privado en logs propios del producto.
 
 El portapapeles se lee o escribe solo al pulsar Pegar/Copiar. Bael no lo vigila ni garantiza borrar copias gestionadas por macOS u otras aplicaciones. Las vistas originales y restauradas contienen datos sensibles; revisar antes de compartir.
 
@@ -15,3 +15,5 @@ Los originales se abren solo para leer. La app bloquea la sustitución directa d
 Fixtures, capturas y benchmarks del repositorio son exclusivamente sintéticos. La salida seudonimizada sigue pudiendo contener datos identificables por contexto; Bael no declara anonimización certificada.
 
 [English](PRIVACY.en.md)
+
+La carpeta elegida se recuerda mediante un bookmark con permiso de macOS. Cada sesión conserva su acceso al archivo hasta bloquearse/cerrarse. Abrir una bóveda no crea una copia oculta adicional. La búsqueda de proyectos anteriores consulta nombres mediante Llavero solo por acción explícita; muestra el nombre de archivo si no puede desbloquearlo. Cambiar la carpeta predeterminada no traslada archivos. Mover una bóveda es otra acción explícita que verifica el destino antes de retirar el origen.

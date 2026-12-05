@@ -56,3 +56,14 @@ El paquete 0.2.0 incluye explícitamente BAEL_BaelCore.bundle con ambos lproj. F
 ZIP final reextraído y firma estricta verificada. Se abrió la copia portable con idioma inglés por argumento temporal y se inspeccionó una captura directa de su ventana. Un sondeo AX devolvía cero ventanas pese a existir la ventana visible de CoreGraphics; no se interpreta como fallo de arranque. El sondeo AX tampoco confirma el panel Settings independiente. No se cambió el código de la aplicación por ese falso negativo. Hash y metadatos en evidence/release-0.2.json.
 
 Instalación explícita 0.2.0/build2 verificada en Aplicaciones, con apertura de la app instalada y dos respaldos retenidos (0.1.0 y 0.2.0) fuera de Git. Ambos ZIP tienen raíz Bael.app y firmas verificadas al extraer; hashes en evidence/install-0.2.json. La ejecución inicial de [GitHub Actions](https://github.com/AD0441/BAEL/actions/runs/47484178993) pasó catálogos, Debug, Release y empaquetado con Xcode26.5/macOS26. El instalador Python fue ejecutado y comprobado localmente; CI también comprueba su sintaxis.
+
+
+## 0.3.0 · ubicaciones elegidas y reapertura
+
+45 pruebas en 15 suites pasan en Debug y Release. Se añaden creación exclusiva/no sobrescritura de enlaces o archivos, permisos0600, nombres legibles acotados, persistencia de recientes y reapertura/traslado con correspondencias conservadas. Las claves de las pruebas de Workspace son sintéticas y se limpian al terminar.
+
+Además se ejecutó el bundle Debug real dentro de App Sandbox en dos procesos sucesivos, con una carpeta externa seleccionada por NSOpenPanel. El segundo resolvió el bookmark persistido, restauró texto, guardó nuevas correspondencias, trasladó el archivo y volvió a abrirlo. Cinco resultados verdaderos en evidence/external-project-cycle-0.3.json, sin claves ni rutas privadas. La prueba eliminó sus archivos y entrada Keychain propios. No inspeccionó ni trasladó bóvedas reales del usuario.
+
+Las nuevas capturas de Opciones ES/claro, EN/oscuro mínimo, Inicio con Recientes y las hojas Crear proyecto/Proyectos anteriores muestran datos ficticios y una ruta ilustrativa. Las primeras capturas transparentes de las hojas no sirvieron como evidencia y se sustituyeron tras usar superficie semántica opaca. Las portadas son recreaciones promocionales generadas con IA, separadas de estas capturas. No se afirma validación integral de todos los proveedores de archivos, accesibilidad o sistemas macOS.
+
+Cierre visual: el revisor independiente devolvió ship para cinco capturas, portadas ES/EN, Markdown y código muestreado, sin correcciones materiales. Ver PROJECT_LOCATIONS_DESIGN_REVIEW.md. ZIP Release reextraído y verificado; versión0.3.0/build3 instalada en Aplicaciones y abierta. Retención de respaldos0.2.0/0.3.0 comprobada, con hashes en install-0.3.json. No se publicó un binario notarizado.

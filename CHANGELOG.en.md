@@ -2,6 +2,17 @@
 
 [Español](CHANGELOG.md)
 
+## 0.3.0 · 2026-12-05 · preview
+
+- Create projects with readable vault filenames and a chosen location in a macOS panel.
+- Configure the default vault folder in Options and access it directly in panels and Finder.
+- Open recents and explicitly look up names of projects from earlier versions.
+- Change vault filenames/locations while preserving keys and mappings; no automatic file migration.
+- Retain selected-file access with bookmarks and open the chosen file without an extra hidden copy.
+- Add family-style GitHub presentation with Spanish/English promotional covers and real synthetic-data screenshots.
+- Verify 45 Swift tests, three installer tests and a two-launch sandbox cycle using an external folder.
+- Document the future DOCX/PDF batch workflow, not yet implemented.
+
 ## 0.2.0 · 2026-12-05 · preview
 
 - Added explicit Applications installation with verification and retention of two local version backups.

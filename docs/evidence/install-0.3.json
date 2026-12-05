@@ -1,0 +1,19 @@
+{
+  "version": "0.3.0",
+  "build": 3,
+  "signatureVerified": true,
+  "languages": [
+    "es",
+    "en"
+  ],
+  "retainedBackups": [
+    {
+      "version": "0.2.0",
+      "sha256": "a9d65ec8a7f10442be4a81e4d98af063027bfff1c974b270b73ece0f9476a5d1"
+    },
+    {
+      "version": "0.3.0",
+      "sha256": "d725c912928637741ad6d2df7e8d0a3ff7129a6e41e3bcee0333846a36a64925"
+    }
+  ]
+}

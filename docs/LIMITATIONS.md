@@ -1,4 +1,4 @@
-# Límites de 0.2.0
+# Límites de 0.3.0
 
 - Seudonimización reversible, sin garantía de anonimato. No evaluación estadística de reidentificación ni clasificación semántica mediante IA.
 - Solo texto UTF-8 y libros XLSX sin contraseña. Una hoja seleccionada por operación; primera fila como encabezado único. No reconstrucción del estilo, gráficos, comentarios o estructura original de Excel.
@@ -19,3 +19,5 @@
 Opciones comparte preferencias de idioma (español/inglés) y apariencia entre la sidebar y Ajustes de macOS. El idioma cambia la interfaz y los mensajes; nombres, celdas, tokens y alias persistidos conservan su contenido. Los menús y selectores propios de macOS pueden seguir el idioma del sistema. Los límites de bytes, tiempo, nodos, registros y correspondencias se aplican además del total de posiciones: alcanzar uno puede requerir dividir el archivo antes.
 
 [English](LIMITATIONS.en.md)
+
+Ubicaciones: el destino predeterminado no mueve bóvedas anteriores. La consulta de la carpeta privada anterior revisa hasta 50 archivos y puede pedir autorización del Llavero; los recientes guardan hasta 10 entradas. No se ha comprobado cada proveedor de archivos, volumen remoto o sincronización. Nombres y rutas son metadatos visibles; el contenido permanece cifrado. DOCX/PDF por lotes siguen como propuesta, no como formatos admitidos.

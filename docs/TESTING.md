@@ -38,3 +38,5 @@ Incluye datos sintéticos, tokens de nombre, RUT retirado, columna de análisis 
 BaelBench admite `--validate-file /ruta/al/archivo.xlsx` para validación local explícita, sin guardar datos ni claves: usa columnas Nombre/Name y RUT cuando existen y comprueba además conservar todas las columnas. Solo imprime cantidades y booleanos; no nombres, rutas, tokens ni valores. No envíes sus entradas o resultados privados al repositorio.
 
 Instalador: `python3 Tests/InstallerTests.py` comprueba restauración de la app anterior ante fallo después de sustituirla, retención de solo dos versiones tras tres instalaciones y rechazo de actualización con sesión activa. Usa bundles desechables firmados con `/usr/bin/true`, sin abrir apps ni tocar Aplicaciones reales.
+
+0.3 añade ProjectFileTests y ProjectBookmarkTests. La comprobación de permisos persistentes se ejecuta explícitamente con los flags de desarrollo --verify-external-project-create / --verify-external-project-reopen sobre una carpeta elegida y una suite de preferencias sintética; el resultado público contiene solo booleanos. No reutilizar esos flags con proyectos reales.

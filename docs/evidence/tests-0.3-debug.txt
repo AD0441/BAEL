@@ -1,0 +1,191 @@
+warning: 'zipfoundation': <workspace>/BAEL/.build/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 300]
+[Planning deferred tasks]
+[4 / 23]
+[6 / 25] ZIPFoundation
+[15 / 43] ZIPFoundation
+[17 / 43] ZIPFoundation
+[19 / 43] BaelCore
+[27 / 46] ZIPFoundation
+[27 / 46] BaelCore
+[30 / 48] BaelCore
+[31 / 48] BaelCore
+[33 / 52] BaelFormats
+[35 / 52] BaelFormats
+[40 / 60] BaelApp
+[45 / 62] ZIPFoundation
+[47 / 62] BaelCore
+<workspace>/BAEL/Package.swift: BaelCore: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[47 / 62] BaelFormats
+[55 / 80] BaelBench-product
+[59 / 80] BaelFormats
+<workspace>/BAEL/Package.swift: BaelFormats: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[62 / 80] Bael-product
+[66 / 79] Bael-product
+[71 / 82] BaelApp
+[73 / 84]
+[74 / 84] Bael-product
+[74 / 84] BaelApp
+[74 / 84] BaelBench-product<workspace>/BAEL/Package.swift: BaelBench-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<workspace>/BAEL/Package.swift: BaelBench-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+
+[75 / 85] Bael-product
+[75 / 85] BaelApp
+<workspace>/BAEL/Package.swift: BaelApp: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[77 / 85] Bael-product
+<workspace>/BAEL/Package.swift: Bael-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<workspace>/BAEL/Package.swift: Bael-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[79 / 87] Bael-product
+[82 / 87] BaelTests-product
+[90 / 95] BaelTests-product
+[94 / 97] BaelTests-product
+<workspace>/BAEL/Package.swift: BaelTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+<workspace>/BAEL/Package.swift: BaelTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[97 / 101] BaelTests-product
+Build complete! (10,25 s)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ProjectFileTests started.
+◇ Suite StorageBudgetTests started.
+◇ Suite ProjectBookmarkTests started.
+◇ Suite FormatTests started.
+◇ Suite IndependentFixtureTests started.
+◇ Suite TokenTests started.
+◇ Suite SessionTests started.
+◇ Suite GraphemeTests started.
+◇ Suite BoundaryTests started.
+◇ Suite UnicodeTests started.
+◇ Suite VaultTests started.
+◇ Test "repeated removed shared strings are bounded before JSON encoding" started.
+◇ Suite TableTests started.
+◇ Test "exclusive creation never truncates an existing file or follows a symlink" started.
+◇ Test "chosen vault survives a new workspace and relocation preserves its key and mappings" started.
+◇ Suite CapacityTests started.
+◇ Test "recent project bookmarks persist and update without storing document contents" started.
+◇ Test "XLSX round trip preserves cell types and date system without active content" started.
+◇ Test "hostile or unsupported worksheet fails without evaluation" started.
+◇ Test "protected export contains no private marker in any ZIP part" started.
+◇ Test "unsafe ZIP paths are rejected" started.
+◇ Test "CDATA cell text is preserved instead of silently discarded" started.
+◇ Test "independent OOXML fixture resolves relationships and omits hidden data" started.
+◇ Test "protection uses exact longest matches and stable project tokens" started.
+◇ Test "local suggestions do not invent person detection" started.
+◇ Suite FileIntegrityTests started.
+◇ Test "restoration never processes a restored original again" started.
+◇ Test "a fragment cannot consume only part of a grapheme" started.
+◇ Test "readable filenames sanitize path separators and stay within filesystem limits" started.
+◇ Test "reserved delimiters are rejected before protection" started.
+◇ Test "cancelling a session change locks UI and workspace together" started.
+◇ Test "dictionaries are isolated by category and scope" started.
+◇ Test "boundary whitespace survives compact XLSX text emission" started.
+◇ Test "restored plaintext expansion is bounded too" started.
+◇ Test "record IDs fit when data has nearly 100000 positions" started.
+◇ Test "selective restoration preserves other categories and unknown tokens" started.
+◇ Test "no exact matches cannot be presented as protected text" started.
+◇ Test "128 input columns remain readable after adding record ID" started.
+◇ Test "generated header collision is rejected before changing vault" started.
+◇ Test "canonically equivalent spellings keep their original UTF8 bytes" started.
+◇ Test "token expansion is bounded to a reloadable result" started.
+◇ Test "atomic file save reopens and enforces bounded reads" started.
+◇ Suite LocalizationTests started.
+◇ Test "broken token beside a valid token is still an incident" started.
+◇ Test case passing 1 argument kind → "formula" to "hostile or unsupported worksheet fails without evaluation" started.
+◇ Test "authenticated ciphertext contains no original plaintext and round trips" started.
+◇ Test "ciphertext tampering and metadata tampering are rejected" started.
+◇ Test case passing 1 argument kind → "entity" to "hostile or unsupported worksheet fails without evaluation" started.
+◇ Test case passing 1 argument kind → "oversized" to "hostile or unsupported worksheet fails without evaluation" started.
+◇ Test case passing 1 argument cluster → "Á" to "a fragment cannot consume only part of a grapheme" started.
+◇ Test case passing 1 argument cluster → "👍🏽" to "a fragment cannot consume only part of a grapheme" started.
+◇ Test case passing 1 argument text → "Texto [[PER_ya]]" to "reserved delimiters are rejected before protection" started.
+◇ Test case passing 1 argument text → "Texto [[abierto" to "reserved delimiters are rejected before protection" started.
+◇ Test case passing 1 argument cluster → "👩‍💻" to "a fragment cannot consume only part of a grapheme" started.
+◇ Test case passing 1 argument text → "Texto cerrado]]" to "reserved delimiters are rejected before protection" started.
+◇ Test "selective table restore keeps removed RUT out of output" started.
+◇ Test "column reordering follows headers rather than positions" started.
+◇ Test "ambiguous or unknown record IDs fail closed" started.
+◇ Test "restores removed fields after reordering rows and adding analysis columns" started.
+◇ Test "typed cells survive protection and restoration" started.
+◇ Test "known tokens cannot be reassigned to a different record" started.
+◇ Test "large workbook with a new ID column remains reloadable" started.
+◇ Test "maximum text positions including record IDs fit the XML parser budget" started.
+◇ Test "input positions over budget fail before creating records" started.
+◇ Test "capacity errors identify the actual cause" started.
+✔ Test "unsafe ZIP paths are rejected" passed after 0.019 seconds.
+✔ Test "exclusive creation never truncates an existing file or follows a symlink" passed after 0.019 seconds.
+✔ Test "hostile or unsupported worksheet fails without evaluation" with 3 test cases passed after 0.019 seconds.
+◇ Test "file import and new exports keep original bytes intact" started.
+✔ Test "CDATA cell text is preserved instead of silently discarded" passed after 0.019 seconds.
+✔ Test "XLSX round trip preserves cell types and date system without active content" passed after 0.019 seconds.
+✔ Test "protected export contains no private marker in any ZIP part" passed after 0.019 seconds.
+✔ Test "readable filenames sanitize path separators and stay within filesystem limits" passed after 0.019 seconds.
+✔ Test "independent OOXML fixture resolves relationships and omits hidden data" passed after 0.019 seconds.
+✔ Test "reserved delimiters are rejected before protection" with 3 test cases passed after 0.019 seconds.
+✔ Test "a fragment cannot consume only part of a grapheme" with 3 test cases passed after 0.019 seconds.
+✔ Test "restoration never processes a restored original again" passed after 0.019 seconds.
+✔ Test "local suggestions do not invent person detection" passed after 0.019 seconds.
+✔ Test "no exact matches cannot be presented as protected text" passed after 0.019 seconds.
+◇ Test case passing 1 argument kind → "duplicate" to "ambiguous or unknown record IDs fail closed" started.
+◇ Test case passing 1 argument kind → "missing" to "ambiguous or unknown record IDs fail closed" started.
+◇ Test case passing 1 argument kind → "foreign" to "ambiguous or unknown record IDs fail closed" started.
+✔ Test "selective restoration preserves other categories and unknown tokens" passed after 0.020 seconds.
+✔ Test "canonically equivalent spellings keep their original UTF8 bytes" passed after 0.020 seconds.
+✔ Test "dictionaries are isolated by category and scope" passed after 0.036 seconds.
+✔ Test "protection uses exact longest matches and stable project tokens" passed after 0.036 seconds.
+✔ Test "generated header collision is rejected before changing vault" passed after 0.036 seconds.
+✔ Test "boundary whitespace survives compact XLSX text emission" passed after 0.036 seconds.
+◇ Test "display language does not change persisted aliases or restored values" started.
+◇ Test "capacity messages explain the true limit in both languages" started.
+◇ Test "messages translate while interpolated data stays opaque" started.
+✔ Test "broken token beside a valid token is still an incident" passed after 0.036 seconds.
+✔ Test "atomic file save reopens and enforces bounded reads" passed after 0.036 seconds.
+✔ Test "ciphertext tampering and metadata tampering are rejected" passed after 0.036 seconds.
+✔ Test "selective table restore keeps removed RUT out of output" passed after 0.060 seconds.
+✔ Test "column reordering follows headers rather than positions" passed after 0.060 seconds.
+✔ Test "ambiguous or unknown record IDs fail closed" with 3 test cases passed after 0.060 seconds.
+✔ Test "restores removed fields after reordering rows and adding analysis columns" passed after 0.059 seconds.
+✔ Test "typed cells survive protection and restoration" passed after 0.057 seconds.
+✔ Test "known tokens cannot be reassigned to a different record" passed after 0.057 seconds.
+✔ Test "restored plaintext expansion is bounded too" passed after 0.072 seconds.
+✔ Test "authenticated ciphertext contains no original plaintext and round trips" passed after 0.072 seconds.
+✔ Test "128 input columns remain readable after adding record ID" passed after 0.072 seconds.
+✔ Test "capacity errors identify the actual cause" passed after 0.057 seconds.
+✔ Suite FormatTests passed after 0.078 seconds.
+✔ Suite IndependentFixtureTests passed after 0.078 seconds.
+✔ Test "input positions over budget fail before creating records" passed after 0.063 seconds.
+✔ Suite TokenTests passed after 0.078 seconds.
+✔ Suite GraphemeTests passed after 0.078 seconds.
+✔ Suite UnicodeTests passed after 0.078 seconds.
+✔ Test "display language does not change persisted aliases or restored values" passed after 0.042 seconds.
+✔ Test "messages translate while interpolated data stays opaque" passed after 0.042 seconds.
+✔ Test "file import and new exports keep original bytes intact" passed after 0.059 seconds.
+✔ Suite VaultTests passed after 0.079 seconds.
+✔ Test "capacity messages explain the true limit in both languages" passed after 0.042 seconds.
+✔ Suite TableTests passed after 0.079 seconds.
+✔ Suite LocalizationTests passed after 0.078 seconds.
+✔ Suite FileIntegrityTests passed after 0.079 seconds.
+✔ Test "recent project bookmarks persist and update without storing document contents" passed after 0.090 seconds.
+✔ Suite ProjectBookmarkTests passed after 0.090 seconds.
+✔ Test "cancelling a session change locks UI and workspace together" passed after 0.104 seconds.
+✔ Suite SessionTests passed after 0.105 seconds.
+✔ Test "chosen vault survives a new workspace and relocation preserves its key and mappings" passed after 0.131 seconds.
+✔ Suite ProjectFileTests passed after 0.131 seconds.
+✔ Test "token expansion is bounded to a reloadable result" passed after 0.475 seconds.
+✔ Test "repeated removed shared strings are bounded before JSON encoding" passed after 1.592 seconds.
+✔ Suite StorageBudgetTests passed after 1.593 seconds.
+✔ Test "record IDs fit when data has nearly 100000 positions" passed after 1.897 seconds.
+✔ Suite BoundaryTests passed after 1.897 seconds.
+✔ Test "large workbook with a new ID column remains reloadable" passed after 3.942 seconds.
+✔ Test "maximum text positions including record IDs fit the XML parser budget" passed after 5.340 seconds.
+✔ Suite CapacityTests passed after 5.356 seconds.
+✔ Test run with 45 tests in 15 suites passed after 5.356 seconds.

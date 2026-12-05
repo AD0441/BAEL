@@ -14,4 +14,7 @@ Changing language does not translate project names, cells, entered text or exist
 
 Opening Options keeps the current processing mode’s work. Switching between Protect and Restore invalidates the old preview to avoid delivering a result under the wrong purpose. Long content remains accessible by scrolling, including at the minimum window size.
 
-![Options in English, Dark appearance](evidence/options-en-minimum-dark.png)
+![Options in English, Dark appearance](evidence/options-0.3-en-minimum-dark.png)
+
+## Projects and vaults
+Choose the default folder used by Create project and Open vault, show it in Finder and look up earlier projects. When a vault is open, show its file or change its name and location. The preferred folder does not move files by itself. [Projects and keys guide](PROJECTS.en.md).

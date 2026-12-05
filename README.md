@@ -6,19 +6,21 @@
   <p>
     <img alt="macOS 14 o posterior" src="https://img.shields.io/badge/macOS-14%2B-183B4A?style=flat-square&amp;logo=apple&amp;logoColor=white">
     <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-arm64-365D72?style=flat-square">
-    <img alt="Código 0.2.0" src="https://img.shields.io/badge/c%C3%B3digo-0.2.0-58616B?style=flat-square">
+    <img alt="Código 0.3.0" src="https://img.shields.io/badge/c%C3%B3digo-0.3.0-58616B?style=flat-square">
     <img alt="Licencia AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-58616B?style=flat-square">
   </p>
   <p><strong>Español</strong> · <a href="README.en.md">English</a> · <a href="#empezar">Empezar</a> · <a href="docs/OPTIONS.md">Opciones</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Apoyar</a></p>
 </div>
 
-![Bael: protección de texto con datos ficticios](docs/evidence/protect-light.png)
+![Bael: privacidad reversible de Excel y texto en tu Mac](docs/assets/promo/photographic-cover.png)
+
+*Composición promocional generada con IA a partir de la identidad y una captura sintética de Bael. [Procedencia](docs/assets/promo/photographic-cover.md). Las capturas de «En uso» muestran la app real.*
 
 **Bael** prepara archivos Excel y textos para analizarlos con herramientas externas. Sustituye identificadores por tokens, guarda sus correspondencias en una bóveda cifrada local y permite restaurarlos después. Los tokens de una tabla también se pueden recuperar dentro de un informe narrativo.
 
 **Creado por Sebastián Pastén F.** Aplicación nativa, procesamiento local y apoyo voluntario, siguiendo la identidad de la familia [METATRON](https://github.com/AD0441/METATRON), [NABERIUS](https://github.com/AD0441/NABERIUS), [PAIMON](https://github.com/AD0441/PAIMON), [VAPULA](https://github.com/AD0441/VAPULA), [RAZIEL](https://github.com/AD0441/RAZIEL) y [ASTAROTH](https://github.com/AD0441/ASTAROTH).
 
-**0.2.0 · build 2 · preliminar.** Añade Opciones, interfaz en español e inglés y capacidad de entrada de 200.000 posiciones. Código fuente AGPL-3.0; paquete de desarrollo local firmado ad hoc. Sin Developer ID ni notarización. La compatibilidad ejecutada es M1/macOS 27.3; macOS 14 es el mínimo de despliegue, pendiente de comprobación en ese sistema.
+**0.3.0 · build 3 · preliminar.** Permite elegir carpeta y nombre de bóveda, encontrar proyectos recientes y anteriores, y cambiar su ubicación. Interfaz en español e inglés y capacidad de entrada de 200.000 posiciones. Código fuente AGPL-3.0; paquete de desarrollo local firmado ad hoc. Sin Developer ID ni notarización. La compatibilidad ejecutada es M1/macOS 27.3; macOS 14 es el mínimo de despliegue, pendiente de comprobación en ese sistema.
 
 ## Simplicidad con impacto
 
@@ -37,8 +39,8 @@
 
 ## Empezar
 
-1. Construye y abre Bael con los comandos siguientes. El ZIP local queda en `dist/Bael-0.2.0.zip`.
-2. Crea un proyecto. Su bóveda cifrada se guarda en el contenedor privado de la app y su clave en Keychain.
+1. Construye y abre Bael con los comandos siguientes. El ZIP local queda en `dist/Bael-0.3.0.zip`.
+2. Crea un proyecto y elige el nombre y la ubicación de su archivo `.bael`. La carpeta predeterminada se configura en Opciones y la clave se guarda en el Llavero.
 3. En **Proteger**, pega texto y añade fragmentos exactos, o abre un XLSX y elige tratamientos por columna.
 4. Pulsa **Revisar protección**, revisa y confirma antes de copiar o guardar. Las instrucciones para la IA ayudan a conservar los tokens.
 5. En **Restaurar**, abre la respuesta con la misma bóveda y selecciona las categorías. Un informe narrativo se restaura como Texto aunque su origen sea Excel.
@@ -47,11 +49,17 @@
 
 Prueba primero con el [Excel completamente sintético](Tests/BaelTests/Fixtures/Registro-sintetico.xlsx): tokeniza Nombre, retira RUT y conserva Promedio/Asistencia. Su [generador independiente](script/make_examples.py) no usa el escritor XLSX de Bael. El botón Ejemplo ficticio ofrece otro caso de texto. Todas las capturas y fixtures públicos utilizan datos ficticios.
 
+## En uso
+
+![Proyecto y recientes con datos ficticios](docs/evidence/projects-0.3-en-light.png)
+
+![Crear un proyecto y elegir su ubicación](docs/evidence/new-project-0.3-es.png)
+
 ## Opciones
 
-![Opciones de Bael en español](docs/evidence/options-es-light.png)
+![Opciones de Bael en español](docs/evidence/options-0.3-es-light.png)
 
-El mismo apartado está disponible en la barra lateral y en **Bael → Ajustes…** (`⌘,`). Reúne idioma, apariencia, capacidad, privacidad y Acerca de. [Guía de Opciones](docs/OPTIONS.md).
+El mismo apartado está disponible en la barra lateral y en **Bael → Ajustes…** (`⌘,`). Reúne idioma, apariencia, capacidad, privacidad y Acerca de. [Guía de Opciones](docs/OPTIONS.md) · [Proyectos, bóvedas y claves](docs/PROJECTS.md).
 
 ## Límites que debes conocer
 
@@ -77,13 +85,17 @@ El script prepara y verifica la firma fuera del Escritorio sincronizado, crea el
 
 En el equipo de desarrollo se usa SDK 26.5 para evitar una macro ausente en otra instalación CLT. `BAEL_SDK` permite elegir un SDK compatible; no se modifica la configuración global.
 
+## Informes por lotes
+
+El [flujo propuesto de informes por lotes](docs/BATCH_REPORTS.md) describe cómo generar Word con tokens, restaurarlos en conjunto y crear después los PDF. Ese módulo todavía no está implementado; esta versión admite XLSX y texto.
+
 ## Instalar y conservar respaldos
 
 La [guía de instalación](docs/INSTALL.md) explica cómo dejar Bael en Aplicaciones y conservar las dos versiones más recientes en `Respaldos/`, con SHA-256. El instalador es una acción explícita y no cierra una sesión en uso. Los respaldos de la aplicación son independientes de los respaldos de bóveda.
 
 ## Pruebas y documentación
 
-41 pruebas en 13 suites pasan en Debug y Release. Incluyen cifrado, integridad del original, restauración, Unicode, entradas hostiles, traducciones y tablas sintéticas de 116.886 y 200.000 posiciones. Los controles ejecutados y sus límites están en [Validación](docs/VALIDATION.md).
+45 pruebas en 15 suites pasan en Debug y Release. Incluyen cifrado, integridad del original, restauración, Unicode, entradas hostiles, traducciones y tablas sintéticas de 116.886 y 200.000 posiciones. Los controles ejecutados y sus límites están en [Validación](docs/VALIDATION.md).
 
 [Estado](docs/STATUS.md) · [Pruebas](docs/TESTING.md) · [Privacidad](docs/PRIVACY.md) · [Seguridad](SECURITY.md) · [Opciones](docs/OPTIONS.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Diseño](DESIGN.md) · [Marca](docs/BRAND.md) · [Cambios](CHANGELOG.md)
 

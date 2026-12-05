@@ -1,6 +1,6 @@
-# Bael · estado de 0.2.0
+# Bael · estado de 0.3.0
 
-2026-12-05 · build 2 · preliminar.
+2026-12-05 · build 3 · preliminar.
 
 ## Implementado
 
@@ -10,7 +10,7 @@ Scripts de prueba/build/ejecución, acción Run por proyecto, benchmark CLI y fi
 
 ## Cobertura comprobada
 
-41 pruebas en 13 suites pasan en Debug y Release. Cinco comprobaciones reales del bundle Debug dentro del sandbox pasan. Nueve capturas de contenido de ventana, controles básicos de teclado e icono resuelto por macOS. Benchmark final de 10.000 registros: 0.99 s totales, correct=true. Evidencia y límites en VALIDATION.md.
+45 pruebas en 15 suites pasan en Debug y Release. Cinco comprobaciones reales del bundle Debug dentro del sandbox pasan. Nueve capturas de contenido de ventana, controles básicos de teclado e icono resuelto por macOS. Benchmark final de 10.000 registros: 0.99 s totales, correct=true. Evidencia y límites en VALIDATION.md.
 
 ## Aceptación y límites
 
@@ -37,3 +37,8 @@ Validación con una selección más amplia de libros sintéticos creados en Exce
 Entrada de 200.000 posiciones; salida de 220.000 para IDs, 128/129 columnas y 20.000 filas. Prueba de 5.566×21 posiciones y frontera de 200.000 con texto corto; otros presupuestos de bytes/tiempo/bóveda siguen vigentes. Mensajes y controles en catálogos ES/EN (266 claves), argumentos de usuario opacos y alias de intercambio estables. Revisión visual de Opciones: ship acotado a tres capturas; ver OPTIONS_DESIGN_REVIEW.md. Documentación principal y guías de uso, privacidad, seguridad y límites bilingües.
 
 Instalador explícito con verificación de identidad/firma, staging, recuperación de app anterior ante fallo y retención local de dos versiones de la aplicación. No sustituye los respaldos de bóveda. Guía en INSTALL.md / INSTALL.en.md.
+
+## Proyectos y ubicación 0.3.0
+Creación con nombre de archivo legible y destino elegido; carpeta predeterminada en Opciones; recientes persistentes, consulta explícita de bóvedas anteriores y cambio de nombre/ubicación. Abrir trabaja sobre el archivo elegido, sin copia privada oculta. Bookmarks app-scope y acceso durante sesión. No migración automática de bóvedas reales.
+
+Prueba sandbox real en dos lanzamientos con carpeta externa elegida mediante panel nativo: creación, resolución de bookmarks, restauración, nueva protección/guardado y cambio de nombre/reapertura; cinco controles verdaderos en external-project-cycle-0.3.json. Se limpiaron exclusivamente archivos y clave sintéticos de esa comprobación. Tres pruebas del instalador siguen pasando. Portadas promocionales ES/EN, cinco capturas nuevas y guía de proyectos/claves. DOCX/PDF por lotes es propuesta documentada en BATCH_REPORTS, no soporte implementado.

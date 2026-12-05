@@ -2,6 +2,17 @@
 
 [English](CHANGELOG.en.md)
 
+## 0.3.0 · 2026-12-05 · preliminar
+
+- Crear proyectos con nombre legible de bóveda y ubicación elegida en un panel de macOS.
+- Configurar carpeta predeterminada en Opciones y encontrarla directamente en los paneles y Finder.
+- Abrir recientes y consultar nombres de proyectos de versiones anteriores por acción explícita.
+- Cambiar nombre/ubicación de la bóveda sin perder su clave ni correspondencias; no se mueven archivos automáticamente.
+- Conservar permisos de archivos elegidos mediante bookmarks y abrir el archivo seleccionado sin copia oculta adicional.
+- Presentación GitHub de familia con portadas promocionales ES/EN y capturas reales de datos ficticios.
+- 45 pruebas Swift, tres del instalador y un ciclo sandbox de dos lanzamientos con carpeta externa verificados.
+- Documentar el flujo futuro DOCX/PDF por lotes; todavía no implementado.
+
 ## 0.2.0 · 2026-12-05 · preliminar
 
 - Instalador explícito para Aplicaciones con verificación y retención de dos versiones locales de respaldo.

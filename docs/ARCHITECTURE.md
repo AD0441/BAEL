@@ -21,3 +21,6 @@ Protección: snapshot de entrada → selección → candidato de bóveda → val
 Cancelación: trabajo pesado comprueba cancelación; la presentación bloquea actor y vista conjuntamente antes de permitir continuar. La cancelación tras un commit puede conservar correspondencias adicionales válidas. La cancelación de una creación/apertura no permite seguir mostrando un proyecto mientras se escribe en otro.
 
 Los scripts construyen un bundle temporal fuera del Escritorio sincronizado, firman ad hoc con App Sandbox, verifican y empaquetan en ZIP local. La acción Run de Codex llama al mismo script cuando BAEL está abierto como proyecto. No se instala automáticamente ni se crea un remoto.
+
+## Ubicaciones 0.3.0
+Workspace opera sobre la URL elegida y Session conserva ScopedFileAccess. ProjectLocations guarda bookmarks de carpeta y recientes (metadatos de proyecto) separados de las claves; Opciones comparte la preferencia con los paneles. La creación usa archivo exclusivo 0600. El traslado verifica destino y origen y cambia la sesión solo después de retirar el origen; ante fallo intenta retirar solo la nueva copia. La búsqueda de nombres anteriores no sustituye la sesión activa. El contrato criptográfico y los tokens permanecen versión1, independientes del nombre/ruta.

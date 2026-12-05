@@ -1,4 +1,4 @@
-# Bael 0.2.0 limits
+# Bael 0.3.0 limits
 
 [Español](LIMITATIONS.md)
 
@@ -20,3 +20,5 @@
 - Spanish/English UI selection persists. User data, names, tokens and persisted aliases stay unchanged. System menus/panels may follow macOS language.
 
 Position counts are only one budget. Byte size, parser time, nodes, records and mappings can require splitting a file before the position limit is reached.
+
+Locations: changing the default does not move earlier vaults. Explicit lookup inspects up to 50 private-folder files and may request Keychain authorization; recents retain up to 10 entries. Not every file provider, remote volume or sync service has been tested. Names and paths are visible metadata; contents stay encrypted. DOCX/PDF batch processing remains a proposal, not a supported format.

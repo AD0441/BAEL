@@ -6,19 +6,21 @@
   <p>
     <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-183B4A?style=flat-square&amp;logo=apple&amp;logoColor=white">
     <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-arm64-365D72?style=flat-square">
-    <img alt="Source 0.2.0" src="https://img.shields.io/badge/source-0.2.0-58616B?style=flat-square">
+    <img alt="Source 0.3.0" src="https://img.shields.io/badge/source-0.3.0-58616B?style=flat-square">
     <img alt="AGPL-3.0 license" src="https://img.shields.io/badge/license-AGPL--3.0-58616B?style=flat-square">
   </p>
   <p><a href="README.md">Español</a> · <strong>English</strong> · <a href="#getting-started">Get started</a> · <a href="docs/OPTIONS.en.md">Options</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Support</a></p>
 </div>
 
-![Bael welcome screen in English, using fictional data](docs/evidence/welcome-en-light.png)
+![Bael: reversible privacy for Excel and text on your Mac](docs/assets/promo/photographic-cover.en.png)
+
+*AI-generated promotional composition based on Bael’s identity and a synthetic screenshot. [Provenance](docs/assets/promo/photographic-cover.md). The screenshots under “In use” show the real app.*
 
 **Bael** prepares Excel files and text for analysis with external tools. It replaces identifiers with tokens, stores their mappings in an encrypted local vault, and restores them afterward. Table tokens can also be restored inside a narrative report.
 
 **Creado por Sebastián Pastén F.** Native tools, local processing and voluntary support, following the visual family of [METATRON](https://github.com/AD0441/METATRON), [NABERIUS](https://github.com/AD0441/NABERIUS), [PAIMON](https://github.com/AD0441/PAIMON), [VAPULA](https://github.com/AD0441/VAPULA), [RAZIEL](https://github.com/AD0441/RAZIEL) and [ASTAROTH](https://github.com/AD0441/ASTAROTH).
 
-**0.2.0 · build 2 · preview.** Adds Options, Spanish and English UI, and a 200,000-position input budget. AGPL-3.0 source; locally built, ad hoc signed development package. No Developer ID or notarization. Tested on M1/macOS 27.3; macOS 14 is the deployment target and has not been tested directly.
+**0.3.0 · build 3 · preview.** Adds chosen vault folders and readable filenames, recent and earlier project access, and vault relocation. Spanish and English UI, with a 200,000-position input budget. AGPL-3.0 source; locally built, ad hoc signed development package. No Developer ID or notarization. Tested on M1/macOS 27.3; macOS 14 is the deployment target and has not been tested directly.
 
 ## Simplicity with impact
 
@@ -37,8 +39,8 @@
 
 ## Getting started
 
-1. Build and open Bael using the commands below. The local ZIP is `dist/Bael-0.2.0.zip`.
-2. Create a project. Its encrypted vault is stored in the app’s private container and its key in Keychain.
+1. Build and open Bael using the commands below. The local ZIP is `dist/Bael-0.3.0.zip`.
+2. Create a project and choose its `.bael` filename and location. The default folder is configured in Options; the key is saved in Keychain.
 3. In **Protect**, paste text and add exact fragments, or open an XLSX and choose treatments by column.
 4. Select **Review protection**, inspect the result and confirm before copying or saving. The AI instructions help preserve tokens.
 5. In **Restore**, open the response with the same vault and select categories. A narrative report uses Text even when the source was Excel.
@@ -47,11 +49,17 @@
 
 Start with the [fully synthetic Excel fixture](Tests/BaelTests/Fixtures/Registro-sintetico.xlsx): tokenize Nombre, remove RUT and keep Promedio/Asistencia. Its [independent generator](script/make_examples.py) does not use Bael’s writer. Load fictional example also provides text data. All public screenshots and fixtures use fictional data.
 
+## In use
+
+![Projects and recents with fictional data](docs/evidence/projects-0.3-en-light.png)
+
+![Create a project and choose its location](docs/evidence/new-project-0.3-es.png)
+
 ## Options
 
-![Bael Options in English and Dark appearance](docs/evidence/options-en-minimum-dark.png)
+![Bael Options in English and Dark appearance](docs/evidence/options-0.3-en-minimum-dark.png)
 
-The same section is available in the sidebar and **Bael → Settings…** (`⌘,`). It groups language, appearance, capacity, privacy and About. [Options guide](docs/OPTIONS.en.md).
+The same section is available in the sidebar and **Bael → Settings…** (`⌘,`). It groups language, appearance, capacity, privacy and About. [Options guide](docs/OPTIONS.en.md) · [Projects, vaults and keys](docs/PROJECTS.en.md).
 
 ## Limits you should know
 
@@ -77,13 +85,17 @@ The script builds and verifies the signature outside the synchronized Desktop, c
 
 The development machine uses SDK 26.5 to avoid a missing macro in another CLT installation. `BAEL_SDK` selects another compatible SDK without changing global configuration.
 
+## Batch reports
+
+The [proposed batch report workflow](docs/BATCH_REPORTS.en.md) describes Word generation with tokens, batch restoration and subsequent PDF creation. That module is not implemented yet; this version supports XLSX and text.
+
 ## Install and retain backups
 
 The [installation guide](docs/INSTALL.en.md) explains how to place Bael in Applications and retain the two newest versions in `Respaldos/`, with SHA-256. Installation is explicit and does not close a running session. App backups are separate from vault backups.
 
 ## Tests and documentation
 
-41 tests in 13 suites pass in Debug and Release. They cover encryption, original integrity, restoration, Unicode, hostile input, localization, and synthetic tables with 116,886 and 200,000 positions. [Validation evidence](docs/VALIDATION.md) records what was executed and its limits.
+45 tests in 15 suites pass in Debug and Release. They cover encryption, original integrity, restoration, Unicode, hostile input, localization, and synthetic tables with 116,886 and 200,000 positions. [Validation evidence](docs/VALIDATION.md) records what was executed and its limits.
 
 [Options](docs/OPTIONS.en.md) · [Privacy](docs/PRIVACY.en.md) · [Security](SECURITY.en.md) · [Limits](docs/LIMITATIONS.en.md) · [Changes](CHANGELOG.en.md) · [Architecture, Spanish](docs/ARCHITECTURE.md) · [Design, Spanish](DESIGN.md)
 

@@ -1,0 +1,15 @@
+{
+  "version": "0.3.0",
+  "build": 3,
+  "zipBytes": 785559,
+  "sha256": "17356ee46983034dde6d79c508c29722686bb4a87dfca98d7d752159e4d9af44",
+  "signatureVerifiedAfterExtraction": true,
+  "sandbox": true,
+  "bookmarksAppScope": true,
+  "networkEntitlement": false,
+  "localizations": [
+    "es",
+    "en"
+  ],
+  "notarized": false
+}

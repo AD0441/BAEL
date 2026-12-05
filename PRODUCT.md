@@ -14,7 +14,7 @@ Docentes, investigadores y profesionales que necesitan entregar datos protegidos
 Crear proyecto → importar Excel o texto → seleccionar tratamientos → revisar → exportar contenido protegido → analizar externamente → restaurar tablas o texto usando la bóveda correcta.
 
 ## Capabilities and Constraints
-Versión 0.2.0 preliminar implementada: XLSX y texto UTF-8/portapapeles por acción explícita. ID por registro, tokens de contenido, bóveda cifrada, restauración selectiva, revisión de incidencias y exportación limpia. Procesamiento local offline sin IA, cuentas, red ni telemetría. El análisis externo es una acción del usuario fuera de Bael. App local compilada, firmada ad hoc y comprobada dentro de App Sandbox. Cobertura y límites en docs/VALIDATION.md; no equivale a notarización o auditoría de seguridad integral.
+Versión 0.3.0 preliminar implementada: XLSX y texto UTF-8/portapapeles por acción explícita. ID por registro, tokens de contenido, bóveda cifrada, restauración selectiva, revisión de incidencias y exportación limpia. Procesamiento local offline sin IA, cuentas, red ni telemetría. El análisis externo es una acción del usuario fuera de Bael. App local compilada, firmada ad hoc y comprobada dentro de App Sandbox. Cobertura y límites en docs/VALIDATION.md; no equivale a notarización o auditoría de seguridad integral.
 
 ## Brand Commitments
 Familia METATRON/NABERIUS/PAIMON/VAPULA/RAZIEL y continuidad con ASTAROTH. Superficies semánticas, acento petróleo adaptativo, icono azul profundo/marfil y sello geométrico exclusivo. Autoría: Creado por Sebastián Pastén F. Apoyo voluntario Ko-fi C0C51WQ1T0.
@@ -31,3 +31,6 @@ Teclado, foco y controles nativos; Claro/Oscuro/Sistema; español e inglés con 
 
 ## Options Extension 0.2.0
 Opciones en la navegación y Settings nativo comparten idioma y apariencia. Muestra capacidad y privacidad, autoría y Ko-fi con el sistema visual heredado. Catálogos de interfaz/mensajes en español e inglés; datos, tokens y alias de intercambio permanecen estables. Entrada XLSX de 200.000 posiciones y salida de 220.000 con IDs, sujetas a los demás límites.
+
+## Project Locations Extension 0.3.0
+Al crear un proyecto se eligen la ubicación y el nombre legible del archivo .bael. Opciones concentra carpeta predeterminada, acceso Finder y cambio explícito de ubicación. Inicio muestra recientes y una consulta explícita de proyectos anteriores. No se trasladan archivos del usuario automáticamente. Los permisos elegidos persisten con bookmarks de macOS y se mantiene acceso durante la sesión de bóveda. Nombres/rutas de proyectos y metadatos de recientes son visibles; contenidos y correspondencias permanecen cifrados. Las claves siguen en Llavero, sin cambios al mover una bóveda. Portadas promocionales ES/EN siguen la familia y se distinguen de las capturas reales.
