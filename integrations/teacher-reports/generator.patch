@@ -1,0 +1,121 @@
+--- a/scripts/generate_teacher_feedback_reports.py
++++ b/scripts/generate_teacher_feedback_reports.py
+@@ -471,8 +471,10 @@
+ 
+ 
+-def load_main_data(input_path: Path, sheet_name: str) -> tuple[pd.DataFrame, dict[str, int]]:
++def load_main_data(input_path: Path, sheet_name: str, bael_profile=None) -> tuple[pd.DataFrame, dict[str, int]]:
+     if not input_path.exists():
+         raise ReportError(f"No existe el archivo de entrada: {input_path}")
+     df = pd.read_excel(input_path, sheet_name=sheet_name)
++    if bael_profile is not None:
++        df = bael_profile.rename(df, CANONICAL_HEADERS, header_key)
+     df = normalize_columns(df, CANONICAL_HEADERS)
+ 
+@@ -555,8 +557,10 @@
+ 
+ 
+-def load_previous_global_data(input_path: Path, sheet_name: str) -> tuple[pd.DataFrame, dict[str, int]]:
++def load_previous_global_data(input_path: Path, sheet_name: str, bael_profile=None) -> tuple[pd.DataFrame, dict[str, int]]:
+     if not input_path.exists():
+         raise ReportError(f"No existe el archivo de semestre anterior: {input_path}")
+     df = pd.read_excel(input_path, sheet_name=sheet_name)
++    if bael_profile is not None:
++        df = bael_profile.rename(df, CANONICAL_HEADERS, header_key)
+     df = normalize_columns(df, CANONICAL_HEADERS)
+ 
+@@ -1585,4 +1589,5 @@
+     signature_override: tuple[str, str] | None = None,
+     make_pdf: bool = False,
++    bael_profile=None,
+ ) -> tuple[int, int]:
+     reports_dir = output_dir / "informes_docentes"
+@@ -1870,15 +1875,20 @@
+         add_signature_block(document, teacher, report_signature)
+ 
+-        filename = f"Informe_Retroalimentacion_{sanitize_filename(teacher['Nombre Docente'])}_{sanitize_filename(rut)}.docx"
+-        if filename in used_names:
+-            filename = f"Informe_Retroalimentacion_{sanitize_filename(teacher['Nombre Docente'])}_{sanitize_filename(rut)}_{sanitize_filename(teacher['Periodo'])}_{count + 1}.docx"
+-        used_names.add(filename)
+-        campus_dir = reports_dir / campus_folder_name(teacher["Campus"])
+-        campus_dir.mkdir(parents=True, exist_ok=True)
+-        docx_path = campus_dir / filename
+-        document.save(docx_path)
++        if bael_profile is not None:
++            docx_path = bael_profile.reference(teacher, a_rows, document, reports_dir)
++        else:
++            filename = f"Informe_Retroalimentacion_{sanitize_filename(teacher['Nombre Docente'])}_{sanitize_filename(rut)}.docx"
++            if filename in used_names:
++                filename = f"Informe_Retroalimentacion_{sanitize_filename(teacher['Nombre Docente'])}_{sanitize_filename(rut)}_{sanitize_filename(teacher['Periodo'])}_{count + 1}.docx"
++            used_names.add(filename)
++            campus_dir = reports_dir / campus_folder_name(teacher["Campus"])
++            campus_dir.mkdir(parents=True, exist_ok=True)
++            docx_path = campus_dir / filename
++            document.save(docx_path)
+         if soffice_path and convert_docx_to_pdf(docx_path, soffice_path):
+             pdf_count += 1
+         count += 1
++    if bael_profile is not None:
++        bael_profile.write_manifest(reports_dir)
+     return count, pdf_count
+ 
+@@ -2012,4 +2022,6 @@
+ 
+ def display_person_name(name: str) -> str:
++    if re.fullmatch(r"\[\[(PER|RUT|EMAIL|ORG|DIR|TEL|VAL|TXT)_[A-F0-9]{32}\]\]", str(name)):
++        return str(name)
+     words = []
+     for word in str(name or "").strip().split():
+@@ -2356,4 +2368,6 @@
+         help="Hoja del archivo de semestre anterior. Si se omite, usa la misma hoja principal.",
+     )
++    parser.add_argument("--bael-profile", type=Path, help="Perfil JSON exportado por Bael para el Excel protegido.")
++    parser.add_argument("--bael-previous-profile", type=Path, help="Perfil Bael para una referencia histórica del mismo esquema y bóveda.")
+     parser.add_argument("--pdf", action="store_true", help="Generar una versión PDF junto a cada informe DOCX.")
+     parser.add_argument(
+@@ -2383,7 +2397,24 @@
+     args = parse_args(argv or sys.argv[1:])
+     try:
++        bael_profile = None
++        previous_profile = None
++        if args.bael_profile:
++            from bael_profile import BaelProfile
++            bael_profile = BaelProfile(args.bael_profile)
++            if args.pdf or args.emails or args.comments:
++                raise ReportError("Con perfil Bael genera solo Word; restaura el lote en Bael antes de crear PDF. Comentarios/correos requieren su propio flujo protegido.")
++            if args.output.exists() and any(args.output.iterdir()):
++                raise ReportError("Elige una carpeta de salida nueva o vacía para el lote Bael.")
++            if args.previous_input:
++                if not args.bael_previous_profile:
++                    raise ReportError("La referencia histórica necesita --bael-previous-profile.")
++                previous_profile = BaelProfile(args.bael_previous_profile)
++                if previous_profile.vault_id != bael_profile.vault_id or previous_profile.columns != bael_profile.columns or previous_profile.treatments != bael_profile.treatments:
++                    raise ReportError("Normaliza ambas bases al mismo esquema y protégelas con la misma bóveda antes de comparar.")
++        elif args.bael_previous_profile:
++            raise ReportError("Usa --bael-profile junto al perfil histórico.")
+         apply_campus_director_overrides(args.campus_director)
+         question_map = load_question_map(args.question_map)
+-        df, validations = load_main_data(args.input, args.sheet)
++        df, validations = load_main_data(args.input, args.sheet, bael_profile)
+         df = attach_question_metadata(df, question_map)
+         teacher_summary, assignment_summary, question_summary, dimension_summary, strengths_df = build_summaries(
+@@ -2392,5 +2423,5 @@
+         if args.previous_input:
+             previous_sheet = args.previous_sheet or args.sheet
+-            previous_df, previous_validations = load_previous_global_data(args.previous_input, previous_sheet)
++            previous_df, previous_validations = load_previous_global_data(args.previous_input, previous_sheet, previous_profile)
+             previous_reference = build_previous_reference(previous_df)
+             teacher_summary = attach_previous_reference(teacher_summary, previous_reference)
+@@ -2417,4 +2448,5 @@
+             signature_override=signature_override,
+             make_pdf=args.pdf,
++            bael_profile=bael_profile,
+         )
+         summary_path = args.output / "resumen_evaluacion_docente.xlsx"
+@@ -2454,5 +2486,5 @@
+         print(f"Advertencias registradas: {warning_count}")
+         return 0
+-    except ReportError as exc:
++    except (ReportError, ValueError) as exc:
+         print(f"Error: {exc}", file=sys.stderr)
+         return 2

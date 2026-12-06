@@ -1,0 +1,7 @@
+{
+  "file": "scripts/generate_teacher_feedback_reports.py",
+  "baseSHA256": "bcc75d828557acc19ad0c9e4973ed7903bd92ced596ad3e6291e1145363b978e",
+  "adaptedSHA256": "6a6fdb369ad46128e4e74e28cd2cc00b8a68a60d27ffa53f0433ef37713f7613",
+  "profileVersion": 1,
+  "manifestVersion": 1
+}
