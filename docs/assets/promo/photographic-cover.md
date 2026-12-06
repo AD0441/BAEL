@@ -1,15 +1,13 @@
 # Portadas de Bael
 
-2026-12-05. Composiciones promocionales generadas con la herramienta integrada de imágenes. No son fotografías de una instalación ni capturas literales de la aplicación. La pantalla es una recreación de la interfaz y contiene solo datos ficticios.
+2026-12-06. Portadas promocionales actualizadas con datos de clientes completamente ficticios. Empresa de ejemplo: Bruma Comercial; personas: Clara Modelo y Tomás Ejemplo; correos bajo example.invalid. No se usaron archivos ni datos reales de clientes.
 
 - `photographic-cover.png`: portada española.
-- `photographic-cover.en.png`: variante con textos promocionales en inglés; la pantalla de ejemplo se conserva en español.
-- Referencia visual de familia: [portada de NABERIUS](https://github.com/AD0441/NABERIUS/blob/main/docs/assets/promo/photographic-cover.png), utilizada únicamente para estilo y composición.
+- `photographic-cover.en.png`: portada con textos promocionales en inglés y pantalla de ejemplo en español.
+- Se preservó la escena, paleta, sello e identidad de las portadas de familia existentes. Se editó la pantalla del portátil usando [la captura nativa actual](../screenshots/clients-0.4/protect-light.png) como referencia.
 - Identidad: `Resources/Brand/icon-256.png`, sello original de Bael.
-- Referencia de interfaz: `docs/evidence/protect-light.png`, captura real con demostración sintética.
+- La referencia histórica de estilo es la portada de NABERIUS registrada en Git en la revisión anterior; no se reutilizan su nombre, símbolo ni contenido.
 
-Se generó primero la composición española y luego se localizaron sus textos promocionales. El prompt exacto de cada operación queda incrustado en el PNG mediante `impeccable embed-prompt`. No se enviaron planillas, bóvedas, claves ni informes de usuarios a la herramienta de imágenes.
+Son composiciones promocionales generadas/editadas con la herramienta integrada de imágenes, no fotografías de una instalación ni capturas literales. La pantalla es una recreación basada en una captura sintética real de Bael. Los README distinguen esa composición de las capturas nativas de «En uso».
 
-Las capturas de «En uso» del README muestran el contenido real de ventanas de Bael con fixtures sintéticos. Esas capturas son la evidencia de la interfaz implementada.
-
-Prompts exactos: [español](photographic-cover.prompt.txt) · [localización inglesa](photographic-cover.en.prompt.txt).
+Prompts exactos de las ediciones actuales: [español](photographic-cover.prompt.txt) · [inglés](photographic-cover.en.prompt.txt). También están incrustados en los PNG con `impeccable embed-prompt`. Las versiones anteriores quedan en el historial Git; no se modificaron evidencias históricas de validación.

@@ -51,13 +51,15 @@ Prueba primero con el [Excel completamente sintético](Tests/BaelTests/Fixtures/
 
 ## En uso
 
-![Proyecto y recientes con datos ficticios](docs/evidence/projects-0.3-en-light.png)
+Ejemplo comercial completamente ficticio: **Bruma Comercial**, con clientes como **Clara Modelo** y **Tomás Ejemplo**. Las imágenes no contienen datos de clientes reales.
 
-![Crear un proyecto y elegir su ubicación](docs/evidence/new-project-0.3-es.png)
+![Proyecto y recientes con datos ficticios](docs/assets/screenshots/clients-0.4/projects-es-light.png)
+
+![Crear un proyecto y elegir su ubicación](docs/assets/screenshots/clients-0.4/new-project-es.png)
 
 ## Opciones
 
-![Opciones de Bael en español](docs/evidence/options-0.3-es-light.png)
+![Opciones de Bael en español](docs/assets/screenshots/clients-0.4/options-es-light.png)
 
 El mismo apartado está disponible en la barra lateral y en **Bael → Ajustes…** (`⌘,`). Reúne idioma, apariencia, capacidad, privacidad y Acerca de. [Guía de Opciones](docs/OPTIONS.md) · [Proyectos, bóvedas y claves](docs/PROJECTS.md).
 
@@ -89,7 +91,7 @@ En el equipo de desarrollo se usa SDK 26.5 para evitar una macro ausente en otra
 
 Genera Word con tokens desde el Excel protegido y su perfil, abre **Informes** con la misma bóveda y restaura la carpeta completa. Bael verifica identidad e integridad, crea los PDF después de restaurar y guarda un resumen de completados e incidencias. La composición del PDF usa macOS y puede diferir de Office. [Guía completa](docs/BATCH_REPORTS.md).
 
-![Informes por lotes con datos ficticios](docs/evidence/batch-0.4/reports-es-light.png)
+![Informes por lotes con datos ficticios](docs/assets/screenshots/clients-0.4/reports-es-light.png)
 
 ## Instalar y conservar respaldos
 

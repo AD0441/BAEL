@@ -51,13 +51,15 @@ Start with the [fully synthetic Excel fixture](Tests/BaelTests/Fixtures/Registro
 
 ## In use
 
-![Projects and recents with fictional data](docs/evidence/projects-0.3-en-light.png)
+Entirely fictional business example: **Bruma Comercial**, with clients such as **Clara Modelo** and **Tomás Ejemplo**. No real customer data appears in these images.
 
-![Create a project and choose its location](docs/evidence/new-project-0.3-es.png)
+![Projects and recents with fictional data](docs/assets/screenshots/clients-0.4/welcome-en-light.png)
+
+![Create a project and choose its location](docs/assets/screenshots/clients-0.4/new-project-es.png)
 
 ## Options
 
-![Bael Options in English and Dark appearance](docs/evidence/options-0.3-en-minimum-dark.png)
+![Bael Options in English and Dark appearance](docs/assets/screenshots/clients-0.4/options-en-minimum-dark.png)
 
 The same section is available in the sidebar and **Bael → Settings…** (`⌘,`). It groups language, appearance, capacity, privacy and About. [Options guide](docs/OPTIONS.en.md) · [Projects, vaults and keys](docs/PROJECTS.en.md).
 
@@ -89,7 +91,7 @@ The development machine uses SDK 26.5 to avoid a missing macro in another CLT in
 
 Generate tokenized Word documents from a protected Excel file and its profile, open **Reports** with the same vault, and restore the entire folder. Bael checks identities and file integrity, creates PDFs after restoration and saves a completion/issue summary. PDF layout uses macOS and may differ from Office. [Full guide](docs/BATCH_REPORTS.en.md).
 
-![Batch reports with fictional data](docs/evidence/batch-0.4/reports-en-minimum-dark.png)
+![Batch reports with fictional data](docs/assets/screenshots/clients-0.4/reports-en-minimum-dark.png)
 
 ## Install and retain backups
 
