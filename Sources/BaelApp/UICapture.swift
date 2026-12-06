@@ -69,7 +69,23 @@ enum UICapture {
             model.showStoredProjects = true; try await Task.sleep(for:.milliseconds(700))
             try snapshot(window.attachedSheet ?? window,to:directory.appendingPathComponent("earlier-projects-es.png"))
             model.showStoredProjects = false; model.storedProjects = []
-            let summary = ["windowSnapshots":11, "widthMinimum":940, "heightMinimum":640]
+            model.page = .reports
+            UserDefaults.standard.set("es",forKey:"language"); UserDefaults.standard.set("Claro",forKey:"appearance")
+            window.setContentSize(NSSize(width:1280,height:850))
+            model.reportManifest = try JSONDecoder().decode(ReportManifest.self,from:Data("""
+            {"version":1,"vaultID":"00000000-0000-0000-0000-000000000001","reports":[{"id":"00000000-0000-0000-0000-000000000002","file":"informes/ejemplo.docx","sha256":"synthetic","person":"synthetic","rut":"synthetic","nrc":["synthetic"],"period":"202620"},{"id":"00000000-0000-0000-0000-000000000003","file":"informes/ejemplo-con-incidencia.docx","sha256":"synthetic","person":"synthetic","rut":"synthetic","nrc":["synthetic"],"period":"202620"}]}
+            """.utf8))
+            model.reportFolder = URL(fileURLWithPath:"/Ejemplos/Bael/Informes protegidos")
+            model.status = "Lote cargado. Revisa el proyecto y el destino antes de restaurar."
+            try await pause(); try snapshot(window,to:directory.appendingPathComponent("reports-es-light.png"))
+            model.reportResult = ReportBatchResult(output:URL(fileURLWithPath:"/Ejemplos/Bael/Informes restaurados"),reports:[ReportOutcome(id:"synthetic-success",file:"informes/Informe_Docente Ficticio_202620.docx",state:.restored,references:8,unknown:[],message:"Word y PDF restaurados. Revisa la composición del PDF.",pdf:true),ReportOutcome(id:"synthetic-issue",file:"informes/ejemplo-con-incidencia.docx",state:.unknown,references:4,unknown:["[[TXT_00000000000000000000000000000000]]"],message:"Word sin exportar: contiene referencias sin correspondencia.",pdf:false)],cancelled:false)
+            model.status = "Lote terminado. Revisa el resumen y los documentos restaurados."
+            try await pause(); try snapshot(window,to:directory.appendingPathComponent("reports-summary-es-light.png"))
+            model.reportManifest = nil; model.reportResult = nil; model.status = "Todo se procesa en este Mac."
+            UserDefaults.standard.set("en",forKey:"language"); UserDefaults.standard.set("Oscuro",forKey:"appearance")
+            window.setContentSize(NSSize(width:940,height:640))
+            try await pause(); try snapshot(window,to:directory.appendingPathComponent("reports-en-minimum-dark.png"))
+            let summary = ["windowSnapshots":14, "widthMinimum":940, "heightMinimum":640]
             try JSONSerialization.data(withJSONObject: summary, options: [.prettyPrinted]).write(to: directory.appendingPathComponent("ui-capture.json"))
         } catch { model.error = "La captura sintética no se completó: \(error.localizedDescription)" }
     }

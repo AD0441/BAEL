@@ -20,6 +20,7 @@ struct WorkspaceView: View {
                     case .project: ProjectView(model: model)
                     case .vault: VaultView(model: model)
                     case .options: OptionsView(model:model)
+                    case .reports: if model.unlocked || model.reportResult != nil { ReportBatchView(model:model) } else { LockedView(model:model) }
                     case .protect, .restore:
                         if model.unlocked { ProcessingView(model: model) }
                         else { LockedView(model: model) }
@@ -272,6 +273,9 @@ private struct OutputView: View {
                 ScrollView { Text(text).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding(10) }.frame(minHeight: 70, maxHeight: 130).background(Color(nsColor: .textBackgroundColor)).border(Color(nsColor: .separatorColor))
             }
             if let sheet = model.outputSheet { SheetPreview(sheet: sheet).frame(height: 120) }
+            if model.outputSheet != nil && model.page == .protect {
+                Button(L10n.text("Guardar perfil para informes…")) { model.exportReportProfile() }.disabled(!model.reviewed)
+            }
             if !model.issues.isEmpty {
                 DisclosureGroup(L10n.text("\(model.issues.count) referencias sin restaurar · revisar")) {
                     ScrollView { VStack(alignment: .leading) { ForEach(model.issues, id: \.self) { Text(L10n.lookup($0)).font(.caption).textSelection(.enabled) } } }.frame(maxHeight: 80)

@@ -11,9 +11,9 @@ struct EditableRule: Identifiable {
     var rule: ColumnRule
 }
 enum Page: String, CaseIterable, Identifiable {
-    case project = "Proyecto", protect = "Proteger", restore = "Restaurar", vault = "Bóveda", options = "Opciones"
+    case project = "Proyecto", protect = "Proteger", restore = "Restaurar", vault = "Bóveda", reports = "Informes", options = "Opciones"
     var id: String { rawValue }
-    var symbol: String { switch self { case .project: "folder"; case .protect: "shield.lefthalf.filled"; case .restore: "arrow.uturn.backward"; case .vault: "lock"; case .options: "gearshape" } }
+    var symbol: String { switch self { case .project: "folder"; case .protect: "shield.lefthalf.filled"; case .restore: "arrow.uturn.backward"; case .vault: "lock"; case .reports: "doc.on.doc"; case .options: "gearshape" } }
 }
 enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel = "Excel"; var id: String { rawValue } }
 
@@ -36,6 +36,11 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     var processingMode: Page = .protect
     var status: LocalizedMessage = "Todo se procesa en este Mac."
     var error: LocalizedMessage?
+    var reportFolder: URL?
+    var reportManifest: ReportManifest?
+    var reportResult: ReportBatchResult?
+    var reportPDF = true
+    var reportConsent = false
     var busy = false
     var projectName = ""
     var showNewProject = false
@@ -68,7 +73,8 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     }
     private func cancelledSession() async {
         await service.lock()
-        summary = nil; clearSensitive(); page = .vault
+        let batch = reportResult
+        summary = nil; clearSensitive(); reportResult = batch; page = batch == nil ? .vault : .reports
         status = "Operación cancelada. Bóveda bloqueada; vuelve a abrir el proyecto para continuar."
     }
     func cancel() { task?.cancel() }
@@ -76,6 +82,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         revision += 1; outputText = nil; outputSheet = nil; reviewed = false; issues = []
     }
     func clearSensitive() {
+        reportFolder = nil; reportManifest = nil; reportResult = nil; reportConsent = false
         storedProjects = []; input = ""; rules = []; newValue = ""; workbook = nil; columns = []; selectedSheet = ""; activeSource = nil; recoveryKey = ""; backupKey = nil; invalidate()
     }
     private func vaultSaveURL(name: String, directory: URL? = nil) -> URL? {
@@ -268,6 +275,76 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
             let summary = try await self.service.recover(url, recovery: recovery, to: destination); try Task.checkCancellation()
             self.clearSensitive(); self.summary = summary; self.lockedURL = summary.url; self.showRecovery = false; self.page = .restore; self.remember(summary.url); self.status = "Respaldo recuperado como un proyecto independiente."
         }
+    }
+    func exportReportProfile() {
+        guard let sheet = outputSheet else { return }
+        let panel = NSSavePanel(); panel.nameFieldStringValue = "bael-profile.json"; panel.allowedContentTypes = [.json]
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        run {
+            let access = ScopedFileAccess(url); defer { withExtendedLifetime(access) {} }
+            try await self.service.reportProfile(sheet,to:url)
+            self.status = "Perfil guardado. Úsalo con el Excel protegido en el generador de informes."
+        }
+    }
+    func chooseReportFolder() {
+        let panel = NSOpenPanel(); panel.title = L10n.text("Elegir carpeta de informes")
+        panel.canChooseDirectories = true; panel.canChooseFiles = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        run {
+            let access = ScopedFileAccess(url); defer { withExtendedLifetime(access) {} }
+            let manifest = try await self.service.reportManifest(in:url)
+            try Task.checkCancellation()
+            self.reportFolder = url; self.reportManifest = manifest; self.reportResult = nil; self.reportConsent = false
+            self.status = "Lote cargado. Revisa el proyecto y el destino antes de restaurar."
+        }
+    }
+    func restoreReports() {
+        guard reportConsent, let source = reportFolder, let expected = reportManifest else { return }
+        let panel = NSOpenPanel(); panel.title = L10n.text("Elegir carpeta de salida")
+        panel.canChooseDirectories = true; panel.canChooseFiles = false; panel.canCreateDirectories = true
+        guard panel.runModal() == .OK, let parent = panel.url else { return }
+        let pdf = reportPDF
+        run {
+            let sourceAccess = ScopedFileAccess(source), outputAccess = ScopedFileAccess(parent)
+            defer { withExtendedLifetime((sourceAccess,outputAccess)) {} }
+            let manifest = try await self.service.reportManifest(in:source)
+            guard manifest.reports.map(\.sha256) == expected.reports.map(\.sha256), manifest.reports.map(\.id) == expected.reports.map(\.id) else {
+                throw BaelError.invalid("El lote cambió. Vuelve a elegir la carpeta antes de restaurar.")
+            }
+            let output = try ReportBatch.newOutput(in:parent,source:source)
+            var result = ReportBatchResult(output:output,reports:[],cancelled:false)
+            for reference in manifest.reports {
+                if Task.isCancelled { result.cancelled = true; break }
+                self.status = "Restaurando informe \(result.reports.count + 1) de \(manifest.reports.count)…"
+                var outcome = ReportOutcome(id:reference.id,file:reference.file,state:.invalid,references:0,unknown:[],message:"No se pudo restaurar este Word. Revisa el archivo y su manifiesto.",pdf:false)
+                do {
+                    let prepared = try await self.service.prepareReport(reference,in:source)
+                    outcome.references = prepared.word.restored; outcome.unknown = prepared.word.unknown
+                    if !prepared.word.unknown.isEmpty {
+                        outcome.state = .unknown; outcome.message = "Word sin exportar: contiene referencias sin correspondencia."
+                    } else {
+                        let destination = try ReportBatch.write(prepared,to:output)
+                        outcome.file = prepared.relativeOutput; outcome.state = .restored; outcome.message = "Word restaurado."
+                        if pdf {
+                            do { try ReportPDF.write(prepared,docx:destination); outcome.pdf = true; outcome.message = "Word y PDF restaurados. Revisa la composición del PDF." }
+                            catch is CancellationError { result.cancelled = true }
+                            catch { outcome.state = .pdfFailed; outcome.message = (error as? BaelError)?.message.rendered(language:"es") ?? "No se pudo crear el PDF. El Word restaurado se conserva." }
+                        }
+                    }
+                } catch is CancellationError { result.cancelled = true; break }
+                catch { outcome.message = (error as? BaelError)?.message.rendered(language:"es") ?? outcome.message }
+                result.reports.append(outcome)
+                self.reportResult = result
+                await Task.yield()
+            }
+            if Task.isCancelled { result.cancelled = true }
+            try ReportBatch.saveSummary(result)
+            self.reportResult = result
+            self.status = "Lote terminado. Revisa el resumen y los documentos restaurados."
+        }
+    }
+    func revealReportOutput() {
+        if let output = reportResult?.output { NSWorkspace.shared.open(output) }
     }
     func demo() {
         input = "La estudiante Alicia Ejemplo (alicia@example.invalid, RUT 11.111.111-1) tiene promedio 4,2 y asistencia del 65%.\n\nBruno Prueba tiene promedio 6,1 y asistencia del 95%."

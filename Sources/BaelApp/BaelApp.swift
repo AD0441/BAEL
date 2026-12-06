@@ -7,7 +7,7 @@ import AppKit
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     private static func makeModel() -> AppModel {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--capture-ui"), let defaults = UserDefaults(suiteName:"BaelUICapture") {
+        if ProcessInfo.processInfo.arguments.contains(where: { ["--capture-ui","--verify-report-batch"].contains($0) }), let defaults = UserDefaults(suiteName:"BaelUICapture") {
             defaults.removePersistentDomain(forName:"BaelUICapture")
             return AppModel(locations:ProjectLocations(defaults:defaults))
         }
@@ -23,7 +23,8 @@ import AppKit
             WorkspaceView(model: model)
                 .task {
                     #if DEBUG
-                    if ProcessInfo.processInfo.arguments.contains("--verify-external-project-create") { await ExternalProjectCheck.create(model) }
+                    if ProcessInfo.processInfo.arguments.contains("--verify-report-batch") { await BatchSandboxCheck.run(model) }
+                    else if ProcessInfo.processInfo.arguments.contains("--verify-external-project-create") { await ExternalProjectCheck.create(model) }
                     else if ProcessInfo.processInfo.arguments.contains("--verify-external-project-reopen") { await ExternalProjectCheck.reopen(model) }
                     else if ProcessInfo.processInfo.arguments.contains("--capture-ui") { await UICapture.run(model) }
                     else if ProcessInfo.processInfo.arguments.contains("--ui-fixture") { await model.prepareFixture() }
