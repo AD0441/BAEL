@@ -300,3 +300,77 @@
 "Proyectos recientes" = "Recent projects";
 "Proyectos y bóvedas" = "Projects and vaults";
 "No se pudo completar la comprobación de ubicación externa." = "Could not complete the external location check.";
+
+"Informes" = "Reports";
+"%@ Word restaurados · %@ PDF · %@ referencias sin correspondencia · %@ errores" = "%@ Word documents restored · %@ PDFs · %@ unmatched references · %@ errors";
+"%@ informes en el lote" = "%@ reports in the batch";
+"Confirmo que la carpeta de salida contendrá datos personales restaurados" = "I confirm that the output folder will contain restored personal data";
+"Contenedor Word inseguro o fuera de límites." = "Unsafe Word package or limits exceeded.";
+"El PDF supera el límite de páginas." = "The PDF exceeds the page limit.";
+"El PDF usa el motor de macOS. La paginación y algunos elementos pueden diferir de Word; revisa los documentos antes de entregarlos. Los Word conservan su estructura original." = "PDFs use the macOS renderer. Pagination and some elements may differ from Word; review documents before sharing them. Word documents retain their original structure.";
+"El Word cambió después de generar el manifiesto. Vuelve a generar el lote." = "The Word document changed after the manifest was created. Generate the batch again.";
+"El Word contiene cambios o campos con referencias no admitidas." = "The Word document contains changes or fields with unsupported references.";
+"El Word contiene referencias fuera del contenido restaurable." = "The Word document contains references outside supported content.";
+"El Word contiene referencias sin correspondencia y no se exportará." = "The Word document contains unmatched references and will not be exported.";
+"El Word contiene vínculos externos. Retíralos antes de restaurar el lote." = "The Word document contains external links. Remove them before restoring the batch.";
+"El Word restaurado supera sus límites." = "The restored Word document exceeds its limits.";
+"El Word supera 16 MB comprimidos." = "The compressed Word document exceeds 16 MB.";
+"El archivo está fuera de la carpeta elegida." = "The file is outside the selected folder.";
+"El archivo no es un Word DOCX compatible." = "This file is not a supported Word DOCX document.";
+"El docente, RUT y NRC del manifiesto no corresponden a los mismos registros." = "The teacher, RUT and NRC in the manifest do not belong to the same records.";
+"El encabezado o pie necesita un conversor Word completo. El Word restaurado se conserva." = "The header or footer needs a full Word converter. The restored Word document is retained.";
+"El lote cambió. Vuelve a elegir la carpeta antes de restaurar." = "The batch changed. Select the folder again before restoring.";
+"El lote contiene enlaces simbólicos." = "The batch contains symbolic links.";
+"El manifiesto contiene una identidad o periodo no válido." = "The manifest contains an invalid identity or period.";
+"El manifiesto contiene una ruta de archivo insegura." = "The manifest contains an unsafe file path.";
+"El manifiesto del lote es incompatible, está vacío o contiene duplicados." = "The batch manifest is incompatible, empty or contains duplicates.";
+"Elegir carpeta de informes" = "Choose reports folder";
+"Elegir carpeta de informes…" = "Choose reports folder…";
+"Elegir carpeta de salida" = "Choose output folder";
+"Elige la carpeta que contiene bael-manifest.json y los Word generados desde tu Excel protegido. Se comprobarán la bóveda, las identidades y la integridad de cada archivo." = "Choose the folder containing bael-manifest.json and the Word documents generated from your protected Excel file. Bael will check the vault, identities and integrity of each file.";
+"Elige una carpeta de salida fuera de la carpeta de entrada." = "Choose an output folder outside the input folder.";
+"Este lote pertenece a otra bóveda. Abre el proyecto que protegió el Excel." = "This batch belongs to a different vault. Open the project used to protect the Excel file.";
+"Generar PDF después de restaurar los Word" = "Generate PDFs after restoring Word documents";
+"Guardar perfil para informes…" = "Save report profile…";
+"La identidad declarada no pertenece a esta bóveda." = "The declared identity does not belong to this vault.";
+"La identidad o los NRC del Word no coinciden con su manifiesto." = "The identity or NRCs in the Word document do not match its manifest.";
+"La integridad del Word no coincide." = "The Word document integrity check failed.";
+"La tabla no corresponde a una única exportación de esta bóveda." = "The table does not match a single export from this vault.";
+"Los archivos de entrada permanecen intactos. Un Word con tokens desconocidos o identidad incompatible no se exporta. El resumen se guarda como bael-summary.json en la salida." = "Input files stay intact. Word documents with unknown tokens or incompatible identities are not exported. The summary is saved as bael-summary.json in the output folder.";
+"Lote cancelado. Los documentos ya completados y el resumen permanecen en la carpeta de salida." = "Batch cancelled. Completed documents and the summary remain in the output folder.";
+"Lote cargado. Revisa el proyecto y el destino antes de restaurar." = "Batch loaded. Review the project and destination before restoring.";
+"Lote terminado. Revisa el resumen y los documentos restaurados." = "Batch finished. Review the summary and restored documents.";
+"Mostrar carpeta de resultados" = "Show results folder";
+"No se pudo componer el PDF de este Word." = "Could not render this Word document as PDF.";
+"No se pudo preparar el Word restaurado." = "Could not prepare the restored Word document.";
+"Parte Word demasiado grande." = "Word package part is too large.";
+"Perfil guardado. Úsalo con el Excel protegido en el generador de informes." = "Profile saved. Use it with the protected Excel file in the report generator.";
+"Restaurando informe %@ de %@…" = "Restoring report %@ of %@…";
+"Restaurar informes por lotes" = "Restore report batches";
+"Restaurar lote en una carpeta nueva…" = "Restore batch into a new folder…";
+"Resumen del lote" = "Batch summary";
+"Tamaño de página Word no admitido para PDF." = "Word page size is not supported for PDF.";
+"Word dañado o demasiado complejo." = "Word document is damaged or too complex.";
+"Word sin contenido XML." = "Word document has no XML content.";
+"XML Word no admitido." = "Unsupported Word XML.";
+"macOS no pudo guardar el PDF. El Word restaurado se conserva." = "macOS could not save the PDF. The restored Word document is retained.";
+"No se pudo restaurar este Word. Revisa el archivo y su manifiesto." = "Could not restore this Word document. Check the file and its manifest.";
+"Word sin exportar: contiene referencias sin correspondencia." = "Word document not exported: it contains unmatched references.";
+"Word restaurado." = "Word document restored.";
+"Word y PDF restaurados. Revisa la composición del PDF." = "Word and PDF restored. Review the PDF layout.";
+"No se pudo crear el PDF. El Word restaurado se conserva." = "Could not create the PDF. The restored Word document is retained.";
+"Referencia fuera de texto Word compatible." = "Reference outside supported Word text.";
+
+"El motor PDF omitió contenido del Word. El Word restaurado se conserva; conviértelo con Word o LibreOffice." = "The PDF renderer omitted Word content. The restored Word document is retained; convert it with Word or LibreOffice.";
+
+"La comprobación requiere datos ficticios." = "The check requires synthetic data.";
+"No se encontró bael-manifest.json. Elige la carpeta informes_docentes creada con el perfil Bael." = "bael-manifest.json was not found. Choose the informes_docentes folder created with the Bael profile.";
+"1. En Proteger, guarda el Excel y su perfil para informes.\n2. Genera los Word con la skill de informes docentes y ese perfil.\n3. Vuelve aquí con la misma bóveda y elige la carpeta del lote." = "1. In Protect, save the Excel file and its report profile.\n2. Generate Word documents with the teacher-report skill and that profile.\n3. Return here with the same vault and choose the batch folder.";
+
+"Imagen Word no admitida para PDF." = "This Word picture needs a full Word converter. The restored Word document is retained.";
+
+"El archivo Word no es regular o supera 16 MB." = "The Word file is not a regular file or exceeds 16 MB.";
+"El lote supera 256 MB de Word comprimidos. Divide la carpeta." = "The batch exceeds 256 MB of compressed Word documents. Split the folder.";
+
+"Informes en el lote: %@" = "Reports in batch: %@";
+"Word restaurados: %@ · PDF: %@ · Sin correspondencia: %@ · Errores: %@" = "Word restored: %@ · PDFs: %@ · Unmatched: %@ · Errors: %@";

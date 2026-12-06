@@ -300,3 +300,77 @@
 "Proyectos recientes" = "Proyectos recientes";
 "Proyectos y bóvedas" = "Proyectos y bóvedas";
 "No se pudo completar la comprobación de ubicación externa." = "No se pudo completar la comprobación de ubicación externa.";
+
+"Informes" = "Informes";
+"%@ Word restaurados · %@ PDF · %@ referencias sin correspondencia · %@ errores" = "%@ Word restaurados · %@ PDF · %@ referencias sin correspondencia · %@ errores";
+"%@ informes en el lote" = "%@ informes en el lote";
+"Confirmo que la carpeta de salida contendrá datos personales restaurados" = "Confirmo que la carpeta de salida contendrá datos personales restaurados";
+"Contenedor Word inseguro o fuera de límites." = "Contenedor Word inseguro o fuera de límites.";
+"El PDF supera el límite de páginas." = "El PDF supera el límite de páginas.";
+"El PDF usa el motor de macOS. La paginación y algunos elementos pueden diferir de Word; revisa los documentos antes de entregarlos. Los Word conservan su estructura original." = "El PDF usa el motor de macOS. La paginación y algunos elementos pueden diferir de Word; revisa los documentos antes de entregarlos. Los Word conservan su estructura original.";
+"El Word cambió después de generar el manifiesto. Vuelve a generar el lote." = "El Word cambió después de generar el manifiesto. Vuelve a generar el lote.";
+"El Word contiene cambios o campos con referencias no admitidas." = "El Word contiene cambios o campos con referencias no admitidas.";
+"El Word contiene referencias fuera del contenido restaurable." = "El Word contiene referencias fuera del contenido restaurable.";
+"El Word contiene referencias sin correspondencia y no se exportará." = "El Word contiene referencias sin correspondencia y no se exportará.";
+"El Word contiene vínculos externos. Retíralos antes de restaurar el lote." = "El Word contiene vínculos externos. Retíralos antes de restaurar el lote.";
+"El Word restaurado supera sus límites." = "El Word restaurado supera sus límites.";
+"El Word supera 16 MB comprimidos." = "El Word supera 16 MB comprimidos.";
+"El archivo está fuera de la carpeta elegida." = "El archivo está fuera de la carpeta elegida.";
+"El archivo no es un Word DOCX compatible." = "El archivo no es un Word DOCX compatible.";
+"El docente, RUT y NRC del manifiesto no corresponden a los mismos registros." = "El docente, RUT y NRC del manifiesto no corresponden a los mismos registros.";
+"El encabezado o pie necesita un conversor Word completo. El Word restaurado se conserva." = "El encabezado o pie necesita un conversor Word completo. El Word restaurado se conserva.";
+"El lote cambió. Vuelve a elegir la carpeta antes de restaurar." = "El lote cambió. Vuelve a elegir la carpeta antes de restaurar.";
+"El lote contiene enlaces simbólicos." = "El lote contiene enlaces simbólicos.";
+"El manifiesto contiene una identidad o periodo no válido." = "El manifiesto contiene una identidad o periodo no válido.";
+"El manifiesto contiene una ruta de archivo insegura." = "El manifiesto contiene una ruta de archivo insegura.";
+"El manifiesto del lote es incompatible, está vacío o contiene duplicados." = "El manifiesto del lote es incompatible, está vacío o contiene duplicados.";
+"Elegir carpeta de informes" = "Elegir carpeta de informes";
+"Elegir carpeta de informes…" = "Elegir carpeta de informes…";
+"Elegir carpeta de salida" = "Elegir carpeta de salida";
+"Elige la carpeta que contiene bael-manifest.json y los Word generados desde tu Excel protegido. Se comprobarán la bóveda, las identidades y la integridad de cada archivo." = "Elige la carpeta que contiene bael-manifest.json y los Word generados desde tu Excel protegido. Se comprobarán la bóveda, las identidades y la integridad de cada archivo.";
+"Elige una carpeta de salida fuera de la carpeta de entrada." = "Elige una carpeta de salida fuera de la carpeta de entrada.";
+"Este lote pertenece a otra bóveda. Abre el proyecto que protegió el Excel." = "Este lote pertenece a otra bóveda. Abre el proyecto que protegió el Excel.";
+"Generar PDF después de restaurar los Word" = "Generar PDF después de restaurar los Word";
+"Guardar perfil para informes…" = "Guardar perfil para informes…";
+"La identidad declarada no pertenece a esta bóveda." = "La identidad declarada no pertenece a esta bóveda.";
+"La identidad o los NRC del Word no coinciden con su manifiesto." = "La identidad o los NRC del Word no coinciden con su manifiesto.";
+"La integridad del Word no coincide." = "La integridad del Word no coincide.";
+"La tabla no corresponde a una única exportación de esta bóveda." = "La tabla no corresponde a una única exportación de esta bóveda.";
+"Los archivos de entrada permanecen intactos. Un Word con tokens desconocidos o identidad incompatible no se exporta. El resumen se guarda como bael-summary.json en la salida." = "Los archivos de entrada permanecen intactos. Un Word con tokens desconocidos o identidad incompatible no se exporta. El resumen se guarda como bael-summary.json en la salida.";
+"Lote cancelado. Los documentos ya completados y el resumen permanecen en la carpeta de salida." = "Lote cancelado. Los documentos ya completados y el resumen permanecen en la carpeta de salida.";
+"Lote cargado. Revisa el proyecto y el destino antes de restaurar." = "Lote cargado. Revisa el proyecto y el destino antes de restaurar.";
+"Lote terminado. Revisa el resumen y los documentos restaurados." = "Lote terminado. Revisa el resumen y los documentos restaurados.";
+"Mostrar carpeta de resultados" = "Mostrar carpeta de resultados";
+"No se pudo componer el PDF de este Word." = "No se pudo componer el PDF de este Word.";
+"No se pudo preparar el Word restaurado." = "No se pudo preparar el Word restaurado.";
+"Parte Word demasiado grande." = "Parte Word demasiado grande.";
+"Perfil guardado. Úsalo con el Excel protegido en el generador de informes." = "Perfil guardado. Úsalo con el Excel protegido en el generador de informes.";
+"Restaurando informe %@ de %@…" = "Restaurando informe %@ de %@…";
+"Restaurar informes por lotes" = "Restaurar informes por lotes";
+"Restaurar lote en una carpeta nueva…" = "Restaurar lote en una carpeta nueva…";
+"Resumen del lote" = "Resumen del lote";
+"Tamaño de página Word no admitido para PDF." = "Tamaño de página Word no admitido para PDF.";
+"Word dañado o demasiado complejo." = "Word dañado o demasiado complejo.";
+"Word sin contenido XML." = "Word sin contenido XML.";
+"XML Word no admitido." = "XML Word no admitido.";
+"macOS no pudo guardar el PDF. El Word restaurado se conserva." = "macOS no pudo guardar el PDF. El Word restaurado se conserva.";
+"No se pudo restaurar este Word. Revisa el archivo y su manifiesto." = "No se pudo restaurar este Word. Revisa el archivo y su manifiesto.";
+"Word sin exportar: contiene referencias sin correspondencia." = "Word sin exportar: contiene referencias sin correspondencia.";
+"Word restaurado." = "Word restaurado.";
+"Word y PDF restaurados. Revisa la composición del PDF." = "Word y PDF restaurados. Revisa la composición del PDF.";
+"No se pudo crear el PDF. El Word restaurado se conserva." = "No se pudo crear el PDF. El Word restaurado se conserva.";
+"Referencia fuera de texto Word compatible." = "Referencia fuera de texto Word compatible.";
+
+"El motor PDF omitió contenido del Word. El Word restaurado se conserva; conviértelo con Word o LibreOffice." = "El motor PDF omitió contenido del Word. El Word restaurado se conserva; conviértelo con Word o LibreOffice.";
+
+"La comprobación requiere datos ficticios." = "La comprobación requiere datos ficticios.";
+"No se encontró bael-manifest.json. Elige la carpeta informes_docentes creada con el perfil Bael." = "No se encontró bael-manifest.json. Elige la carpeta informes_docentes creada con el perfil Bael.";
+"1. En Proteger, guarda el Excel y su perfil para informes.\n2. Genera los Word con la skill de informes docentes y ese perfil.\n3. Vuelve aquí con la misma bóveda y elige la carpeta del lote." = "1. En Proteger, guarda el Excel y su perfil para informes.\n2. Genera los Word con la skill de informes docentes y ese perfil.\n3. Vuelve aquí con la misma bóveda y elige la carpeta del lote.";
+
+"Imagen Word no admitida para PDF." = "Imagen Word no admitida para PDF.";
+
+"El archivo Word no es regular o supera 16 MB." = "El archivo Word no es regular o supera 16 MB.";
+"El lote supera 256 MB de Word comprimidos. Divide la carpeta." = "El lote supera 256 MB de Word comprimidos. Divide la carpeta.";
+
+"Informes en el lote: %@" = "Informes en el lote: %@";
+"Word restaurados: %@ · PDF: %@ · Sin correspondencia: %@ · Errores: %@" = "Word restaurados: %@ · PDF: %@ · Sin correspondencia: %@ · Errores: %@";

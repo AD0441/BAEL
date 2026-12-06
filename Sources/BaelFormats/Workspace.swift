@@ -136,6 +136,18 @@ public actor Workspace {
     public func exportSheet(_ sheet: Sheet, date1904: Bool, to url: URL) throws {
         let data = try XLSX.write(Workbook(sheets: [sheet], date1904: date1904)); try Task.checkCancellation(); try PrivateFiles.write(data, to: url)
     }
+    public func reportProfile(_ sheet: Sheet, to url: URL) throws {
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try PrivateFiles.create(encoder.encode(ReportProfile(vault: current().vault, sheet: sheet)), to: url)
+    }
+    public func reportManifest(in folder: URL) throws -> ReportManifest {
+        let manifest = try ReportBatch.manifest(in: folder)
+        guard manifest.vaultID == (try current().vault.id) else { throw BaelError.invalid("Este lote pertenece a otra bóveda. Abre el proyecto que protegió el Excel.") }
+        return manifest
+    }
+    public func prepareReport(_ report: ReportReference, in folder: URL) throws -> PreparedReport {
+        try ReportBatch.prepare(report, in: folder, vault: current().vault)
+    }
     public func backup(to url: URL) throws -> String {
         let vault = try current().vault, key = VaultCipher.key(), data = try VaultCipher.seal(vault, key: key)
         _ = try VaultCipher.open(data, key: key); try Task.checkCancellation(); try PrivateFiles.write(data, to: url)
@@ -156,6 +168,12 @@ public actor Workspace {
 
 #if DEBUG
 extension Workspace {
+    public func useSyntheticReportVault(_ vault: Vault) throws -> ProjectSummary {
+        guard vault.name == "Encuesta sintética" else { throw BaelError.invalid("La comprobación requiere datos ficticios.") }
+        try vault.validate()
+        let fixture = Session(vault:vault,key:VaultCipher.key(),url:FileManager.default.temporaryDirectory.appendingPathComponent("bael-fixture-\(UUID().uuidString).bael"))
+        session = fixture; return summary(fixture)
+    }
     public func verifyIntegration() throws -> [String: Bool] {
         let previous = session
         var created: [Session] = []
