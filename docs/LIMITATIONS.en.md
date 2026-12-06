@@ -1,12 +1,12 @@
-# Bael 0.3.0 limits
+# Bael 0.4.0 limits
 
 [Español](LIMITATIONS.md)
 
 - Reversible pseudonymization does not guarantee anonymity. Retained fields and context may identify people. No statistical reidentification assessment or AI classification is provided.
-- UTF-8 text and unencrypted XLSX only. One selected sheet per export, with unique headers in the first row. Layout, charts, comments and full original workbook structure are not reconstructed.
+- Protection accepts UTF-8 text and unencrypted XLSX. One selected sheet per export, with unique headers in the first row. Layout, charts, comments and full original workbook structure are not reconstructed.
 - Fields you keep are exported as approved. Equivalent mentions elsewhere are not replaced automatically. Names require manual selection.
 - Formulas, Excel errors, hidden rows/columns and ambiguous custom date/time formats are rejected. Hidden sheets are omitted with a notice. Date serials preserve the 1900/1904 system and use a basic date style; previews show serials. No recalculation occurs.
-- Parsing: 16 MB compressed, 64 MB declared ZIP sizes, 16 MB per part, 1,024 entries, 32 XML levels, 681,000 nodes and 10 seconds per part, 20 visible sheets, 20,000 rows, 129 columns and 220,000 positions per sheet. Present cells across the workbook are also bounded to 220,000. Sparse expansion may be rejected.
+- XLSX parsing: 16 MB compressed, 64 MB declared ZIP sizes, 16 MB per part, 1,024 entries, 32 XML levels, 681,000 nodes and 10 seconds per part, 20 visible sheets, 20,000 rows, 129 columns and 220,000 positions per sheet. Present cells across the workbook are also bounded to 220,000. Sparse expansion may be rejected.
 - Protection: 128 input columns and 200,000 positions including headers and empty cells. Vault: 100,000 mappings, 100,000 records, up to 32 MB JSON before encryption with a conservative preflight budget that may reject earlier; envelope reads up to 48 MB. Split projects when needed.
 - Original text: 2 MB, 500 rules and 20 seconds of protection. Protected output, restorable input and restored output: 4 MB. Exact, case-sensitive UTF-8 matching preserves whole graphemes. No matches is an error. Reserved `[[` and `]]` delimiters are rejected during protection.
 - Table restoration needs unique known IDs, the same source export and date system, and unchanged headers. Added analysis columns are supported. A protected column’s token must belong to its row ID.
@@ -21,4 +21,4 @@
 
 Position counts are only one budget. Byte size, parser time, nodes, records and mappings can require splitting a file before the position limit is reached.
 
-Locations: changing the default does not move earlier vaults. Explicit lookup inspects up to 50 private-folder files and may request Keychain authorization; recents retain up to 10 entries. Not every file provider, remote volume or sync service has been tested. Names and paths are visible metadata; contents stay encrypted. DOCX/PDF batch processing remains a proposal, not a supported format.
+Locations: changing the default does not move earlier vaults. Explicit lookup inspects up to 50 private-folder files and may request Keychain authorization; recents retain up to 10 entries. Not every file provider, remote volume or sync service has been tested. Names and paths are visible metadata; contents stay encrypted. DOCX batch restoration requires a manifest from the same vault; arbitrary Word folders without this contract are not supported. PDFs are generated after restoration using macOS, with layout potentially different from Office. See [batch reports](BATCH_REPORTS.en.md) for limits, unknown references, failures and retention of completed results when cancelled.

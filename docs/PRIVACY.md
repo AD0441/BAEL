@@ -8,7 +8,7 @@ El portapapeles se lee o escribe solo al pulsar Pegar/Copiar. Bael no lo vigila 
 
 Un respaldo usa una clave aleatoria independiente mostrada al crearlo. Guardar esa clave en un gestor de contraseñas, separada del archivo. Recuperar crea otra bóveda local con los mismos tokens y una clave nueva en Keychain. No existe recuperación sin clave del respaldo si se pierde el llavero original.
 
-La selección de archivos no conserva bookmarks entre sesiones en esta versión. Solo se guarda la preferencia de apariencia. Las bóvedas persisten hasta que el usuario las elimina; no hay política automática de vencimiento o eliminación desde la UI. Antes de eliminar un archivo o una clave del llavero, comprobar que se dispone de un respaldo recuperable y tener presentes las otras copias o backups del sistema. El borrado seguro físico no se promete.
+Las ubicaciones de bóveda elegidas conservan bookmarks de acceso; se guardan también idioma, apariencia y metadatos de recientes. Las bóvedas persisten hasta que el usuario las elimina; no hay política automática de vencimiento o eliminación desde la UI. Antes de eliminar un archivo o una clave del llavero, comprobar que se dispone de un respaldo recuperable y tener presentes las otras copias o backups del sistema. El borrado seguro físico no se promete.
 
 Los originales se abren solo para leer. La app bloquea la sustitución directa del archivo de entrada al exportar y la escritura usa un archivo nuevo/guardado atómico. El cifrado de bóveda no cifra automáticamente el archivo restaurado exportado.
 
@@ -17,3 +17,8 @@ Fixtures, capturas y benchmarks del repositorio son exclusivamente sintéticos. 
 [English](PRIVACY.en.md)
 
 La carpeta elegida se recuerda mediante un bookmark con permiso de macOS. Cada sesión conserva su acceso al archivo hasta bloquearse/cerrarse. Abrir una bóveda no crea una copia oculta adicional. La búsqueda de proyectos anteriores consulta nombres mediante Llavero solo por acción explícita; muestra el nombre de archivo si no puede desbloquearlo. Cambiar la carpeta predeterminada no traslada archivos. Mover una bóveda es otra acción explícita que verifica el destino antes de retirar el origen.
+
+
+## Informes por lotes
+
+El perfil compartible contiene encabezados originales, alias, tratamientos e ID de bóveda, sin valores de celdas originales ni claves. El manifiesto contiene tokens, nombres opacos y hashes de los Word. Las carpetas de informes se eligen para la operación; no se añaden como proyectos recientes. Los Word/PDF restaurados, sus nombres y el resumen JSON de resultados contienen datos sensibles y no se cifran automáticamente. Bael crea una carpeta privada nueva y no sobrescribe los Word de entrada. Cancelar conserva los documentos ya completados y su resumen. La conversión PDF se realiza localmente con macOS, sin Office, LibreOffice o un servicio remoto. El generador docente es una herramienta separada.

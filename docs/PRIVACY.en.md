@@ -2,7 +2,7 @@
 
 [Español](PRIVACY.md)
 
-Bael processes text and XLSX locally. The product has no accounts, telemetry, AI calls or network entitlement. External analysis is performed separately by the user. Development dependency resolution and voluntarily opening Ko-fi use external services.
+Bael processes text, XLSX and report batches locally. The product has no accounts, telemetry, AI calls or network entitlement. External analysis is performed separately by the user. Development dependency resolution and voluntarily opening Ko-fi use external services.
 
 Original identifiers and removed fields are stored in a local AES-256-GCM encrypted vault. The random 256-bit key is kept in the non-synchronizing login Keychain. The internal project name is encrypted; envelope metadata includes format/version and vault UUID. Vault filenames are readable and visible in Finder. Recent-project names, paths and dates are local metadata stored with access bookmarks, without keys or document contents. A backup has an independent random recovery key, displayed for the user to store separately. Bael cannot recover it if lost.
 
@@ -15,3 +15,8 @@ The language preference translates Bael controls and messages; user text, cells,
 See [security](../SECURITY.en.md) and [limits](LIMITATIONS.en.md) for implementation boundaries. A local signed build and passing tests do not constitute an independent comprehensive security audit.
 
 Users choose each vault’s filename and location. Options remembers a default folder using macOS security-scoped bookmarks. Sessions retain selected-file access until lock/close. Opening a vault does not make a hidden extra copy. Earlier-project discovery reads names with Keychain only on explicit action, falling back to filenames when unavailable. Changing the default folder does not move files. Moving a vault is explicit and verifies the new destination before removing the source.
+
+
+## Report batches
+
+The shareable profile contains original header labels, aliases, treatments and a vault ID, without original cell values or keys. The manifest contains tokens, opaque filenames and Word hashes. Report folders are selected for the operation and are not added to recent projects. Restored Word/PDF documents, filenames and the JSON summary contain sensitive data and are not automatically encrypted. Bael creates a new private folder without overwriting input Word files. Cancellation retains completed documents and their summary. PDF rendering uses macOS locally, without Office, LibreOffice or a remote service. The teacher-report generator is a separate tool.
