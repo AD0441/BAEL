@@ -374,3 +374,24 @@
 
 "Informes en el lote: %@" = "Reports in batch: %@";
 "Word restaurados: %@ · PDF: %@ · Sin correspondencia: %@ · Errores: %@" = "Word restored: %@ · PDFs: %@ · Unmatched: %@ · Errors: %@";
+
+"1. Protege el Excel y conserva tu archivo .bael en este Mac.\n2. Pide a la IA crear los Word conservando los tokens completos del Excel protegido.\n3. Abre aquí la misma bóveda y elige la carpeta de Word." = "1. Protect the Excel file and keep your .bael vault on this Mac.\n2. Ask the AI to create Word documents preserving the complete tokens from the protected Excel file.\n3. Open the same vault here and choose the Word folder.";
+"El Word cambió después de elegir la carpeta. Vuelve a elegir el lote." = "The Word document changed after you selected the folder. Select the batch again.";
+"El lote supera 1.000 Word. Divide la carpeta." = "The batch exceeds 1,000 Word documents. Split the folder.";
+"Elige la carpeta con los Word que creó la IA. Bael restaurará sus tokens con la bóveda abierta, sin exigir un manifiesto." = "Choose the folder containing the Word documents created by the AI. Bael restores their tokens using the open vault, without requiring a manifest.";
+"Elige una carpeta con archivos Word (.docx). Los PDF se generan después de restaurar los Word." = "Choose a folder containing Word (.docx) files. PDFs are generated after restoring the Word documents.";
+"La carpeta contiene demasiados archivos. Elige una carpeta más específica con los informes Word." = "The folder contains too many files. Choose a more specific folder containing the Word reports.";
+"La carpeta contiene demasiados niveles. Elige una carpeta más específica con los informes Word." = "The folder contains too many levels. Choose a more specific folder containing the Word reports.";
+"Los Word originales permanecen intactos. Los documentos con tokens desconocidos no se exportan. El resumen se guarda como bael-summary.json en la salida." = "Original Word documents stay intact. Documents containing unknown tokens are not exported. The summary is saved as bael-summary.json in the output folder.";
+"Lote con manifiesto: también se comprobarán la identidad declarada y la integridad del documento." = "Batch with a manifest: declared identity and document integrity will also be checked.";
+"No se pudo leer este Word al elegir la carpeta. Revisa sus permisos y vuelve a elegir el lote." = "This Word document could not be read when selecting the folder. Check its permissions and select the batch again.";
+"Sin manifiesto: se restauran coincidencias exactas. Revisa que cada dato pertenezca a la persona correcta en el informe." = "Without a manifest: exact matches are restored. Review that each piece of data belongs to the correct person in the report.";
+"Word sin exportar: no contiene tokens Bael que se puedan restaurar." = "Word document not exported: it contains no restorable Bael tokens.";
+"Word sin tokens: %@. No se exportaron." = "Word documents without tokens: %@. They were not exported.";
+"No se pudo restaurar este Word. Revisa el archivo y vuelve a intentarlo." = "This Word document could not be restored. Check the file and try again.";
+
+"Hay un lote con manifiesto en una subcarpeta. Elige esa subcarpeta para conservar sus comprobaciones." = "A subfolder contains a manifest batch. Select that subfolder to retain its checks.";
+
+"Guardar perfil opcional para el generador docente…" = "Save optional profile for the teacher generator…";
+"Perfil opcional guardado para el generador docente. Los Word de otras IA no lo necesitan." = "Optional profile saved for the teacher generator. Word documents from other AIs do not need it.";
+"Entrega los informes en Word (.docx), conservando los tokens completos en el texto. Los PDF se generan después de restaurar localmente. No necesitas crear un manifiesto; la bóveda .bael y sus claves se quedan en el Mac del usuario." = "Deliver reports as Word (.docx), preserving complete tokens in the text. PDFs are generated after local restoration. No manifest is needed; the .bael vault and its keys stay on the user’s Mac.";

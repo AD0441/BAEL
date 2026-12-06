@@ -19,7 +19,7 @@ enum BatchSandboxCheck {
             model.summary = try await model.service.useSyntheticReportVault(vault)
             let source = folder.appendingPathComponent("source")
             phase = "manifest"
-            model.reportFolder = source; model.reportManifest = try await model.service.reportManifest(in:source)
+            model.reportFolder = source; model.reportPlan = try await model.service.reportPlan(in:source)
             model.reportConsent = true; model.page = .reports
             phase = "restore"
             model.restoreReports()

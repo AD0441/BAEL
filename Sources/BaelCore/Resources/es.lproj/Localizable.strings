@@ -374,3 +374,24 @@
 
 "Informes en el lote: %@" = "Informes en el lote: %@";
 "Word restaurados: %@ · PDF: %@ · Sin correspondencia: %@ · Errores: %@" = "Word restaurados: %@ · PDF: %@ · Sin correspondencia: %@ · Errores: %@";
+
+"1. Protege el Excel y conserva tu archivo .bael en este Mac.\n2. Pide a la IA crear los Word conservando los tokens completos del Excel protegido.\n3. Abre aquí la misma bóveda y elige la carpeta de Word." = "1. Protege el Excel y conserva tu archivo .bael en este Mac.\n2. Pide a la IA crear los Word conservando los tokens completos del Excel protegido.\n3. Abre aquí la misma bóveda y elige la carpeta de Word.";
+"El Word cambió después de elegir la carpeta. Vuelve a elegir el lote." = "El Word cambió después de elegir la carpeta. Vuelve a elegir el lote.";
+"El lote supera 1.000 Word. Divide la carpeta." = "El lote supera 1.000 Word. Divide la carpeta.";
+"Elige la carpeta con los Word que creó la IA. Bael restaurará sus tokens con la bóveda abierta, sin exigir un manifiesto." = "Elige la carpeta con los Word que creó la IA. Bael restaurará sus tokens con la bóveda abierta, sin exigir un manifiesto.";
+"Elige una carpeta con archivos Word (.docx). Los PDF se generan después de restaurar los Word." = "Elige una carpeta con archivos Word (.docx). Los PDF se generan después de restaurar los Word.";
+"La carpeta contiene demasiados archivos. Elige una carpeta más específica con los informes Word." = "La carpeta contiene demasiados archivos. Elige una carpeta más específica con los informes Word.";
+"La carpeta contiene demasiados niveles. Elige una carpeta más específica con los informes Word." = "La carpeta contiene demasiados niveles. Elige una carpeta más específica con los informes Word.";
+"Los Word originales permanecen intactos. Los documentos con tokens desconocidos no se exportan. El resumen se guarda como bael-summary.json en la salida." = "Los Word originales permanecen intactos. Los documentos con tokens desconocidos no se exportan. El resumen se guarda como bael-summary.json en la salida.";
+"Lote con manifiesto: también se comprobarán la identidad declarada y la integridad del documento." = "Lote con manifiesto: también se comprobarán la identidad declarada y la integridad del documento.";
+"No se pudo leer este Word al elegir la carpeta. Revisa sus permisos y vuelve a elegir el lote." = "No se pudo leer este Word al elegir la carpeta. Revisa sus permisos y vuelve a elegir el lote.";
+"Sin manifiesto: se restauran coincidencias exactas. Revisa que cada dato pertenezca a la persona correcta en el informe." = "Sin manifiesto: se restauran coincidencias exactas. Revisa que cada dato pertenezca a la persona correcta en el informe.";
+"Word sin exportar: no contiene tokens Bael que se puedan restaurar." = "Word sin exportar: no contiene tokens Bael que se puedan restaurar.";
+"Word sin tokens: %@. No se exportaron." = "Word sin tokens: %@. No se exportaron.";
+"No se pudo restaurar este Word. Revisa el archivo y vuelve a intentarlo." = "No se pudo restaurar este Word. Revisa el archivo y vuelve a intentarlo.";
+
+"Hay un lote con manifiesto en una subcarpeta. Elige esa subcarpeta para conservar sus comprobaciones." = "Hay un lote con manifiesto en una subcarpeta. Elige esa subcarpeta para conservar sus comprobaciones.";
+
+"Guardar perfil opcional para el generador docente…" = "Guardar perfil opcional para el generador docente…";
+"Perfil opcional guardado para el generador docente. Los Word de otras IA no lo necesitan." = "Perfil opcional guardado para el generador docente. Los Word de otras IA no lo necesitan.";
+"Entrega los informes en Word (.docx), conservando los tokens completos en el texto. Los PDF se generan después de restaurar localmente. No necesitas crear un manifiesto; la bóveda .bael y sus claves se quedan en el Mac del usuario." = "Entrega los informes en Word (.docx), conservando los tokens completos en el texto. Los PDF se generan después de restaurar localmente. No necesitas crear un manifiesto; la bóveda .bael y sus claves se quedan en el Mac del usuario.";

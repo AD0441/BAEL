@@ -274,7 +274,7 @@ private struct OutputView: View {
             }
             if let sheet = model.outputSheet { SheetPreview(sheet: sheet).frame(height: 120) }
             if model.outputSheet != nil && model.page == .protect {
-                Button(L10n.text("Guardar perfil para informes…")) { model.exportReportProfile() }.disabled(!model.reviewed)
+                Button(L10n.text("Guardar perfil opcional para el generador docente…")) { model.exportReportProfile() }.disabled(!model.reviewed)
             }
             if !model.issues.isEmpty {
                 DisclosureGroup(L10n.text("\(model.issues.count) referencias sin restaurar · revisar")) {

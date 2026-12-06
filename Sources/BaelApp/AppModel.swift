@@ -37,7 +37,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     var status: LocalizedMessage = "Todo se procesa en este Mac."
     var error: LocalizedMessage?
     var reportFolder: URL?
-    var reportManifest: ReportManifest?
+    var reportPlan: ReportBatchPlan?
     var reportResult: ReportBatchResult?
     var reportPDF = true
     var reportConsent = false
@@ -82,7 +82,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         revision += 1; outputText = nil; outputSheet = nil; reviewed = false; issues = []
     }
     func clearSensitive() {
-        reportFolder = nil; reportManifest = nil; reportResult = nil; reportConsent = false
+        reportFolder = nil; reportPlan = nil; reportResult = nil; reportConsent = false
         storedProjects = []; input = ""; rules = []; newValue = ""; workbook = nil; columns = []; selectedSheet = ""; activeSource = nil; recoveryKey = ""; backupKey = nil; invalidate()
     }
     private func vaultSaveURL(name: String, directory: URL? = nil) -> URL? {
@@ -200,7 +200,8 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     }
     func copyInstructions() {
         let text = L10n.text("Analiza únicamente los datos proporcionados. Conserva exactamente cada token [[TIPO_…]]: no lo traduzcas, modifiques ni inventes otros. Mantén la columna _SAFE_ID al ordenar o filtrar filas, y no reasignes tokens a otro registro. Conserva los encabezados originales. Si produces un informe narrativo, incluye los tokens completos para cada persona o dato citado. No intentes reconstruir identidades ni elimines referencias necesarias para la restauración local.")
-        NSPasteboard.general.clearContents(); NSPasteboard.general.setString(text, forType: .string); status = "Instrucciones copiadas. Pégalas junto a los datos protegidos."
+        let instructions = text + "\n\n" + L10n.text("Entrega los informes en Word (.docx), conservando los tokens completos en el texto. Los PDF se generan después de restaurar localmente. No necesitas crear un manifiesto; la bóveda .bael y sus claves se quedan en el Mac del usuario.")
+        NSPasteboard.general.clearContents(); NSPasteboard.general.setString(instructions, forType: .string); status = "Instrucciones copiadas. Pégalas junto a los datos protegidos."
     }
     func process() {
         let currentRevision = revision, restoring = page == .restore, input = input, rules = rules, categories = categories, kind = kind, sheet = sheet, columns = columns, date1904 = workbook?.date1904 ?? false
@@ -283,23 +284,24 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         run {
             let access = ScopedFileAccess(url); defer { withExtendedLifetime(access) {} }
             try await self.service.reportProfile(sheet,to:url)
-            self.status = "Perfil guardado. Úsalo con el Excel protegido en el generador de informes."
+            self.status = "Perfil opcional guardado para el generador docente. Los Word de otras IA no lo necesitan."
         }
     }
     func chooseReportFolder() {
         let panel = NSOpenPanel(); panel.title = L10n.text("Elegir carpeta de informes")
         panel.canChooseDirectories = true; panel.canChooseFiles = false
         guard panel.runModal() == .OK, let url = panel.url else { return }
+        reportPlan = nil; reportFolder = nil; reportConsent = false
         run {
             let access = ScopedFileAccess(url); defer { withExtendedLifetime(access) {} }
-            let manifest = try await self.service.reportManifest(in:url)
+            let plan = try await self.service.reportPlan(in:url)
             try Task.checkCancellation()
-            self.reportFolder = url; self.reportManifest = manifest; self.reportResult = nil; self.reportConsent = false
+            self.reportFolder = url; self.reportPlan = plan; self.reportResult = nil; self.reportConsent = false
             self.status = "Lote cargado. Revisa el proyecto y el destino antes de restaurar."
         }
     }
     func restoreReports() {
-        guard reportConsent, let source = reportFolder, let expected = reportManifest else { return }
+        guard reportConsent, let source = reportFolder, let expected = reportPlan else { return }
         let panel = NSOpenPanel(); panel.title = L10n.text("Elegir carpeta de salida")
         panel.canChooseDirectories = true; panel.canChooseFiles = false; panel.canCreateDirectories = true
         guard panel.runModal() == .OK, let parent = panel.url else { return }
@@ -307,21 +309,23 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         run {
             let sourceAccess = ScopedFileAccess(source), outputAccess = ScopedFileAccess(parent)
             defer { withExtendedLifetime((sourceAccess,outputAccess)) {} }
-            let manifest = try await self.service.reportManifest(in:source)
-            guard manifest.reports.map(\.sha256) == expected.reports.map(\.sha256), manifest.reports.map(\.id) == expected.reports.map(\.id) else {
+            let plan = try await self.service.reportPlan(in:source)
+            guard plan.fingerprint == expected.fingerprint else {
                 throw BaelError.invalid("El lote cambió. Vuelve a elegir la carpeta antes de restaurar.")
             }
             let output = try ReportBatch.newOutput(in:parent,source:source)
             var result = ReportBatchResult(output:output,reports:[],cancelled:false)
-            for reference in manifest.reports {
+            for reference in plan.sources {
                 if Task.isCancelled { result.cancelled = true; break }
-                self.status = "Restaurando informe \(result.reports.count + 1) de \(manifest.reports.count)…"
-                var outcome = ReportOutcome(id:reference.id,file:reference.file,state:.invalid,references:0,unknown:[],message:"No se pudo restaurar este Word. Revisa el archivo y su manifiesto.",pdf:false)
+                self.status = "Restaurando informe \(result.reports.count + 1) de \(plan.sources.count)…"
+                var outcome = ReportOutcome(id:reference.id,file:reference.file,state:.invalid,references:0,unknown:[],message:"No se pudo restaurar este Word. Revisa el archivo y vuelve a intentarlo.",pdf:false)
                 do {
-                    let prepared = try await self.service.prepareReport(reference,in:source)
+                    let prepared = try await self.service.prepareReport(reference,plan:plan,in:source)
                     outcome.references = prepared.word.restored; outcome.unknown = prepared.word.unknown
                     if !prepared.word.unknown.isEmpty {
                         outcome.state = .unknown; outcome.message = "Word sin exportar: contiene referencias sin correspondencia."
+                    } else if prepared.word.restored == 0 {
+                        outcome.state = .noTokens; outcome.message = "Word sin exportar: no contiene tokens Bael que se puedan restaurar."
                     } else {
                         let destination = try ReportBatch.write(prepared,to:output)
                         outcome.file = prepared.relativeOutput; outcome.state = .restored; outcome.message = "Word restaurado."
