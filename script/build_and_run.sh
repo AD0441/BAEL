@@ -8,10 +8,11 @@ case "$MODE" in --run|--build-only|--verify|--debug|--logs|--telemetry) ;; *) ec
 SDK_PATH="${BAEL_SDK:-/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk}"
 if [[ ! -d "$SDK_PATH" ]]; then SDK_PATH="$(xcrun --show-sdk-path)"; fi
 export SDKROOT="$SDK_PATH"
+SCRATCH_PATH="${BAEL_SCRATCH_PATH:-$PWD/.build}"
 CONFIGURATION=debug
 if [[ "${RELEASE:-0}" == 1 ]]; then CONFIGURATION=release; fi
-swift build --sdk "$SDK_PATH" --disable-sandbox -c "$CONFIGURATION" -j 4 --product Bael
-BIN_DIR="$(swift build --sdk "$SDK_PATH" -c "$CONFIGURATION" --show-bin-path)"
+swift build --scratch-path "$SCRATCH_PATH" --sdk "$SDK_PATH" --disable-sandbox -c "$CONFIGURATION" -j 4 --product Bael
+BIN_DIR="$(swift build --scratch-path "$SCRATCH_PATH" --sdk "$SDK_PATH" -c "$CONFIGURATION" --show-bin-path)"
 if [[ ! -f Resources/AppIcon.icns ]]; then ./script/make_brand.sh; fi
 STAGE_DIR="$(mktemp -d /private/tmp/bael-stage.XXXXXX)"
 trap 'rm -rf "$STAGE_DIR"' EXIT
@@ -30,8 +31,8 @@ cat > "$BUNDLE/Contents/Info.plist" <<'PLIST'
 <key>CFBundleName</key><string>Bael</string>
 <key>CFBundleDisplayName</key><string>Bael</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.4.0</string>
-<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>0.4.1</string>
+<key>CFBundleVersion</key><string>5</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSPrincipalClass</key><string>NSApplication</string>
@@ -51,11 +52,11 @@ PLIST
 /usr/bin/xattr -cr "$BUNDLE"
 /usr/bin/codesign --force --sign - --options runtime --entitlements script/Bael.entitlements "$BUNDLE"
 /usr/bin/codesign --verify --deep --strict "$BUNDLE"
-/usr/bin/ditto --norsrc --noextattr -c -k --keepParent "$BUNDLE" "$ROOT_DIR/dist/Bael-0.4.0.zip"
+/usr/bin/ditto --norsrc --noextattr -c -k --keepParent "$BUNDLE" "$ROOT_DIR/dist/Bael-0.4.1.zip"
 if [[ -e "$ROOT_DIR/dist/Bael.app" && ! -L "$ROOT_DIR/dist/Bael.app" ]]; then echo 'dist/Bael.app existe como carpeta. No se sustituye.' >&2; exit 1; fi
 ln -sfn "$BUNDLE" "$ROOT_DIR/dist/Bael.app"
 trap - EXIT
-if [[ "$MODE" == --build-only ]]; then echo "Paquete local: $ROOT_DIR/dist/Bael-0.4.0.zip"; exit 0; fi
+if [[ "$MODE" == --build-only ]]; then echo "Paquete local: $ROOT_DIR/dist/Bael-0.4.1.zip"; exit 0; fi
 /usr/bin/pkill -x Bael >/dev/null 2>&1 || true
 if [[ "$MODE" == --debug ]]; then /usr/bin/lldb -- "$BUNDLE/Contents/MacOS/Bael"; exit; fi
 if [[ "${BAEL_UI_FIXTURE:-0}" == 1 ]]; then /usr/bin/open -n "$BUNDLE" --args --ui-fixture; else /usr/bin/open -n "$BUNDLE"; fi
