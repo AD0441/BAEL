@@ -2,7 +2,7 @@ import Foundation
 import CryptoKit
 import BaelCore
 
-public enum ReportState: String, Codable, Sendable { case restored, unknown, invalid, pdfFailed }
+public enum ReportState: String, Codable, Sendable { case restored, unknown, invalid, pdfFailed, noTokens }
 public struct ReportOutcome: Codable, Sendable, Identifiable {
     public var id: String
     public var file: String
@@ -25,7 +25,6 @@ public struct ReportBatchResult: Codable, Sendable {
     public var errors: Int { reports.filter { $0.state == .invalid || $0.state == .pdfFailed }.count }
 }
 public struct PreparedReport: Sendable {
-    public let reference: ReportReference
     public let word: WordRestoration
     public let relativeOutput: String
 }
@@ -58,7 +57,7 @@ public enum ReportBatch {
         }
         return manifest
     }
-    private static func sourceURL(_ relative: String,in folder: URL) throws -> URL {
+    static func sourceURL(_ relative: String,in folder: URL) throws -> URL {
         let components = relative.split(separator:"/",omittingEmptySubsequences:false)
         guard relative.utf8.count <= 800, !relative.hasPrefix("/"), !relative.contains("\\"), !relative.contains(":"),
               components.count <= 12, components.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." }),
@@ -111,7 +110,7 @@ public enum ReportBatch {
         let subfolder = (report.file as NSString).deletingLastPathComponent
         // Keep opaque folder names and a UUID suffix; homonyms cannot overwrite each other.
         let file = "Informe_\(stem)_\(report.period)_\(report.id).docx"
-        return PreparedReport(reference:report,word:result,relativeOutput:subfolder.isEmpty ? file : subfolder + "/" + file)
+        return PreparedReport(word:result,relativeOutput:subfolder.isEmpty ? file : subfolder + "/" + file)
     }
     public static func newOutput(in parent: URL,source: URL) throws -> URL {
         try Task.checkCancellation()
@@ -126,6 +125,7 @@ public enum ReportBatch {
     }
     public static func write(_ report: PreparedReport,to output: URL) throws -> URL {
         guard report.word.unknown.isEmpty else { throw BaelError.invalid("El Word contiene referencias sin correspondencia y no se exportará.") }
+        guard report.word.restored > 0 else { throw BaelError.invalid("Word sin exportar: no contiene tokens Bael que se puedan restaurar.") }
         try Task.checkCancellation()
         let destination = output.appendingPathComponent(report.relativeOutput)
         try FileManager.default.createDirectory(at:destination.deletingLastPathComponent(),withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])

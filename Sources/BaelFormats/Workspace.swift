@@ -140,13 +140,19 @@ public actor Workspace {
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         try PrivateFiles.create(encoder.encode(ReportProfile(vault: current().vault, sheet: sheet)), to: url)
     }
-    public func reportManifest(in folder: URL) throws -> ReportManifest {
-        let manifest = try ReportBatch.manifest(in: folder)
-        guard manifest.vaultID == (try current().vault.id) else { throw BaelError.invalid("Este lote pertenece a otra bóveda. Abre el proyecto que protegió el Excel.") }
-        return manifest
+    public func reportPlan(in folder: URL) throws -> ReportBatchPlan {
+        let vault = try current().vault
+        let plan = try ReportBatch.plan(in:folder)
+        if let manifest = plan.manifest, manifest.vaultID != vault.id { throw BaelError.invalid("Este lote pertenece a otra bóveda. Abre el proyecto que protegió el Excel.") }
+        return plan
     }
-    public func prepareReport(_ report: ReportReference, in folder: URL) throws -> PreparedReport {
-        try ReportBatch.prepare(report, in: folder, vault: current().vault)
+    public func prepareReport(_ source: WordReportSource, plan: ReportBatchPlan, in folder: URL) throws -> PreparedReport {
+        let vault = try current().vault
+        if let manifest = plan.manifest {
+            guard manifest.vaultID == vault.id, let reference = manifest.reports.first(where: { $0.id == source.id }) else { throw BaelError.invalid("Este lote pertenece a otra bóveda. Abre el proyecto que protegió el Excel.") }
+            return try ReportBatch.prepare(reference,in:folder,vault:vault)
+        }
+        return try ReportBatch.prepare(source,in:folder,vault:vault)
     }
     public func backup(to url: URL) throws -> String {
         let vault = try current().vault, key = VaultCipher.key(), data = try VaultCipher.seal(vault, key: key)

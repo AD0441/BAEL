@@ -215,12 +215,28 @@ struct ReportBatchTests {
             let retainedInput = try Data(contentsOf:source.appendingPathComponent(report.file))
             #expect(SHA256.hash(data:retainedInput).map {String(format:"%02x",$0)}.joined() == report.sha256)
         }
+        // Simulate an external AI returning only Word files, with no Bael manifest.
+        try FileManager.default.removeItem(at:source.appendingPathComponent("bael-manifest.json"))
+        let general = try ReportBatch.plan(in:source)
+        #expect(general.manifest == nil)
+        #expect(general.sources.count == 2)
+        let generalOutput = try ReportBatch.newOutput(in:root,source:source)
+        for file in general.sources {
+            let prepared = try ReportBatch.prepare(file,in:source,vault:vault)
+            #expect(prepared.word.unknown.isEmpty)
+            #expect(prepared.word.body.contains("[[") == false)
+            let destination = try ReportBatch.write(prepared,to:generalOutput)
+            try ReportPDF.write(prepared,docx:destination)
+            let document = try #require(PDFDocument(url:destination.deletingPathExtension().appendingPathExtension("pdf")))
+            #expect(document.string?.precomposedStringWithCanonicalMapping.contains("Álex Ejemplo") == true)
+        }
         #expect(try Data(contentsOf:originalURL) == originalBytes)
         if let evidence = env["BAEL_E2E_EVIDENCE"] {
             let folder = URL(fileURLWithPath:evidence)
             try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
             try FileManager.default.copyItem(at:output,to:folder.appendingPathComponent("synthetic-restored"))
             try FileManager.default.copyItem(at:source,to:folder.appendingPathComponent("source"))
+            try JSONEncoder().encode(manifest).write(to:folder.appendingPathComponent("teacher-manifest.synthetic.json"))
             try JSONEncoder().encode(vault).write(to:folder.appendingPathComponent("vault.synthetic.json"))
             try Data("{\"teachers\":2,\"reports\":2,\"pdf\":2,\"homonymsSeparated\":true,\"originalUnchanged\":true}".utf8).write(to:folder.appendingPathComponent("batch-e2e.json"))
         }
