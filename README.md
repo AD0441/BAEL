@@ -6,7 +6,7 @@
   <p>
     <img alt="macOS 14 o posterior" src="https://img.shields.io/badge/macOS-14%2B-183B4A?style=flat-square&amp;logo=apple&amp;logoColor=white">
     <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-arm64-365D72?style=flat-square">
-    <img alt="Código 0.3.0" src="https://img.shields.io/badge/c%C3%B3digo-0.3.0-58616B?style=flat-square">
+    <img alt="Código 0.4.0" src="https://img.shields.io/badge/c%C3%B3digo-0.4.0-58616B?style=flat-square">
     <img alt="Licencia AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-58616B?style=flat-square">
   </p>
   <p><strong>Español</strong> · <a href="README.en.md">English</a> · <a href="#empezar">Empezar</a> · <a href="docs/OPTIONS.md">Opciones</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Apoyar</a></p>
@@ -20,7 +20,7 @@
 
 **Creado por Sebastián Pastén F.** Aplicación nativa, procesamiento local y apoyo voluntario, siguiendo la identidad de la familia [METATRON](https://github.com/AD0441/METATRON), [NABERIUS](https://github.com/AD0441/NABERIUS), [PAIMON](https://github.com/AD0441/PAIMON), [VAPULA](https://github.com/AD0441/VAPULA), [RAZIEL](https://github.com/AD0441/RAZIEL) y [ASTAROTH](https://github.com/AD0441/ASTAROTH).
 
-**0.3.0 · build 3 · preliminar.** Permite elegir carpeta y nombre de bóveda, encontrar proyectos recientes y anteriores, y cambiar su ubicación. Interfaz en español e inglés y capacidad de entrada de 200.000 posiciones. Código fuente AGPL-3.0; paquete de desarrollo local firmado ad hoc. Sin Developer ID ni notarización. La compatibilidad ejecutada es M1/macOS 27.3; macOS 14 es el mínimo de despliegue, pendiente de comprobación en ese sistema.
+**0.4.0 · build 4 · preliminar.** Restaura carpetas Word con manifiesto y crea después sus PDF localmente. Permite elegir carpeta y nombre de bóveda, encontrar proyectos recientes y anteriores, y cambiar su ubicación. Interfaz en español e inglés y capacidad de entrada de 200.000 posiciones. Código fuente AGPL-3.0; paquete de desarrollo local firmado ad hoc. Sin Developer ID ni notarización. La compatibilidad ejecutada es M1/macOS 27.3; macOS 14 es el mínimo de despliegue, pendiente de comprobación en ese sistema.
 
 ## Simplicidad con impacto
 
@@ -33,13 +33,13 @@
 | Proteger texto | Fragmentos exactos; sugerencias locales de correo, RUT y móvil chileno. Los nombres requieren selección manual. |
 | Proteger Excel | Conservar, sustituir por token o retirar y guardar columnas. Un `_SAFE_ID` mantiene la identidad de cada registro. |
 | Restaurar tablas | Admite filas reordenadas/filtradas y columnas nuevas de análisis. Rechaza IDs ambiguos, cabeceras alteradas o tokens intercambiados entre registros. |
-| Restaurar informes | Tokens exactos, repeticiones y categorías seleccionadas. Las referencias desconocidas quedan como incidencias. |
+| Restaurar informes | Texto con tokens y carpetas DOCX con manifiesto. PDF local después de restaurar, con incidencias visibles y originales intactos. |
 | Conservar correspondencias | Bóveda AES-256-GCM, clave en Keychain, reapertura y respaldo con clave independiente. |
 | Elegir tu espacio | Opciones con español/inglés y Sistema/Claro/Oscuro, iconos propios y controles nativos de macOS. |
 
 ## Empezar
 
-1. Construye y abre Bael con los comandos siguientes. El ZIP local queda en `dist/Bael-0.3.0.zip`.
+1. Construye y abre Bael con los comandos siguientes. El ZIP local queda en `dist/Bael-0.4.0.zip`.
 2. Crea un proyecto y elige el nombre y la ubicación de su archivo `.bael`. La carpeta predeterminada se configura en Opciones y la clave se guarda en el Llavero.
 3. En **Proteger**, pega texto y añade fragmentos exactos, o abre un XLSX y elige tratamientos por columna.
 4. Pulsa **Revisar protección**, revisa y confirma antes de copiar o guardar. Las instrucciones para la IA ayudan a conservar los tokens.
@@ -87,7 +87,9 @@ En el equipo de desarrollo se usa SDK 26.5 para evitar una macro ausente en otra
 
 ## Informes por lotes
 
-El [flujo propuesto de informes por lotes](docs/BATCH_REPORTS.md) describe cómo generar Word con tokens, restaurarlos en conjunto y crear después los PDF. Ese módulo todavía no está implementado; esta versión admite XLSX y texto.
+Genera Word con tokens desde el Excel protegido y su perfil, abre **Informes** con la misma bóveda y restaura la carpeta completa. Bael verifica identidad e integridad, crea los PDF después de restaurar y guarda un resumen de completados e incidencias. La composición del PDF usa macOS y puede diferir de Office. [Guía completa](docs/BATCH_REPORTS.md).
+
+![Informes por lotes con datos ficticios](docs/evidence/batch-0.4/reports-es-light.png)
 
 ## Instalar y conservar respaldos
 
@@ -95,7 +97,7 @@ La [guía de instalación](docs/INSTALL.md) explica cómo dejar Bael en Aplicaci
 
 ## Pruebas y documentación
 
-45 pruebas en 15 suites pasan en Debug y Release. Incluyen cifrado, integridad del original, restauración, Unicode, entradas hostiles, traducciones y tablas sintéticas de 116.886 y 200.000 posiciones. Los controles ejecutados y sus límites están en [Validación](docs/VALIDATION.md).
+54 pruebas en 17 suites pasan en Debug y Release. Incluyen cifrado, integridad del original, restauración, Unicode, entradas hostiles, traducciones y tablas sintéticas de 116.886 y 200.000 posiciones. Los controles ejecutados y sus límites están en [Validación](docs/VALIDATION.md).
 
 [Estado](docs/STATUS.md) · [Pruebas](docs/TESTING.md) · [Privacidad](docs/PRIVACY.md) · [Seguridad](SECURITY.md) · [Opciones](docs/OPTIONS.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Diseño](DESIGN.md) · [Marca](docs/BRAND.md) · [Cambios](CHANGELOG.md)
 

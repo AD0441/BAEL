@@ -6,7 +6,7 @@
   <p>
     <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-183B4A?style=flat-square&amp;logo=apple&amp;logoColor=white">
     <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-arm64-365D72?style=flat-square">
-    <img alt="Source 0.3.0" src="https://img.shields.io/badge/source-0.3.0-58616B?style=flat-square">
+    <img alt="Source 0.4.0" src="https://img.shields.io/badge/source-0.4.0-58616B?style=flat-square">
     <img alt="AGPL-3.0 license" src="https://img.shields.io/badge/license-AGPL--3.0-58616B?style=flat-square">
   </p>
   <p><a href="README.md">Español</a> · <strong>English</strong> · <a href="#getting-started">Get started</a> · <a href="docs/OPTIONS.en.md">Options</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Support</a></p>
@@ -20,7 +20,7 @@
 
 **Creado por Sebastián Pastén F.** Native tools, local processing and voluntary support, following the visual family of [METATRON](https://github.com/AD0441/METATRON), [NABERIUS](https://github.com/AD0441/NABERIUS), [PAIMON](https://github.com/AD0441/PAIMON), [VAPULA](https://github.com/AD0441/VAPULA), [RAZIEL](https://github.com/AD0441/RAZIEL) and [ASTAROTH](https://github.com/AD0441/ASTAROTH).
 
-**0.3.0 · build 3 · preview.** Adds chosen vault folders and readable filenames, recent and earlier project access, and vault relocation. Spanish and English UI, with a 200,000-position input budget. AGPL-3.0 source; locally built, ad hoc signed development package. No Developer ID or notarization. Tested on M1/macOS 27.3; macOS 14 is the deployment target and has not been tested directly.
+**0.4.0 · build 4 · preview.** Adds chosen vault folders and readable filenames, recent and earlier project access, and vault relocation. Spanish and English UI, with a 200,000-position input budget. AGPL-3.0 source; locally built, ad hoc signed development package. No Developer ID or notarization. Tested on M1/macOS 27.3; macOS 14 is the deployment target and has not been tested directly.
 
 ## Simplicity with impact
 
@@ -33,13 +33,13 @@
 | Protect text | Exact fragments; local suggestions for email, Chilean RUT IDs and mobile numbers. Names require manual selection. |
 | Protect Excel | Keep, replace with token, or remove and retain columns. `_SAFE_ID` preserves each record’s identity. |
 | Restore tables | Reordered/filtered rows and added analysis columns. Ambiguous IDs, changed headers and swapped record tokens are rejected. |
-| Restore reports | Exact tokens, repeated references and selected categories. Unknown references remain visible as issues. |
+| Restore reports | Tokenized text and DOCX folders with manifests. Local PDF after restoration, visible issues and intact input files. |
 | Keep mappings | AES-256-GCM vault, Keychain key, reopening and backups with independent recovery keys. |
 | Choose your workspace | Options with Spanish/English and System/Light/Dark, original icons and native macOS controls. |
 
 ## Getting started
 
-1. Build and open Bael using the commands below. The local ZIP is `dist/Bael-0.3.0.zip`.
+1. Build and open Bael using the commands below. The local ZIP is `dist/Bael-0.4.0.zip`.
 2. Create a project and choose its `.bael` filename and location. The default folder is configured in Options; the key is saved in Keychain.
 3. In **Protect**, paste text and add exact fragments, or open an XLSX and choose treatments by column.
 4. Select **Review protection**, inspect the result and confirm before copying or saving. The AI instructions help preserve tokens.
@@ -87,7 +87,9 @@ The development machine uses SDK 26.5 to avoid a missing macro in another CLT in
 
 ## Batch reports
 
-The [proposed batch report workflow](docs/BATCH_REPORTS.en.md) describes Word generation with tokens, batch restoration and subsequent PDF creation. That module is not implemented yet; this version supports XLSX and text.
+Generate tokenized Word documents from a protected Excel file and its profile, open **Reports** with the same vault, and restore the entire folder. Bael checks identities and file integrity, creates PDFs after restoration and saves a completion/issue summary. PDF layout uses macOS and may differ from Office. [Full guide](docs/BATCH_REPORTS.en.md).
+
+![Batch reports with fictional data](docs/evidence/batch-0.4/reports-en-minimum-dark.png)
 
 ## Install and retain backups
 
@@ -95,7 +97,7 @@ The [installation guide](docs/INSTALL.en.md) explains how to place Bael in Appli
 
 ## Tests and documentation
 
-45 tests in 15 suites pass in Debug and Release. They cover encryption, original integrity, restoration, Unicode, hostile input, localization, and synthetic tables with 116,886 and 200,000 positions. [Validation evidence](docs/VALIDATION.md) records what was executed and its limits.
+54 tests in 17 suites pass in Debug and Release. They cover encryption, original integrity, restoration, Unicode, hostile input, localization, and synthetic tables with 116,886 and 200,000 positions. [Validation evidence](docs/VALIDATION.md) records what was executed and its limits.
 
 [Options](docs/OPTIONS.en.md) · [Privacy](docs/PRIVACY.en.md) · [Security](SECURITY.en.md) · [Limits](docs/LIMITATIONS.en.md) · [Changes](CHANGELOG.en.md) · [Architecture, Spanish](docs/ARCHITECTURE.md) · [Design, Spanish](DESIGN.md)
 

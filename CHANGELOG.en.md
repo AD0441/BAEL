@@ -2,6 +2,15 @@
 
 [Español](CHANGELOG.md)
 
+## 0.4.0 · 2026-12-06 · preliminary
+
+- Export header profiles for generating reports from protected Excel without original cell values or keys.
+- Adapt the teacher generator: intact tokens, homonyms distinguished by RUT, opaque filenames and integrity/identity manifests.
+- Restore Word folders with the same vault, including split-run tokens, tables, headers and footers.
+- Create local PDFs after restoration, with inline images and text coverage checks; layout follows the macOS renderer's limits.
+- Show completion, unknown-reference and error summaries; retain input and completed results when cancelled.
+- Add Spanish/English Reports UI and a complete workflow guide, compatible with existing vaults.
+
 ## 0.3.0 · 2026-12-05 · preview
 
 - Create projects with readable vault filenames and a chosen location in a macOS panel.

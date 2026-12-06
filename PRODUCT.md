@@ -34,3 +34,7 @@ Opciones en la navegación y Settings nativo comparten idioma y apariencia. Mues
 
 ## Project Locations Extension 0.3.0
 Al crear un proyecto se eligen la ubicación y el nombre legible del archivo .bael. Opciones concentra carpeta predeterminada, acceso Finder y cambio explícito de ubicación. Inicio muestra recientes y una consulta explícita de proyectos anteriores. No se trasladan archivos del usuario automáticamente. Los permisos elegidos persisten con bookmarks de macOS y se mantiene acceso durante la sesión de bóveda. Nombres/rutas de proyectos y metadatos de recientes son visibles; contenidos y correspondencias permanecen cifrados. Las claves siguen en Llavero, sin cambios al mover una bóveda. Portadas promocionales ES/EN siguen la familia y se distinguen de las capturas reales.
+
+
+## Batch Reports Extension 0.4.0
+Informes por lotes con perfil compartible de esquema, adaptación del generador docente separado y manifiesto tokenizado. Restauración DOCX local por carpeta con comprobación de bóveda, hash e identidades declaradas contra registros, sin sobrescritura. PDF posterior mediante macOS AppKit/TextKit, imágenes PNG/JPEG en línea y comprobación de cobertura textual; no promete composición Office idéntica. Resumen local sensible e incidencias por documento, cancelación cooperativa. Guía y límites en docs/BATCH_REPORTS.md; evidencia sintética en docs/evidence/batch-0.4.

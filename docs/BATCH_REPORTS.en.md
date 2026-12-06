@@ -1,24 +1,56 @@
-# Batch report restoration · proposal
+# Teacher-report batches
 
 [Español](BATCH_REPORTS.md)
 
-Status: design for a later module. Bael 0.3.0 restores XLSX and UTF-8 text; DOCX folder import and PDF editing are not implemented.
+Bael 0.4.0 restores DOCX folders with a manifest, then optionally creates PDFs locally. The teacher-report generator remains a separate tool; Bael does not interpret or write teaching evaluations.
 
-## Planned workflow
+## Prepare the Excel file
 
-1. Protect the input with one vault. Tokenize names, personal IDs, course IDs or other required identifiers. Keep numeric measures needed for calculations. Removing a column excludes it from shared content; tokenize it when reports must cite its token.
-2. Adapt the report generator with an explicit mapping from its expected fields to protected column aliases. Group by the stable person-identifier token and period. `_SAFE_ID` identifies a row, not a person spanning many rows.
-3. Generate all Word files with intact tokens and a per-report manifest. The shareable manifest relates report IDs, tokens and files, without originals or keys. Use safe opaque filenames or preserve full tokens; do not strip delimiters during filename sanitization.
-4. In Bael, choose the same vault, the entire Word folder and a new output folder. Review counts, report/person identity and unknown references. Restore documents and filenames locally.
-5. Generate PDFs from the restored Word files with an available local converter, preserving folder structure. Direct string replacement in an already typeset PDF cannot safely accommodate different identifier lengths.
-6. Deliver final files and a local record of completions, issues and failures. Never overwrite inputs or silently mix reports from other vaults.
+1. Open the vault you will retain for the entire workflow.
+2. In Protect → Excel, tokenize **Rut Docente** as RUT, **Nombre Docente** as Person and **NRC** as Value or Fragment. Keep these columns available as tokens rather than removing them.
+3. Keep periods, question codes and counts readable for calculation. Explicitly decide how to treat campus, unit and course fields based on contextual identification risks.
+4. Process, review and save the protected Excel file. Choose **Save report profile…** to save `bael-profile.json`.
 
-## Integrity requirements
+The profile contains original header labels, exchange aliases, treatments and the vault ID. It contains no original cell values or keys. Review header labels before sharing them too.
 
-The original Excel alone cannot reconstruct random tokens: the creating vault holds token → original mappings and the key remains local. Current token scopes include column position and header, so different schemas/projects must not be assumed to produce identical tokens. Historical comparisons need a validated, normalized column profile before protection.
+## Generate tokenized Word documents
 
-Word can split a token across text runs. The adapter must handle body text, tables, headers and footers while preserving valid structure and styles. Replacing raw XML is insufficient. Manifest identity and each report’s header must agree; exact substitution alone cannot detect every semantically misattributed conclusion.
+The `generar-informes-docentes-uss` skill now accepts `--bael-profile`. Ask it to generate Word reports from your protected Excel file and profile, keeping all tokens and returning the batch manifest.
 
-Unknown tokens remain issues. Ambiguous identity, filename conflicts and unsupported files fail explicitly. No guessed originals. Final documents and logs containing originals are sensitive and stay out of Git and external services.
+```sh
+python scripts/generate_teacher_feedback_reports.py \
+  --input protected.xlsx --sheet 'Datos protegidos' \
+  --bael-profile bael-profile.json --output protected-batch
+```
 
-The generator needs explicit header mapping, preserved person-ID tokens in grouping, safe filenames and separate DOCX/PDF phases. A small synthetic batch must test fragmented Word tokens, homonyms, subfolders, incomplete files and non-overwriting output first. This proposal does not announce available DOCX/PDF batch support.
+The generator retains its weighted calculations. Each teacher/period has one report including all NRCs; RUT distinguishes homonyms. A RUT associated with multiple names is rejected. Reports use UUID filenames in an opaque `informes` folder so sanitizing a name cannot damage token delimiters. `informes_docentes/bael-manifest.json` records each file, SHA-256 hash, person, RUT, NRCs and period using tokens.
+
+Protected mode rejects `--pdf`, comments and email drafts: restore Word documents first. Historical comparisons require `--bael-previous-profile`, the same vault, treatments and header schema. Normalize both source workbooks before protecting them; tokens from different header positions, labels or projects are not assumed to match.
+
+The reusable adapter and generator patch live under `integrations/teacher-reports/`. Bael itself needs no Python, Office or LibreOffice installation to restore Word documents and create PDFs. The separate generator uses its usual Python environment.
+
+## Restore the folder
+
+1. Open the same vault and select **Reports**.
+2. Choose the `informes_docentes` folder containing the manifest and Word subfolders.
+3. Review the report count, choose whether to create PDFs, and acknowledge that output contains restored personal data.
+4. Choose a parent folder outside the input folder. Bael creates a new private `Bael-restaurado-<UUID>` directory, preserving subfolders and adding the restored name, period and report ID to filenames.
+5. Review the summary and documents. **Show results folder** opens the destination in Finder.
+
+Bael checks each file hash and vault. Person, RUT and NRC must occur in the same vault records, and identity tokens must appear in the document body. Changed files or incompatible identities are errors. Documents with unknown references are listed but not exported. A document error does not stop other reports. The manifest checks consistency; it is neither a third-party signature nor proof that the report's conclusions were attributed correctly.
+
+`bael-summary.json` contains local outcomes, counts, filenames and issues. Output and its summary are sensitive. Cancellation stops between operations, retains completed documents and writes the summary; it does not roll back completed work. Input files are never overwritten. App-package backups do not back up report output.
+
+## Word and PDF
+
+Restoration edits OOXML text nodes without rebuilding styles, tables, sections or images. It restores tokens split across runs inside a paragraph, including body text, tables, headers, footers, comments and notes using supported Word text. It does not perform OCR or restore identifiers drawn inside images.
+
+PDFs are generated **after** DOCX restoration using macOS AppKit/TextKit. The generator's inline PNG/JPEG images and page breaks are retained, with text coverage checked before saving. White table-header text becomes readable when AppKit omits Word shading. Simple text headers/footers are added as PDF annotations; complex header/footer images, fields or variants require a complete Word converter. Layout, colors, widths and pagination can differ from Microsoft Word/LibreOffice. The DOCX remains the authoritative editable document.
+
+If the renderer cannot handle an image, omits text or fails to compose a document, Bael retains the restored Word and records a PDF error. It does not silently deliver an incomplete PDF. For exact Office-template layout, convert the restored Word documents using Word or LibreOffice and review pagination.
+
+## Limits
+
+Up to 1,000 manifest reports, 256 MB of compressed documents in total, 16 MB per DOCX, 1,024 ZIP parts, 64 MB expanded and 16 MB per part. XML depth, nodes and processing time are bounded. PDF supports up to 100 inline PNG/JPEG images in separate paragraphs per document, 20 million pixels per image, and 1,000 pages. Macros, embedded objects, digital signatures invalidated by editing, XML entities, external links, unsafe paths and symbolic links are rejected. Office features outside the supported subset need another local converter.
+
+Pseudonymization is not anonymization. The original Excel file alone cannot reconstruct random tokens: retain the vault and an encrypted backup, storing its recovery key separately.

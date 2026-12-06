@@ -2,6 +2,15 @@
 
 [English](CHANGELOG.en.md)
 
+## 0.4.0 · 2026-12-06 · preliminar
+
+- Exportar perfiles de encabezados para generar informes desde el Excel protegido sin revelar valores originales ni claves.
+- Adaptar el generador docente: tokens intactos, homónimos separados por RUT, nombres opacos y manifiesto de integridad e identidad.
+- Restaurar carpetas Word con la misma bóveda, incluidos tokens fragmentados entre runs, tablas, encabezados y pies.
+- Crear PDF local después de restaurar, con imágenes en línea y comprobación de texto; composición sujeta a los límites del motor de macOS.
+- Mostrar resumen de completados, referencias desconocidas y errores; conservar originales y resultados terminados al cancelar.
+- Apartado Informes en español/inglés y guía completa del recorrido. Compatible con bóvedas anteriores.
+
 ## 0.3.0 · 2026-12-05 · preliminar
 
 - Crear proyectos con nombre legible de bóveda y ubicación elegida en un panel de macOS.

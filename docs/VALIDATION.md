@@ -67,3 +67,18 @@ Además se ejecutó el bundle Debug real dentro de App Sandbox en dos procesos s
 Las nuevas capturas de Opciones ES/claro, EN/oscuro mínimo, Inicio con Recientes y las hojas Crear proyecto/Proyectos anteriores muestran datos ficticios y una ruta ilustrativa. Las primeras capturas transparentes de las hojas no sirvieron como evidencia y se sustituyeron tras usar superficie semántica opaca. Las portadas son recreaciones promocionales generadas con IA, separadas de estas capturas. No se afirma validación integral de todos los proveedores de archivos, accesibilidad o sistemas macOS.
 
 Cierre visual: el revisor independiente devolvió ship para cinco capturas, portadas ES/EN, Markdown y código muestreado, sin correcciones materiales. Ver PROJECT_LOCATIONS_DESIGN_REVIEW.md. ZIP Release reextraído y verificado; versión0.3.0/build3 instalada en Aplicaciones y abierta. Retención de respaldos0.2.0/0.3.0 comprobada, con hashes en install-0.3.json. No se publicó un binario notarizado.
+
+
+## Ampliación de lotes 0.4.0 · 2026-12-06
+
+Pruebas Swift: 54 casos en 17 suites. Las nuevas cubren tokens fragmentados, tablas, encabezados/pies, metadatos de estilo conservados, referencias desconocidas/incompletas, paquetes con entidades/macros/vínculos externos, hashes alterados, identidades intercambiadas o ajenas, rutas con traversal/enlaces simbólicos, no sobrescritura y cancelación antes de crear salida. Perfil compartible comprobado sin valores de celdas originales.
+
+La prueba end-to-end opcional se habilita con `BAEL_E2E_PYTHON` y `BAEL_E2E_GENERATOR` apuntando al entorno Python y al generador docente local. Genera un Excel ficticio de dos docentes homónimos con RUT distintos y dos NRC por persona, protege identificadores, exporta perfil y XLSX, ejecuta el generador real con `--bael-profile`, restaura ambos DOCX y crea ambos PDF. Comprueba Net Score ponderado 70,0, firmas, propuesta, identidades restauradas, dos imágenes en línea por documento, ausencia de tokens y originales intactos. Las variables no son necesarias para las pruebas Swift independientes; sin ellas ese caso se omite. El entorno del generador y sus recursos institucionales no se redistribuyen.
+
+Tres pruebas Python independientes del adaptador verifican preservación de tokens/cantidades, homónimos, identidad original no protegida, cantidades tokenizadas e identidad ambigua. Se ejecutan con el Python habitual del generador. Las tres pruebas existentes del instalador siguen verificando recuperación de la app anterior y retención de dos versiones.
+
+Las capturas sintéticas bajo `docs/evidence/batch-0.4` muestran lote cargado, resumen mixto y estado vacío inglés/oscuro en ventana mínima. Son contenido de ventana real; no prueban por sí solas VoiceOver, navegación completa de teclado o todas las variantes de escala. El alcance de revisión visual se documenta por separado.
+
+PDF revisado localmente a partir de los Word restaurados, incluidas todas sus páginas sintéticas, logotipo, gráfico, tablas, propuesta y firmas. La conversión de macOS puede cambiar colores, anchos y paginación; las cabeceras/pies complejos, imágenes flotantes/VML y funciones Office fuera del subconjunto admitido requieren otro conversor. No equivale a comparación de fidelidad integral con Microsoft Word ni a auditoría de seguridad.
+
+Las pruebas son sintéticas. No se procesaron ni publicaron informes reales, correspondencias o claves del usuario en esta ampliación. El manifiesto comprueba referencias declaradas y hash de archivo, no garantiza la atribución semántica de conclusiones externas.

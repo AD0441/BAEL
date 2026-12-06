@@ -1,6 +1,6 @@
-# Bael · estado de 0.3.0
+# Bael · estado de 0.4.0
 
-2026-12-05 · build 3 · preliminar.
+2026-12-06 · build 4 · preliminar.
 
 ## Implementado
 
@@ -42,3 +42,12 @@ Instalador explícito con verificación de identidad/firma, staging, recuperaci�
 Creación con nombre de archivo legible y destino elegido; carpeta predeterminada en Opciones; recientes persistentes, consulta explícita de bóvedas anteriores y cambio de nombre/ubicación. Abrir trabaja sobre el archivo elegido, sin copia privada oculta. Bookmarks app-scope y acceso durante sesión. No migración automática de bóvedas reales.
 
 Prueba sandbox real en dos lanzamientos con carpeta externa elegida mediante panel nativo: creación, resolución de bookmarks, restauración, nueva protección/guardado y cambio de nombre/reapertura; cinco controles verdaderos en external-project-cycle-0.3.json. Se limpiaron exclusivamente archivos y clave sintéticos de esa comprobación. Tres pruebas del instalador siguen pasando. Portadas promocionales ES/EN, cinco capturas nuevas y guía de proyectos/claves. DOCX/PDF por lotes es propuesta documentada en BATCH_REPORTS, no soporte implementado.
+
+
+## Informes docentes por lotes 0.4.0
+
+Perfil de esquema sin valores originales ni claves, adaptación explícita del generador docente separado y manifiesto por informe. Nuevo apartado Informes, elección de carpetas, validación de bóveda/hash/identidad contra registros, restauración de DOCX con tokens divididos entre runs, subcarpetas, nombres legibles con UUID y originales intactos. Incidencias desconocidas bloquean ese documento y los errores individuales permiten continuar. Resumen local sensible y cancelación que conserva los completados.
+
+PDF posterior local con AppKit/TextKit y contenedores paginados, PNG/JPEG en párrafos independientes, verificación textual y aviso de composición distinta de Office. No OCR ni garantía de fidelidad integral Office. Word sigue siendo la referencia editable. Detalle en BATCH_REPORTS.md / BATCH_REPORTS.en.md.
+
+54 pruebas Swift en 17 suites, incluidos dos docentes homónimos, dos NRC por docente y cálculo ponderado 70,0 en el generador real con datos sintéticos. Tres pruebas del adaptador Python y tres del instalador. Evidencia final y cobertura de cada configuración en VALIDATION.md y docs/evidence/batch-0.4. Los bloques de cobertura de 0.3.0 anteriores son históricos; DOCX/PDF dejó de ser propuesta al añadirse este módulo.
