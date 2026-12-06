@@ -40,3 +40,9 @@ BaelBench admite `--validate-file /ruta/al/archivo.xlsx` para validación local 
 Instalador: `python3 Tests/InstallerTests.py` comprueba restauración de la app anterior ante fallo después de sustituirla, retención de solo dos versiones tras tres instalaciones y rechazo de actualización con sesión activa. Usa bundles desechables firmados con `/usr/bin/true`, sin abrir apps ni tocar Aplicaciones reales.
 
 0.3 añade ProjectFileTests y ProjectBookmarkTests. La comprobación de permisos persistentes se ejecuta explícitamente con los flags de desarrollo --verify-external-project-create / --verify-external-project-reopen sobre una carpeta elegida y una suite de preferencias sintética; el resultado público contiene solo booleanos. No reutilizar esos flags con proyectos reales.
+
+
+## Word de IA sin manifiesto · 0.4.1
+`AIWordBatchTests` cubre el inventario general, subcarpetas/nombres tokenizados, desconocidos, cero tokens, cambios y manifiestos inválidos sin fallback. El E2E opcional existente repite restauración y PDF tras retirar el manifiesto sintético. `--verify-report-batch` del bundle Debug permite seleccionar el directorio sintético exportado por `BAEL_E2E_EVIDENCE` y comprueba el recorrido real con permisos sandbox. No usar datos ni bóvedas reales para estas pruebas.
+
+Para evitar bloqueos de caché en carpetas sincronizadas, `BAEL_SCRATCH_PATH=/private/tmp/bael-swiftpm` funciona tanto con `script/test.sh` como con `script/build_and_run.sh`. El valor predeterminado sigue siendo `.build`.

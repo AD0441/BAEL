@@ -1,0 +1,11 @@
+{
+  "checks" : {
+    "generatedTwoPDF" : true,
+    "noErrors" : true,
+    "noUnknownTokens" : true,
+    "restoredTwoWord" : true,
+    "savedSummary" : true
+  },
+  "failure" : "",
+  "phase" : "restore"
+}

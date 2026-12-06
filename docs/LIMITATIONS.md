@@ -1,4 +1,4 @@
-# Límites de 0.4.0
+# Límites de 0.4.1
 
 - Seudonimización reversible, sin garantía de anonimato. No evaluación estadística de reidentificación ni clasificación semántica mediante IA.
 - Protección de texto UTF-8 y libros XLSX sin contraseña. Una hoja seleccionada por operación; primera fila como encabezado único. No reconstrucción del estilo, gráficos, comentarios o estructura original de Excel.
@@ -20,4 +20,4 @@ Opciones comparte preferencias de idioma (español/inglés) y apariencia entre l
 
 [English](LIMITATIONS.en.md)
 
-Ubicaciones: el destino predeterminado no mueve bóvedas anteriores. La consulta de la carpeta privada anterior revisa hasta 50 archivos y puede pedir autorización del Llavero; los recientes guardan hasta 10 entradas. No se ha comprobado cada proveedor de archivos, volumen remoto o sincronización. Nombres y rutas son metadatos visibles; el contenido permanece cifrado. La restauración DOCX por lotes exige manifiesto de la misma bóveda; no admite cualquier carpeta Word sin ese contrato. PDF se genera después de restaurar, con el motor de macOS y composición potencialmente distinta de Office. Límites, referencias desconocidas, errores y conservación de completados al cancelar: [Informes por lotes](BATCH_REPORTS.md).
+Ubicaciones: el destino predeterminado no mueve bóvedas anteriores. La consulta de la carpeta privada anterior revisa hasta 50 archivos y puede pedir autorización del Llavero; los recientes guardan hasta 10 entradas. No se ha comprobado cada proveedor de archivos, volumen remoto o sincronización. Nombres y rutas son metadatos visibles; el contenido permanece cifrado. La restauración DOCX acepta carpetas Word sin manifiesto y comprueba coincidencias exactas con la bóveda abierta; no verifica la atribución semántica de una IA. Un manifiesto presente conserva sus controles adicionales y no se ignora si es inválido. PDF se genera después de restaurar, con el motor de macOS y composición potencialmente distinta de Office. Límites, referencias desconocidas, errores y conservación de completados al cancelar: [Informes por lotes](BATCH_REPORTS.md).

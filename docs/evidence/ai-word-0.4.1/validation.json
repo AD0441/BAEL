@@ -1,0 +1,18 @@
+{
+  "version": "0.4.1",
+  "build": 5,
+  "date": "2026-12-06",
+  "swiftTests": 59,
+  "swiftSuites": 18,
+  "debugPassed": true,
+  "releasePassed": true,
+  "teacherProfilePythonTests": 3,
+  "installerPythonTests": 3,
+  "localizationMessages": 387,
+  "sandboxChecks": 5,
+  "syntheticOnly": true,
+  "genericAndManifestEndToEndPassed": true,
+  "localZIPValid": true,
+  "signatureValidAfterExtraction": true,
+  "sha256": "e4e4e4ec22bda6a562e92cb550fdc7871e43be517841f62e56f670208d52f2a7"
+}

@@ -2,6 +2,15 @@
 
 [English](CHANGELOG.en.md)
 
+## 0.4.1 · 2026-12-06 · preliminar
+
+### Corregido
+- Restaurar carpetas Word de cualquier IA usando la misma bóveda, sin exigir `bael-manifest.json`, RUT, NRC o generador docente.
+- Restaurar también tokens en nombres de archivo y conservar subcarpetas con salidas nuevas.
+- Informar Word sin tokens por separado y bloquear documentos con referencias desconocidas.
+- Instrucciones y ayuda ES/EN explican Excel protegido → IA → Word → restauración y PDF posterior.
+- Conservar la validación estricta cuando sí existe manifiesto; pruebas sintéticas de ambos recorridos.
+
 ## 0.4.0 · 2026-12-06 · preliminar
 
 - Exportar perfiles de encabezados para generar informes desde el Excel protegido sin revelar valores originales ni claves.

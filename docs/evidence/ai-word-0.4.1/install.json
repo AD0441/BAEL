@@ -1,0 +1,18 @@
+{
+  "version": "0.4.1",
+  "build": 5,
+  "installedInApplications": true,
+  "signatureValid": true,
+  "backups": [
+    {
+      "file": "Bael-0.4.0.zip",
+      "sha256": "3d19df6d86362956e9f2d5f5361c4f192673c2089788c121b831e100cb4fdec6",
+      "signatureValidAfterExtraction": true
+    },
+    {
+      "file": "Bael-0.4.1.zip",
+      "sha256": "7e6709cad93bcac0911ac67aa6feaf16914a386fbf70d40043a8387b5704fffb",
+      "signatureValidAfterExtraction": true
+    }
+  ]
+}

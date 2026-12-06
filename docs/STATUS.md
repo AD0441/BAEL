@@ -1,6 +1,6 @@
-# Bael · estado de 0.4.0
+# Bael · estado de 0.4.1
 
-2026-12-06 · build 4 · preliminar.
+2026-12-06 · build 5 · preliminar.
 
 ## Implementado
 
@@ -51,3 +51,13 @@ Perfil de esquema sin valores originales ni claves, adaptación explícita del g
 PDF posterior local con AppKit/TextKit y contenedores paginados, PNG/JPEG en párrafos independientes, verificación textual y aviso de composición distinta de Office. No OCR ni garantía de fidelidad integral Office. Word sigue siendo la referencia editable. Detalle en BATCH_REPORTS.md / BATCH_REPORTS.en.md.
 
 54 pruebas Swift en 17 suites, incluidos dos docentes homónimos, dos NRC por docente y cálculo ponderado 70,0 en el generador real con datos sintéticos. Tres pruebas del adaptador Python y tres del instalador. Evidencia final y cobertura de cada configuración en VALIDATION.md y docs/evidence/batch-0.4. Los bloques de cobertura de 0.3.0 anteriores son históricos; DOCX/PDF dejó de ser propuesta al añadirse este módulo.
+
+
+## Word de cualquier IA · corrección 0.4.1
+
+El recorrido general acepta carpeta y subcarpetas DOCX sin manifiesto, RUT, NRC ni periodo. La misma bóveda restaura tokens exactos en contenido y nombres; un inventario local detecta cambios, conserva originales y crea salida privada nueva. Tokens desconocidos y documentos sin tokens no se exportan; el resumen diferencia ambos casos. Si hay manifiesto, sus controles siguen vigentes y un manifiesto inválido no se ignora. Copiar instrucciones y la interfaz ES/EN explican el flujo. Guía actual: BATCH_REPORTS.md.
+
+59 pruebas Swift en 18 suites pasan en Debug, incluido el recorrido completo con y sin manifiesto usando Excel, generador, Word y PDF sintéticos. Cinco comprobaciones sandbox reales de la carpeta sin manifiesto pasan. Tres pruebas Python de perfil y tres del instalador pasan. Evidencia final Release y cierre visual en VALIDATION.md.
+
+
+Release 0.4.1/build5 y ZIP verificados, instalado y abierto en Aplicaciones. Respaldos 0.4.0 y 0.4.1 comprobados. Release también pasa las 59 pruebas/18 suites con E2E habilitado. Revisión visual SHIP acotada a cuatro estados en AI_WORD_DESIGN_REVIEW.md; no certificación integral.

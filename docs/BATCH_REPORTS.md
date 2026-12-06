@@ -1,15 +1,31 @@
-# Informes docentes por lotes
+# Restaurar informes de una IA por lotes
 
 [English](BATCH_REPORTS.en.md)
 
-Bael 0.4.0 incorpora restauración de carpetas DOCX con manifiesto y PDF local después de restaurar. El generador de informes sigue siendo una herramienta separada: Bael no interpreta ni redacta evaluaciones docentes.
+Bael 0.4.1 acepta una carpeta de Word creados por cualquier IA, sin exigir manifiesto ni generador específico. La bóveda que protegió el Excel contiene las correspondencias para restaurar sus tokens.
+
+## Recorrido habitual
+
+1. Crea un proyecto, por ejemplo TEST, y guarda su bóveda `TEST.bael` donde elijas.
+2. Protege el Excel: sustituye por tokens los datos que quieras recuperar después y guarda el Excel nuevo. Retirar una columna no entrega su contenido a la IA.
+3. Entrega solo el Excel protegido a la IA y pídele informes Word (.docx) conservando cada token completo, sin traducirlo, acortarlo o asignarlo a otra persona. La bóveda y sus claves se quedan en tu Mac.
+4. Abre la misma bóveda en Bael → Informes y elige la carpeta con todos los Word, incluidas sus subcarpetas. No necesitas buscar ni crear `bael-manifest.json`.
+5. Elige un destino fuera de la entrada. Bael crea una carpeta privada nueva, restaura las coincidencias exactas y, si lo elegiste, genera PDF desde los Word restaurados. Revisa el resumen y la atribución de datos antes de entregar.
+
+Sin manifiesto, Bael crea su propia lista temporal de archivos y hashes al elegir la carpeta, para detectar cambios antes de restaurar. No presupone RUT, NRC, periodo ni una persona por informe. Un Word con tokens desconocidos o alterados no se exporta; un documento sin tokens se informa por separado y tampoco se presenta como restaurado. Los nombres de archivo con tokens completos se restauran y reciben un sufijo estable para evitar sobrescrituras. Las subcarpetas se conservan.
+
+La sustitución exacta no valida las conclusiones de la IA ni detecta que haya citado un token válido en el contexto de otra persona. Esto requiere tu revisión. Los PDF de entrada se omiten: se generan nuevos PDF después de restaurar los Word.
+
+## Generador docente opcional
+
+El resto de esta guía explica el perfil y manifiesto del generador docente integrado con la skill. Es una opción adicional, no un requisito para los Word de cualquier IA. Si un lote incluye manifiesto, Bael conserva sus controles de bóveda, hash e identidad; un manifiesto inválido no se ignora automáticamente.
 
 ## Preparar el Excel
 
 1. Abre la bóveda que vas a conservar para todo el recorrido.
 2. En Proteger → Excel, sustituye **Rut Docente** por tokens RUT, **Nombre Docente** por tokens Persona y **NRC** por tokens Valor o Fragmento. No retires esas columnas: el generador necesita sus tokens.
 3. Conserva periodo, códigos de pregunta y cantidades para calcular. Decide explícitamente los tratamientos de campus, unidad y curso según el riesgo de identificación por contexto.
-4. Procesa, revisa y guarda el Excel protegido. Pulsa **Guardar perfil para informes…** para guardar `bael-profile.json`.
+4. Procesa, revisa y guarda el Excel protegido. Pulsa **Guardar perfil opcional para el generador docente…** para guardar `bael-profile.json`.
 
 El perfil incluye encabezados originales, alias de intercambio, tratamientos e ID de bóveda. No contiene valores de celdas originales ni claves. Revisa también los encabezados antes de compartirlos.
 
@@ -31,7 +47,7 @@ En este modo se rechazan `--pdf`, comentarios y correos: primero hay que restaur
 
 El adaptador reusable y el parche del generador están en `integrations/teacher-reports/`. No es necesario instalar Python, Office ni LibreOffice para **restaurar** y crear PDF en Bael. El generador separado sí usa su entorno Python habitual.
 
-## Restaurar la carpeta
+## Restaurar una carpeta del generador docente
 
 1. Abre la misma bóveda y entra en **Informes**.
 2. Elige la carpeta `informes_docentes` que contiene el manifiesto y sus subcarpetas Word.
@@ -53,6 +69,6 @@ Si el motor no admite una imagen, pierde texto o no puede componer el documento,
 
 ## Límites
 
-Hasta 1.000 informes por manifiesto, 256 MB comprimidos en total, 16 MB por DOCX, 1.024 partes ZIP, 64 MB expandidos y 16 MB por parte. XML limitado en profundidad, nodos y tiempo. Imágenes PDF PNG/JPEG en línea en párrafos independientes, hasta 100 por documento y 20 millones de píxeles por imagen. PDF hasta 1.000 páginas. Se rechazan macros, objetos incrustados, firmas digitales que quedarían invalidadas, entidades XML, enlaces externos y rutas o enlaces simbólicos inseguros. Las funciones Office fuera del subconjunto admitido requieren otro conversor local.
+Hasta 1.000 Word por carpeta o manifiesto, 256 MB comprimidos en total, 16 MB por DOCX, 1.024 partes ZIP, 64 MB expandidos y 16 MB por parte. XML limitado en profundidad, nodos y tiempo. La búsqueda de carpetas sin manifiesto se limita a 10.000 entradas y 12 niveles; elige una carpeta específica para los Word. Se omiten archivos ocultos y temporales de Word (~$). Imágenes PDF PNG/JPEG en línea en párrafos independientes, hasta 100 por documento y 20 millones de píxeles por imagen. PDF hasta 1.000 páginas. Se rechazan macros, objetos incrustados, firmas digitales que quedarían invalidadas, entidades XML, enlaces externos y rutas o enlaces simbólicos inseguros. Las funciones Office fuera del subconjunto admitido requieren otro conversor local.
 
 La seudonimización no equivale a anonimización. El Excel original por sí solo no reconstruye tokens aleatorios: conserva la bóveda y su respaldo cifrado, con su clave separada.

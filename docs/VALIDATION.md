@@ -82,3 +82,19 @@ Las capturas sintéticas bajo `docs/evidence/batch-0.4` muestran lote cargado, r
 PDF revisado localmente a partir de los Word restaurados, incluidas todas sus páginas sintéticas, logotipo, gráfico, tablas, propuesta y firmas. La conversión de macOS puede cambiar colores, anchos y paginación; las cabeceras/pies complejos, imágenes flotantes/VML y funciones Office fuera del subconjunto admitido requieren otro conversor. No equivale a comparación de fidelidad integral con Microsoft Word ni a auditoría de seguridad.
 
 Las pruebas son sintéticas. No se procesaron ni publicaron informes reales, correspondencias o claves del usuario en esta ampliación. El manifiesto comprueba referencias declaradas y hash de archivo, no garantiza la atribución semántica de conclusiones externas.
+
+
+## Corrección Word de IA 0.4.1 · 2026-12-06
+
+59 pruebas Swift en 18 suites pasan en Debug (5,656 s) y Release (3,317 s), con el generador real habilitado exclusivamente sobre datos sintéticos. El recorrido existente verifica Excel original → protegido → Word/PDF con manifiesto; ahora la misma prueba también elimina el manifiesto antes de seleccionar una carpeta DOCX, restaura los dos Word y genera los dos PDF sin exigir esquema docente. Conserva la comprobación de originales y ausencia de tokens en los documentos finales.
+
+Cinco casos nuevos cubren carpetas y subcarpetas sin RUT/NRC/periodo, tokens en nombre de archivo y fragmentados entre runs, temporales/PDF omitidos, documentos sin tokens o ajenos bloqueados, cambios de hash, enlaces simbólicos y manifiestos inválidos, anidados o rotos sin degradación silenciosa. Tres pruebas Python del perfil y tres del instalador siguen pasando. Validador de catálogos: 387 mensajes ES/EN, placeholders equivalentes.
+
+El bundle Debug real, con App Sandbox y selección mediante paneles nativos, restauró dos Word y dos PDF de una carpeta sin manifiesto, sin incidencias ni errores y con resumen guardado: cinco comprobaciones verdaderas en [sandbox.json](evidence/ai-word-0.4.1/sandbox.json). La prueba usó una bóveda sintética en memoria; eliminó su propia salida. No abrió ni descifró bóvedas reales.
+
+Cuatro capturas nuevas de contenido nativo bajo evidence/ai-word-0.4.1: lote cargado y resumen ES/claro (1280×850 pt), cargado y vacío EN/oscuro (940×692 pt observados, aunque el script solicita 940×640). El cromo y layout nativos imponen la altura efectiva; no se afirma validación visual exacta a 940×640. El resto de filas del resumen continúa mediante scroll. Revisión independiente SHIP acotada a esas superficies; no certifica VoiceOver, contraste medido, seguridad ni fidelidad Office. Los recursos mantienen procedencia embebida y datos comerciales ficticios.
+
+Revisión de código previa a integración: corrección funcional y errores por archivo, legibilidad conforme al estilo existente, separación del inventario genérico en BaelFormats, rutas/ZIP/XML y escrituras exclusivas conservadas, y búsqueda acotada con cancelación. No cambia el formato cifrado de bóveda ni sus claves. El reemplazo exacto no verifica la atribución semántica de los análisis de una IA.
+
+
+Paquete Release 0.4.1/build5 reextraído, firma estricta y catálogos ES/EN comprobados. Instalado en Aplicaciones y abierto en inicio normal. Dos respaldos 0.4.0/0.4.1 reextraídos, firma y hashes comprobados; evidencia en validation.json e install.json de esta carpeta. Firma ad hoc sin Developer ID/notarización. La caché SwiftPM se mantuvo fuera del Escritorio sincronizado para evitar bloqueos de mmap observados en la caché anterior.

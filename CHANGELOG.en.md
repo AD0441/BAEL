@@ -2,6 +2,15 @@
 
 [Español](CHANGELOG.md)
 
+## 0.4.1 · 2026-12-06 · preview
+
+### Fixed
+- Restore Word folders from any AI with the same vault, without requiring `bael-manifest.json`, RUT, NRC or a teacher generator.
+- Restore filename tokens and preserve subfolders with new output files.
+- Report documents without tokens separately and block documents containing unknown references.
+- ES/EN guidance explains protected Excel → AI → Word → restoration and subsequent PDF generation.
+- Preserve strict validation when a manifest is present; synthetic tests cover both routes.
+
 ## 0.4.0 · 2026-12-06 · preliminary
 
 - Export header profiles for generating reports from protected Excel without original cell values or keys.

@@ -38,3 +38,7 @@ Al crear un proyecto se eligen la ubicación y el nombre legible del archivo .ba
 
 ## Batch Reports Extension 0.4.0
 Informes por lotes con perfil compartible de esquema, adaptación del generador docente separado y manifiesto tokenizado. Restauración DOCX local por carpeta con comprobación de bóveda, hash e identidades declaradas contra registros, sin sobrescritura. PDF posterior mediante macOS AppKit/TextKit, imágenes PNG/JPEG en línea y comprobación de cobertura textual; no promete composición Office idéntica. Resumen local sensible e incidencias por documento, cancelación cooperativa. Guía y límites en docs/BATCH_REPORTS.md; evidencia sintética en docs/evidence/batch-0.4.
+
+
+## AI Word Correction 0.4.1
+Generic AI-created DOCX folders restore exact tokens using the open vault without requiring an external manifest, teacher schema or identity fields. Existing manifest validation stays strict when present. Local snapshots detect changed files; unknown and zero-token documents are not exported. Subfolders and tokenized filenames are supported; PDF is generated after Word restoration. UI and copied AI instructions explain the complete workflow in ES/EN.

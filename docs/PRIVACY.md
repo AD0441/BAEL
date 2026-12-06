@@ -22,3 +22,6 @@ La carpeta elegida se recuerda mediante un bookmark con permiso de macOS. Cada s
 ## Informes por lotes
 
 El perfil compartible contiene encabezados originales, alias, tratamientos e ID de bóveda, sin valores de celdas originales ni claves. El manifiesto contiene tokens, nombres opacos y hashes de los Word. Las carpetas de informes se eligen para la operación; no se añaden como proyectos recientes. Los Word/PDF restaurados, sus nombres y el resumen JSON de resultados contienen datos sensibles y no se cifran automáticamente. Bael crea una carpeta privada nueva y no sobrescribe los Word de entrada. Cancelar conserva los documentos ya completados y su resumen. La conversión PDF se realiza localmente con macOS, sin Office, LibreOffice o un servicio remoto. El generador docente es una herramienta separada.
+
+
+En carpetas Word sin manifiesto, Bael calcula en memoria una lista de rutas relativas y hashes para detectar cambios antes de restaurar. No necesita enviar la bóveda ni sus claves a la IA; solo compartes el Excel protegido por decisión propia. La salida y su resumen contienen datos restaurados y permanecen en el destino que eliges.

@@ -20,3 +20,6 @@ Users choose each vault’s filename and location. Options remembers a default f
 ## Report batches
 
 The shareable profile contains original header labels, aliases, treatments and a vault ID, without original cell values or keys. The manifest contains tokens, opaque filenames and Word hashes. Report folders are selected for the operation and are not added to recent projects. Restored Word/PDF documents, filenames and the JSON summary contain sensitive data and are not automatically encrypted. Bael creates a new private folder without overwriting input Word files. Cancellation retains completed documents and their summary. PDF rendering uses macOS locally, without Office, LibreOffice or a remote service. The teacher-report generator is a separate tool.
+
+
+For Word folders without a manifest, Bael computes an in-memory list of relative paths and hashes to detect changes before restoration. The AI does not need the vault or its keys; sharing the protected Excel file is your own action. Output and its summary contain restored data and stay in the destination you choose.
