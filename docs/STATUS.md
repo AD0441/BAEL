@@ -1,6 +1,6 @@
-# Bael · estado de 0.4.1
+# Bael · estado de 0.5.0
 
-2026-12-06 · build 5 · preliminar.
+2026-12-10 · build 6 · preliminar.
 
 ## Implementado
 
@@ -61,3 +61,13 @@ El recorrido general acepta carpeta y subcarpetas DOCX sin manifiesto, RUT, NRC 
 
 
 Release 0.4.1/build5 y ZIP verificados, instalado y abierto en Aplicaciones. Respaldos 0.4.0 y 0.4.1 comprobados. Release también pasa las 59 pruebas/18 suites con E2E habilitado. Revisión visual SHIP acotada a cuatro estados en AI_WORD_DESIGN_REVIEW.md; no certificación integral.
+
+
+## Inspección y evidencia 0.5.0
+
+Inspección completa tras protección, salida congelada y conteos de patrones residuales, tokens, registros y tratamientos. Entrega de archivo verificada por relectura o texto al portapapeles; informe técnico JSON opcional. Revisión, salida y evidencia se invalidan juntas. Interfaz ES/EN nativa heredada. Guía en INSPECTION.md / INSPECTION.en.md; contrato en EXPORT_INSPECTION.md.
+
+No implica auditoría independiente completa, prueba con archivos reales del usuario, clasificación semántica, anonimización irreversible o certificación legal. Bloqueo por inactividad, autorización biométrica y retención siguen pendientes de ciclos propios.
+
+
+66 pruebas/19 suites pasan en Debug y Release, tres pruebas del perfil y tres del instalador. Bundle Release 0.5.0/build6 firmado ad hoc, ZIP reextraído y verificado; instalado y abierto en Aplicaciones. Respaldos 0.4.1/0.5.0 comprobados. Revisión visual SHIP acotada a cuatro estados; no auditoría integral. Evidencia en evidence/inspection-0.5/.

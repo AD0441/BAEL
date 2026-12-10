@@ -2,6 +2,13 @@
 
 [Español](CHANGELOG.md)
 
+## 0.5.0 · 2026-12-10 · preview
+
+- Inspect complete TXT/XLSX output for residual email, formatted RUT and Chilean mobile patterns, with visible coverage limits.
+- Record/token/removed-value counts and numbered-column treatments.
+- Optional technical JSON after saving/verifying a file or supplying clipboard text, with output hash and no originals or keys.
+- Freeze inspected output; changes invalidate review and evidence. No statistical risk score or legal-compliance certification.
+
 ## 0.4.1 · 2026-12-06 · preview
 
 ### Fixed

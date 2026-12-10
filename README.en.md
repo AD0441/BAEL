@@ -6,7 +6,7 @@
   <p>
     <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-183B4A?style=flat-square&amp;logo=apple&amp;logoColor=white">
     <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-arm64-365D72?style=flat-square">
-    <img alt="Source 0.4.1" src="https://img.shields.io/badge/source-0.4.1-58616B?style=flat-square">
+    <img alt="Source 0.5.0" src="https://img.shields.io/badge/source-0.5.0-58616B?style=flat-square">
     <img alt="AGPL-3.0 license" src="https://img.shields.io/badge/license-AGPL--3.0-58616B?style=flat-square">
   </p>
   <p><a href="README.md">Español</a> · <strong>English</strong> · <a href="#getting-started">Get started</a> · <a href="docs/OPTIONS.en.md">Options</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Support</a></p>
@@ -20,7 +20,7 @@
 
 **Creado por Sebastián Pastén F.** Native tools, local processing and voluntary support, following the visual family of [METATRON](https://github.com/AD0441/METATRON), [NABERIUS](https://github.com/AD0441/NABERIUS), [PAIMON](https://github.com/AD0441/PAIMON), [VAPULA](https://github.com/AD0441/VAPULA), [RAZIEL](https://github.com/AD0441/RAZIEL) and [ASTAROTH](https://github.com/AD0441/ASTAROTH).
 
-**0.4.1 · build 5 · preview.** Restores AI-created Word folders without requiring a manifest and generates PDFs afterward. Adds chosen vault folders and readable filenames, recent and earlier project access, and vault relocation. Spanish and English UI, with a 200,000-position input budget. AGPL-3.0 source; locally built, ad hoc signed development package. No Developer ID or notarization. Tested on M1/macOS 27.3; macOS 14 is the deployment target and has not been tested directly.
+**0.5.0 · build 6 · preview.** Restores AI-created Word folders without requiring a manifest and generates PDFs afterward. Adds chosen vault folders and readable filenames, recent and earlier project access, and vault relocation. Spanish and English UI, with a 200,000-position input budget. AGPL-3.0 source; locally built, ad hoc signed development package. No Developer ID or notarization. Tested on M1/macOS 27.3; macOS 14 is the deployment target and has not been tested directly.
 
 ## Simplicity with impact
 
@@ -39,7 +39,7 @@
 
 ## Getting started
 
-1. Build and open Bael using the commands below. The local ZIP is `dist/Bael-0.4.1.zip`.
+1. Build and open Bael using the commands below. The local ZIP is `dist/Bael-0.5.0.zip`.
 2. Create a project and choose its `.bael` filename and location. The default folder is configured in Options; the key is saved in Keychain.
 3. In **Protect**, paste text and add exact fragments, or open an XLSX and choose treatments by column.
 4. Select **Review protection**, inspect the result and confirm before copying or saving. The AI instructions help preserve tokens.
@@ -87,6 +87,12 @@ The script builds and verifies the signature outside the synchronized Desktop, c
 
 The development machine uses SDK 26.5 to avoid a missing macro in another CLT installation. `BAEL_SDK` selects another compatible SDK without changing global configuration.
 
+## Inspect before sharing
+
+The complete output is checked for email, formatted RUT and Chilean mobile patterns. Review treatments, counts and possible identifiers still visible. After saving or copying, export optional technical JSON with output hash and counts, without originals or keys. Zero matches does not guarantee anonymity. [Guide and scope](docs/INSPECTION.en.md).
+
+![Inspection of fictional client data](docs/evidence/inspection-0.5/receipt-en-dark.png)
+
 ## Batch reports
 
 Give only the protected Excel file to the AI and ask for Word documents preserving complete tokens. Open **Reports** with the same vault and choose the folder: no profile or manifest is required. Bael restores exact matches, generates PDFs afterward and saves a completion/issue summary. The teacher-generator profile and manifest remain optional. PDF layout uses macOS and may differ from Office. [Full guide](docs/BATCH_REPORTS.en.md).
@@ -99,7 +105,7 @@ The [installation guide](docs/INSTALL.en.md) explains how to place Bael in Appli
 
 ## Tests and documentation
 
-59 tests in 18 suites pass in Debug and Release. They cover encryption, original integrity, restoration, Unicode, hostile input, localization, and synthetic tables with 116,886 and 200,000 positions. [Validation evidence](docs/VALIDATION.md) records what was executed and its limits.
+66 tests in 19 suites pass in Debug and Release. They cover encryption, original integrity, restoration, Unicode, hostile input, localization, and synthetic tables with 116,886 and 200,000 positions. [Validation evidence](docs/VALIDATION.md) records what was executed and its limits.
 
 [Options](docs/OPTIONS.en.md) · [Privacy](docs/PRIVACY.en.md) · [Security](SECURITY.en.md) · [Limits](docs/LIMITATIONS.en.md) · [Changes](CHANGELOG.en.md) · [Architecture, Spanish](docs/ARCHITECTURE.md) · [Design, Spanish](DESIGN.md)
 

@@ -1,0 +1,55 @@
+{
+  "appVersion" : "0.5.0",
+  "assurance" : "unsigned_technical_record_not_anonymity_or_legal_certification",
+  "deliveredAt" : "2026-12-10T19:17:51Z",
+  "delivery" : "verifiedFile",
+  "detectionScope" : [
+    "email_pattern",
+    "formatted_chilean_rut_pattern",
+    "chilean_mobile_pattern",
+    "no_names_sensitive_data_or_indirect_identifier_classification"
+  ],
+  "inspection" : {
+    "columns" : [
+      {
+        "category" : "PER",
+        "column" : 1,
+        "nonemptyValues" : 2,
+        "treatment" : "tokenize"
+      },
+      {
+        "category" : "EMAIL",
+        "column" : 2,
+        "nonemptyValues" : 2,
+        "treatment" : "tokenize"
+      },
+      {
+        "category" : "TXT",
+        "column" : 3,
+        "nonemptyValues" : 2,
+        "treatment" : "keep"
+      },
+      {
+        "category" : "TXT",
+        "column" : 4,
+        "nonemptyValues" : 1,
+        "treatment" : "remove"
+      }
+    ],
+    "findings" : [
+
+    ],
+    "format" : "xlsx",
+    "inspectedValues" : 9,
+    "operationID" : "FF4A77E3-6C00-4F62-8FA4-216D3AABF841",
+    "records" : 2,
+    "removedValues" : 1,
+    "tokenOccurrences" : 4
+  },
+  "method" : "reversible_pseudonymization",
+  "outputBytes" : 2068,
+  "outputSHA256" : "c85a5b9c7db71c8e4851e9bc91b310666b831be4abbb381b2e121ed7a46c181c",
+  "processing" : "local",
+  "schemaVersion" : 1,
+  "userReviewed" : true
+}

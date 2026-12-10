@@ -42,3 +42,7 @@ Informes por lotes con perfil compartible de esquema, adaptación del generador 
 
 ## AI Word Correction 0.4.1
 Generic AI-created DOCX folders restore exact tokens using the open vault without requiring an external manifest, teacher schema or identity fields. Existing manifest validation stays strict when present. Local snapshots detect changed files; unknown and zero-token documents are not exported. Subfolders and tokenized filenames are supported; PDF is generated after Word restoration. UI and copied AI instructions explain the complete workflow in ES/EN.
+
+
+## Export Inspection Extension 0.5.0
+Protection produces frozen, fully inspected TXT/XLSX bytes after vault persistence. Local pattern counts cover email, formatted Chilean RUT and Chilean mobiles; names/sensitive/indirect identifiers are not classified. Native output view shows treatments and limitations before manual review. Successful verified file saves or clipboard delivery enable an optional unsigned technical JSON report with counts and output hash, without original values, names, paths, tokens or keys. No risk score, compliance engine or vault schema change.

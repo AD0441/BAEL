@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-10",
+  "version": "0.5.0",
+  "build": 6,
+  "swiftTests": 66,
+  "swiftSuites": 19,
+  "debugPassed": true,
+  "releasePassed": true,
+  "debugSeconds": 5.226,
+  "releaseSeconds": 3.094,
+  "endToEndGeneratorEnabled": true,
+  "profilePythonTests": 3,
+  "installerPythonTests": 3,
+  "localizationMessages": 410,
+  "nativePanelChecks": 3,
+  "nativeFileReceiptHashMatch": true,
+  "syntheticOnly": true,
+  "zipExtractedSignatureValid": true,
+  "zipSHA256": "12e377d97f014154a53ad236734f0002d47804af7914f992287ee20f6470b881"
+}

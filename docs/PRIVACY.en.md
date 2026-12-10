@@ -23,3 +23,6 @@ The shareable profile contains original header labels, aliases, treatments and a
 
 
 For Word folders without a manifest, Bael computes an in-memory list of relative paths and hashes to detect changes before restoration. The AI does not need the vault or its keys; sharing the protected Excel file is your own action. Output and its summary contain restored data and stay in the destination you choose.
+
+
+Inspection 0.5.0 counts patterns locally across the complete output. Optional technical JSON is saved to a chosen destination with date/version/counts/numbered treatments and output hash. It contains no cells, originals, file/project/column names, paths, tokens, vault ID or keys. Counts and hashes remain metadata, not certified anonymous information. No automatic operation history is retained. In-memory evidence is cleared when the result is invalidated or locked.

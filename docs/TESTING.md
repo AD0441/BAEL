@@ -46,3 +46,7 @@ Instalador: `python3 Tests/InstallerTests.py` comprueba restauración de la app 
 `AIWordBatchTests` cubre el inventario general, subcarpetas/nombres tokenizados, desconocidos, cero tokens, cambios y manifiestos inválidos sin fallback. El E2E opcional existente repite restauración y PDF tras retirar el manifiesto sintético. `--verify-report-batch` del bundle Debug permite seleccionar el directorio sintético exportado por `BAEL_E2E_EVIDENCE` y comprueba el recorrido real con permisos sandbox. No usar datos ni bóvedas reales para estas pruebas.
 
 Para evitar bloqueos de caché en carpetas sincronizadas, `BAEL_SCRATCH_PATH=/private/tmp/bael-swiftpm` funciona tanto con `script/test.sh` como con `script/build_and_run.sh`. El valor predeterminado sigue siendo `.build`.
+
+
+## Inspección 0.5.0
+`InspectionTests` añade siete casos de cobertura/contadores, límites, snapshots, exportación y privacidad del recibo. `--verify-inspection` solo existe en Debug: usa datos ficticios, solicita destino TXT y JSON con NSSavePanel de producción y guarda comprobaciones en el contenedor de validación. `--capture-inspection` captura cuatro estados sin escribir archivos reales del usuario. Los PNG no prueban accesibilidad integral ni detección semántica.

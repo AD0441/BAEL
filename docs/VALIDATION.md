@@ -98,3 +98,19 @@ Revisión de código previa a integración: corrección funcional y errores por 
 
 
 Paquete Release 0.4.1/build5 reextraído, firma estricta y catálogos ES/EN comprobados. Instalado en Aplicaciones y abierto en inicio normal. Dos respaldos 0.4.0/0.4.1 reextraídos, firma y hashes comprobados; evidencia en validation.json e install.json de esta carpeta. Firma ad hoc sin Developer ID/notarización. La caché SwiftPM se mantuvo fuera del Escritorio sincronizado para evitar bloqueos de mmap observados en la caché anterior.
+
+
+## Inspección y evidencia 0.5.0 · 2026-12-10
+
+66 pruebas en 19 suites pasan en Debug y Release, con E2E sintético del generador habilitado. Siete pruebas nuevas cubren repetición de patrones sin truncar en 500 hallazgos, exclusión de tokens/IDs, encabezados conservados, valores retirados/vacíos, fuente reconocible, límite de texto, hash de bytes TXT/XLSX reales, campos del recibo sin valores privados, fallo de destino e invalidación del modelo. Tres pruebas Python del perfil y tres del instalador siguen pasando. Catálogos ES/EN: 410 mensajes con placeholders equivalentes.
+
+Se ejecutó `--verify-inspection` en el bundle Debug dentro del sandbox. La acción de producción abrió NSSavePanel para el resultado y otro para el JSON; ambos destinos fueron elegidos con controles nativos sobre una carpeta sintética. Tres comprobaciones verdaderas en evidence/inspection-0.5/sandbox.json: entrega verificada, dos patrones residuales y resultado conservado. Además se comparó el hash del JSON guardado desde la UI con los bytes del TXT real. La captura posterior de Excel usa producción para proteger, inspeccionar, exportar y emitir el recibo.
+
+Cuatro PNG de contenido de ventana real con datos ficticios, scrolleados hacia la salida: texto con hallazgos ES/claro, texto sin patrones EN/oscuro, Excel ES/claro e informe disponible EN/oscuro. Dimensiones observadas 1280×850 y 940×692 pt a escala2; no afirmar mínimo exacto940×640. La primera captura de Excel sufrió invalidación por observación de pickers durante la preparación del fixture; se descartó y sustituyó después de esperar la observación nativa. No se alteró la lógica del usuario por ese problema de captura.
+
+Revisor fresco: SHIP acotado a esos estados. Disclosure de columnas colapsado en imágenes; código revisado, sin afirmar captura expandida ni validación completa de teclado/VoiceOver/contraste. Informe en INSPECTION_DESIGN_REVIEW.md. Se conservaron DESIGN.md y su sidecar. La revisión interna de base y sus pendientes se documentan en BASELINE_REVIEW_0.5.md.
+
+Revisión de código del incremento: corrección (snapshot y hash del archivo efectivo), legibilidad (valores tipados), arquitectura (escaneo en Core, entrega/recibo en Formats, UI nativa), seguridad (lista blanca de metadatos y destinos) y rendimiento (patrones compartidos, límites y cancelación). Ninguna afirmación de auditoría integral, anonimato o conformidad legal. No datos reales del usuario ni cambios de claves/bóveda.
+
+
+Tiempos finales de ejecución: Debug5,226 s y Release3,094 s. Paquete0.5.0/build6 reextraído, firma estricta y catálogos empaquetados comprobados. Instalación en Aplicaciones y apertura normal realizadas; respaldos0.4.1/0.5.0 extraídos y firmas/hashes comprobados. validation.json e install.json registran controles sin datos privados. No Developer ID/notarización.

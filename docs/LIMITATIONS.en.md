@@ -22,3 +22,6 @@
 Position counts are only one budget. Byte size, parser time, nodes, records and mappings can require splitting a file before the position limit is reached.
 
 Locations: changing the default does not move earlier vaults. Explicit lookup inspects up to 50 private-folder files and may request Keychain authorization; recents retain up to 10 entries. Not every file provider, remote volume or sync service has been tested. Names and paths are visible metadata; contents stay encrypted. DOCX batch restoration accepts Word folders without a manifest and checks exact matches with the open vault; it does not validate AI attribution. A present manifest retains its additional checks and is not ignored if invalid. PDFs are generated after restoration using macOS, with layout potentially different from Office. See [batch reports](BATCH_REPORTS.en.md) for limits, unknown references, failures and retention of completed results when cancelled.
+
+
+Inspection 0.5.0 covers email, formatted RUT and Chilean mobile patterns without existence/check-digit validation; it does not detect all names, sensitive data or indirect identifiers. Text limit 4 MB, inspection limit 15 s. Zero matches does not guarantee anonymity. Technical JSON is unsigned, not tamper-proof or a legal certificate. Clipboard evidence documents supplied UTF-8 bytes, not a file export. See INSPECTION.en.md.

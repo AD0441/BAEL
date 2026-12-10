@@ -25,3 +25,6 @@ El perfil compartible contiene encabezados originales, alias, tratamientos e ID 
 
 
 En carpetas Word sin manifiesto, Bael calcula en memoria una lista de rutas relativas y hashes para detectar cambios antes de restaurar. No necesita enviar la bóveda ni sus claves a la IA; solo compartes el Excel protegido por decisión propia. La salida y su resumen contienen datos restaurados y permanecen en el destino que eliges.
+
+
+La inspección 0.5.0 cuenta patrones sobre la salida completa localmente. El informe técnico JSON es opcional, se guarda donde el usuario elige y contiene fecha/versión/cantidades/tratamientos numerados y hash de salida. No contiene celdas, originales, nombres de archivo/proyecto/columna, rutas, tokens, ID de bóveda o claves. Las cantidades y el hash son metadatos; no constituyen un informe anónimo certificado. No se conserva un historial automático de operaciones. La evidencia en memoria se elimina al invalidar o bloquear el resultado.

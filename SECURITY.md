@@ -1,4 +1,4 @@
-# Seguridad de Bael 0.3.0
+# Seguridad de Bael 0.5.0
 
 Activo principal: correspondencias reversibles, originales, claves y datos restaurados. Fronteras: archivos y texto del usuario, respuestas de IA externas, contenedores ZIP/XML, Keychain y destinos elegidos de exportación.
 
@@ -15,3 +15,6 @@ La distribución es local y ad hoc. Developer ID, notarización, migración de a
 Para reportar un problema, usa el [canal privado de seguridad](https://github.com/AD0441/BAEL/security/advisories/new) si está habilitado. Nunca publiques archivos reales, correspondencias ni claves en issues. [English](SECURITY.en.md).
 
 Ubicaciones 0.3: archivos elegidos mediante paneles nativos y bookmarks app-scope, con acceso conservado por sesión. La creación es exclusiva (no sobrescribe ni sigue un enlace simbólico de destino), con permisos 0600. El traslado verifica contenido y fingerprint antes de eliminar el origen; no se declara transacción atómica entre volúmenes. Los recientes contienen nombres/rutas visibles y bookmarks, nunca claves o originales.
+
+
+La inspección y el JSON de 0.5.0 son evidencia técnica descriptiva sin firma. No sustituyen auditoría de seguridad ni evaluación jurídica. La revisión interna de base y sus pendientes están en docs/BASELINE_REVIEW_0.5.md.

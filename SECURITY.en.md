@@ -1,4 +1,4 @@
-# Bael 0.3.0 security
+# Bael 0.5.0 security
 
 [Español](SECURITY.md)
 
@@ -15,3 +15,6 @@ ZIPFoundation 0.9.20 is pinned and its MIT license included. The [path traversal
 Report issues through the [private security channel](https://github.com/AD0441/BAEL/security/advisories/new) when enabled. Never post real files, mappings, vaults, backups or keys in public issues. [Privacy](docs/PRIVACY.en.md) · [Limits](docs/LIMITATIONS.en.md).
 
 Locations 0.3: native panels and app-scoped bookmarks grant selected-file access retained per session. New files are created exclusively, without replacing or following destination symlinks, using mode 0600. Relocation verifies content and fingerprints before removing the source; no cross-volume atomic transaction is claimed. Recents contain visible names/paths and bookmarks, never keys or original document contents.
+
+
+Inspection and technical JSON in 0.5.0 are descriptive, unsigned evidence. They do not replace security audits or legal assessment. The scoped internal baseline review and pending work are documented in docs/BASELINE_REVIEW_0.5.md.

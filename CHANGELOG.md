@@ -2,6 +2,13 @@
 
 [English](CHANGELOG.en.md)
 
+## 0.5.0 · 2026-12-10 · preliminar
+
+- Inspección de salida completa TXT/XLSX: patrones residuales de correo, RUT y móvil chileno, con alcance visible.
+- Conteos de registros, tokens, valores retirados y tratamientos por columna.
+- Informe técnico JSON opcional después de guardar/verificar archivo o entregar texto al portapapeles, con hash y sin originales o claves.
+- Salida inspeccionada congelada; cambios invalidan revisión y evidencia. No se declara evaluación estadística de riesgo ni cumplimiento legal.
+
 ## 0.4.1 · 2026-12-06 · preliminar
 
 ### Corregido

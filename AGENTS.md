@@ -2,7 +2,7 @@
 
 Lee PRODUCT.md, DESIGN.md, docs/BRIEF.md y docs/STATUS.md antes de trabajar.
 Proyecto independiente en BAEL/. Aplicación visible: Bael.
-Versión 0.4.1 preliminar implementada; lee STATUS y VALIDATION para conocer cobertura y límites.
+Versión 0.5.0 preliminar implementada; lee STATUS y VALIDATION para conocer cobertura y límites.
 Entradas: script/test.sh, Tests/TeacherProfileTests.py con el Python del generador, python3 script/check_localizations.py, script/build_and_run.sh [--build-only], script/make_brand.sh.
 El paquete se prepara fuera del Escritorio sincronizado, con enlace en dist y ZIP portable local.
 Referencias METATRON, NABERIUS, PAIMON, VAPULA, RAZIEL y ASTAROTH: solo lectura.
