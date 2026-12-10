@@ -45,6 +45,11 @@ struct RecentVault: Codable, Identifiable {
         let encoded = try JSONEncoder().encode(Array(records.prefix(10)))
         defaults.set(encoded,forKey:"recentVaultBookmarks"); recent = Array(records.prefix(10))
     }
+    func projectsForReview(days: Int, now: Date = Date()) -> [RecentVault] {
+        guard days > 0 else {return []}
+        return recent.filter {now.timeIntervalSince($0.opened) >= Double(days)*86400}
+    }
+    func forgetHistory() {defaults.removeObject(forKey:"recentVaultBookmarks");recent=[]}
     #if DEBUG
     func useSyntheticRecents(_ records: [RecentVault]) {
         recent = records; customFolder = URL(fileURLWithPath:"/Ejemplos/Bael")

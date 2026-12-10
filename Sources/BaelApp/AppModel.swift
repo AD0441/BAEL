@@ -55,7 +55,14 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     var reviewed = false
     var activeSource: URL?
     let locations: ProjectLocations
-    init(locations: ProjectLocations = ProjectLocations()) { self.locations = locations }
+    let security: SecurityPreferences
+    private let authorization: DeviceAuthorization
+    private var lastActivity = ProcessInfo.processInfo.systemUptime
+    private var pendingLock: Task<Void,Never>?
+    private var lockStatus: LocalizedMessage?
+    init(locations: ProjectLocations = ProjectLocations(), security: SecurityPreferences = SecurityPreferences(), authorization: DeviceAuthorization = DeviceAuthorization()) {
+        self.locations=locations;self.security=security;self.authorization=authorization
+    }
     let service = Workspace()
     private var task: Task<Void, Never>?
     private var lockedURL: URL?
@@ -69,20 +76,43 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     func run(_ action: @escaping @MainActor () async throws -> Void) {
         guard !busy else { return }
         busy = true; error = nil; status = "Procesando…"
+        let pendingLock=self.pendingLock
         task = Task {
             defer { busy = false; task = nil }
-            do { try await action(); if Task.isCancelled { await self.cancelledSession() } }
+            do { if let pendingLock {await pendingLock.value};try Task.checkCancellation();try await action(); if Task.isCancelled { await self.cancelledSession() } }
             catch is CancellationError { await self.cancelledSession() }
+            catch let failure as AuthorizationFailure {
+                if Task.isCancelled {await self.cancelledSession()}
+                else {
+                    switch failure {
+                    case .cancelled: status = "Autorización cancelada. La acción solicitada no se ejecutó."
+                    case .unavailable: error = "macOS no puede autorizar esta acción. Configura la contraseña de tu usuario y vuelve a intentarlo.";status = "Acción sin autorizar."
+                    case .denied: error = "macOS no autorizó la acción. Vuelve a intentarlo con Touch ID o la contraseña de tu usuario.";status = "Acción sin autorizar."
+                    }
+                }
+            }
             catch { if Task.isCancelled { await self.cancelledSession() } else { self.error = (error as? BaelError)?.message ?? "No se pudo completar la operación. Revisa el archivo y vuelve a intentarlo."; status = "La operación no se completó." } }
         }
     }
     private func cancelledSession() async {
+        authorization.cancel()
         await service.lock()
-        let batch = reportResult
-        summary = nil; clearSensitive(); reportResult = batch; page = batch == nil ? .vault : .reports
-        status = "Operación cancelada. Bóveda bloqueada; vuelve a abrir el proyecto para continuar."
+        summary=nil;clearSensitive();page = .vault
+        status=lockStatus ?? "Operación cancelada. Bóveda bloqueada; los archivos ya guardados permanecen en su destino."
     }
-    func cancel() { task?.cancel() }
+    func cancel() {authorization.cancel();task?.cancel()}
+    func noteActivity(at time: TimeInterval = ProcessInfo.processInfo.systemUptime) {lastActivity=time}
+    func checkInactivity(at time: TimeInterval = ProcessInfo.processInfo.systemUptime) {
+        guard (unlocked || !recoveryKey.isEmpty || backupKey != nil), time >= lastActivity, time-lastActivity >= Double(security.idleMinutes)*60 else {return}
+        lock(message:"Bóveda bloqueada por inactividad. Vuelve a abrirla para continuar.")
+    }
+    func authorizeSensitiveAction(_ reason: LocalizedMessage, revision expected: Int, requiresVault: Bool = true) async throws {
+        guard revision == expected, !requiresVault || unlocked else {throw CancellationError()}
+        try await authorization.authorize(reason:L10n.text(reason))
+        try Task.checkCancellation()
+        guard revision == expected, !requiresVault || unlocked else {throw CancellationError()}
+        noteActivity()
+    }
     func invalidate() {
         revision += 1; protectedExport = nil; treatmentReceipt = nil; deliveredURL = nil; outputText = nil; outputSheet = nil; reviewed = false; issues = []
     }
@@ -107,7 +137,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         guard !name.isEmpty, let destination = vaultSaveURL(name:name) else { return }
         run {
             let summary = try await self.service.create(name:name,at:destination)
-            try Task.checkCancellation(); self.clearSensitive(); self.summary = summary; self.lockedURL = summary.url; self.page = .protect
+            try Task.checkCancellation(); self.clearSensitive(); self.summary = summary; self.noteActivity(); self.lockStatus=nil; self.lockedURL = summary.url; self.page = .protect
             self.remember(summary.url)
             self.showNewProject = false; self.projectName = ""; self.status = "Proyecto creado. Bóveda cifrada y clave guardada en Keychain."
         }
@@ -120,7 +150,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     func openProject(at url: URL) {
         run {
             let summary = try await self.service.open(url); try Task.checkCancellation()
-            self.clearSensitive(); self.storedProjects = []; self.showStoredProjects = false; self.summary = summary; self.lockedURL = summary.url; self.page = .restore
+            self.clearSensitive(); self.storedProjects = []; self.showStoredProjects = false; self.summary = summary; self.noteActivity(); self.lockStatus=nil; self.lockedURL = summary.url; self.page = .restore
             self.remember(summary.url); self.status = "Bóveda abierta. Abre el documento con tokens en Restaurar, o cambia a Proteger para preparar otros datos."
         }
     }
@@ -162,11 +192,20 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     }
     func unlock() {
         guard let url = lockedURL else { openProject(); return }
-        run { let summary = try await self.service.open(url); try Task.checkCancellation(); self.summary = summary; self.status = "Bóveda desbloqueada." }
+        run { let summary = try await self.service.open(url); try Task.checkCancellation(); self.summary = summary; self.noteActivity(); self.lockStatus=nil; self.status = "Bóveda desbloqueada." }
     }
-    func lock() {
-        task?.cancel(); summary = nil; clearSensitive(); page = .vault; status = "Bóveda bloqueada."
-        Task { await service.lock() }
+    func lock(message: LocalizedMessage = "Bóveda bloqueada.") {
+        authorization.cancel();task?.cancel();lockStatus=message
+        summary=nil;clearSensitive();page = .vault;status=message
+        let previous=pendingLock
+        pendingLock=Task {if let previous {await previous.value};await service.lock()}
+    }
+    func forgetRecentHistory() {
+        let alert=NSAlert();alert.messageText=L10n.text("¿Olvidar el historial de proyectos?")
+        alert.informativeText=L10n.text("Se quitarán los nombres y accesos de Recientes en este Mac. Las bóvedas, sus claves y los respaldos se conservarán. Puedes volver a abrir los archivos desde su ubicación.")
+        alert.addButton(withTitle:L10n.text("Olvidar historial"));alert.addButton(withTitle:L10n.text("Cancelar"))
+        guard alert.runModal() == .alertFirstButtonReturn else {return}
+        locations.forgetHistory();status = "Historial de recientes eliminado. Tus archivos y claves se conservan."
     }
     func importFile() {
         let panel = NSOpenPanel(); panel.title = kind == .excel ? L10n.text("Abrir Excel") : L10n.text("Abrir texto UTF-8")
@@ -209,8 +248,10 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         NSPasteboard.general.clearContents(); NSPasteboard.general.setString(instructions, forType: .string); status = "Instrucciones copiadas. Pégalas junto a los datos protegidos."
     }
     func process() {
+        if page == .restore {invalidate()}
         let currentRevision = revision, restoring = page == .restore, input = input, rules = rules, categories = categories, kind = kind, sheet = sheet, columns = columns, date1904 = workbook?.date1904 ?? false
         run {
+            if restoring {try await self.authorizeSensitiveAction("Restaurar datos originales con Bael.",revision:currentRevision)}
             if kind == .text {
                 if restoring {
                     let result = try await self.service.restoreText(input, categories: categories); try Task.checkCancellation()
@@ -247,6 +288,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         panel.allowedContentTypes = outputSheet != nil ? [UTType(filenameExtension: "xlsx") ?? .data] : [.plainText]
         guard panel.runModal() == .OK, let url = panel.url else { return }
         guard ![activeSource, summary?.url].compactMap({$0}).contains(where: { $0.resolvingSymlinksInPath().standardizedFileURL == url.resolvingSymlinksInPath().standardizedFileURL }), url.pathExtension.lowercased() != "bael" else { error = "Elige un archivo nuevo para conservar el original."; return }
+        guard hasOutput, canDeliver, unlocked else {return}
         let sheet = outputSheet, text = outputText, date = outputDate1904, prepared = page == .protect ? protectedExport : nil
         run {
             let scope = url.startAccessingSecurityScopedResource(); defer { if scope { url.stopAccessingSecurityScopedResource() } }
@@ -289,22 +331,35 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         }
     }
     func backup() {
+        guard unlocked else {return}
+        let expected=revision
         let panel = NSSavePanel(); panel.directoryURL = locations.folder; panel.nameFieldStringValue = summary.map { String(VaultFileNames.fileName(for:$0.name).dropLast(5)) + ".baelbackup" } ?? L10n.text("Bael-respaldo.baelbackup"); panel.allowedContentTypes = [UTType(filenameExtension: "baelbackup") ?? .data]
-        guard panel.runModal() == .OK, let url = panel.url else { return }
+        guard panel.runModal() == .OK, let url = panel.url, revision == expected else { return }
+        createBackup(at:url)
+    }
+    func createBackup(at url: URL) {
+        guard unlocked else {return}
+        let expected=revision
+        backupKey=nil
+        guard ![activeSource,summary?.url].compactMap({$0}).contains(where:{$0.resolvingSymlinksInPath().standardizedFileURL == url.resolvingSymlinksInPath().standardizedFileURL}) else {error = "Elige un archivo nuevo para conservar el original.";return}
         run {
-            let scope = url.startAccessingSecurityScopedResource(); defer { if scope { url.stopAccessingSecurityScopedResource() } }
-            let key = try await self.service.backup(to: url); try Task.checkCancellation(); self.backupKey = key; self.status = "Respaldo cifrado guardado. Conserva la clave por separado."
+            try await self.authorizeSensitiveAction("Crear un respaldo recuperable de Bael y mostrar su clave.",revision:expected)
+            let access=ScopedFileAccess(url);defer {withExtendedLifetime(access){}}
+            let key = try await self.service.backup(to:url);try Task.checkCancellation()
+            self.backupKey=key;self.status = "Respaldo cifrado guardado. Conserva la clave por separado."
         }
     }
     func recover() {
+        let expected=revision
         let panel = NSOpenPanel(); panel.title = L10n.text("Importar respaldo cifrado"); panel.allowedContentTypes = [UTType(filenameExtension: "baelbackup") ?? .data]
         guard panel.runModal() == .OK, let url = panel.url else { return }
         let recovery = recoveryKey
         guard let destination = vaultSaveURL(name:L10n.text("Proyecto recuperado")) else { return }
         run {
             let scope = url.startAccessingSecurityScopedResource(); defer { if scope { url.stopAccessingSecurityScopedResource() } }
+            try await self.authorizeSensitiveAction("Importar un respaldo cifrado en Bael.",revision:expected,requiresVault:false)
             let summary = try await self.service.recover(url, recovery: recovery, to: destination); try Task.checkCancellation()
-            self.clearSensitive(); self.summary = summary; self.lockedURL = summary.url; self.showRecovery = false; self.page = .restore; self.remember(summary.url); self.status = "Respaldo recuperado como un proyecto independiente."
+            self.clearSensitive(); self.summary = summary; self.noteActivity(); self.lockStatus=nil; self.lockedURL = summary.url; self.showRecovery = false; self.page = .restore; self.remember(summary.url); self.status = "Respaldo recuperado como un proyecto independiente."
         }
     }
     func exportReportProfile() {
@@ -331,12 +386,19 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         }
     }
     func restoreReports() {
-        guard reportConsent, let source = reportFolder, let expected = reportPlan else { return }
+        guard reportConsent, reportFolder != nil, reportPlan != nil else {return}
         let panel = NSOpenPanel(); panel.title = L10n.text("Elegir carpeta de salida")
         panel.canChooseDirectories = true; panel.canChooseFiles = false; panel.canCreateDirectories = true
-        guard panel.runModal() == .OK, let parent = panel.url else { return }
+        guard panel.runModal() == .OK, let parent = panel.url else {return}
+        restoreReportBatch(to:parent)
+    }
+    func restoreReportBatch(to parent: URL) {
+        let currentRevision=revision
+        guard reportConsent, let source=reportFolder, let expected=reportPlan, unlocked else {return}
+        reportResult=nil
         let pdf = reportPDF
         run {
+            try await self.authorizeSensitiveAction("Restaurar los datos originales de este lote de Word con Bael.",revision:currentRevision)
             let sourceAccess = ScopedFileAccess(source), outputAccess = ScopedFileAccess(parent)
             defer { withExtendedLifetime((sourceAccess,outputAccess)) {} }
             let plan = try await self.service.reportPlan(in:source)
