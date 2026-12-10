@@ -31,6 +31,9 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     var categories = Set(TokenCategory.allCases)
     var outputText: String?
     var outputSheet: Sheet?
+    var protectedExport: ProtectedExport?
+    var treatmentReceipt: TreatmentReceipt?
+    private var deliveredURL: URL?
     var outputDate1904 = false
     var issues: [String] = []
     var processingMode: Page = .protect
@@ -57,6 +60,8 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     private var task: Task<Void, Never>?
     private var lockedURL: URL?
     private var revision = 0
+    var canDeliver: Bool { reviewed && (page != .protect || protectedExport != nil) }
+    var appVersion: String { Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "development" }
     var hasOutput: Bool { outputText != nil || outputSheet != nil }
     var sheet: Sheet? { workbook?.sheets.first { $0.id == selectedSheet } }
     var unlocked: Bool { summary != nil }
@@ -79,7 +84,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     }
     func cancel() { task?.cancel() }
     func invalidate() {
-        revision += 1; outputText = nil; outputSheet = nil; reviewed = false; issues = []
+        revision += 1; protectedExport = nil; treatmentReceipt = nil; deliveredURL = nil; outputText = nil; outputSheet = nil; reviewed = false; issues = []
     }
     func clearSensitive() {
         reportFolder = nil; reportPlan = nil; reportResult = nil; reportConsent = false
@@ -215,6 +220,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
                 } else {
                     let result = try await self.service.protectText(input, rules: rules); try Task.checkCancellation()
                     guard currentRevision == self.revision else { return }
+                    self.protectedExport = result.prepared; self.treatmentReceipt = nil; self.deliveredURL = nil
                     self.outputText = result.text; self.summary = result.summary; self.status = "Correspondencias guardadas. Revisa la vista previa antes de exportar."
                 }
             } else {
@@ -226,6 +232,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
                 } else {
                     let result = try await self.service.protectSheet(sheet, rules: columns.map(\.rule), date1904: date1904); try Task.checkCancellation()
                     guard currentRevision == self.revision else { return }
+                    self.protectedExport = result.prepared; self.treatmentReceipt = nil; self.deliveredURL = nil
                     self.outputSheet = result.sheet; self.summary = result.summary; self.status = "Correspondencias guardadas. Solo se exportará la hoja seleccionada."
                 }
                 self.outputDate1904 = date1904
@@ -234,23 +241,46 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         }
     }
     func exportOutput() {
-        guard hasOutput, reviewed else { return }
+        guard hasOutput, canDeliver else { return }
         let panel = NSSavePanel(); panel.title = page == .restore ? L10n.text("Guardar resultado restaurado") : L10n.text("Guardar resultado protegido")
         panel.nameFieldStringValue = outputSheet != nil ? L10n.text("Bael-resultado.xlsx") : L10n.text("Bael-resultado.txt")
         panel.allowedContentTypes = outputSheet != nil ? [UTType(filenameExtension: "xlsx") ?? .data] : [.plainText]
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        guard url.standardizedFileURL != activeSource?.standardizedFileURL, url.pathExtension.lowercased() != "bael" else { error = "Elige un archivo nuevo para conservar el original."; return }
-        let sheet = outputSheet, text = outputText, date = outputDate1904
+        guard ![activeSource, summary?.url].compactMap({$0}).contains(where: { $0.resolvingSymlinksInPath().standardizedFileURL == url.resolvingSymlinksInPath().standardizedFileURL }), url.pathExtension.lowercased() != "bael" else { error = "Elige un archivo nuevo para conservar el original."; return }
+        let sheet = outputSheet, text = outputText, date = outputDate1904, prepared = page == .protect ? protectedExport : nil
         run {
             let scope = url.startAccessingSecurityScopedResource(); defer { if scope { url.stopAccessingSecurityScopedResource() } }
-            if let sheet { try await self.service.exportSheet(sheet, date1904: date, to: url) }
+            if let prepared {
+                self.treatmentReceipt = try await self.service.exportProtected(prepared,to:url,appVersion:self.appVersion)
+                self.deliveredURL = url
+            } else if let sheet { try await self.service.exportSheet(sheet, date1904: date, to: url) }
             else if let text { try await self.service.exportText(text, to: url) }
             try Task.checkCancellation(); self.status = "Resultado guardado. El original permanece intacto."
         }
     }
     func copyOutput() {
-        guard reviewed, let outputText else { return }
-        NSPasteboard.general.clearContents(); NSPasteboard.general.setString(outputText, forType: .string); status = "Resultado copiado al portapapeles por tu acción."
+        guard canDeliver, let outputText else { return }
+        NSPasteboard.general.clearContents()
+        guard NSPasteboard.general.setString(outputText, forType:.string) else { error = "No se pudo copiar el resultado. Vuelve a intentarlo."; return }
+        if page == .protect, let protectedExport {
+            treatmentReceipt = protectedExport.receipt(delivery:.clipboardUTF8,appVersion:appVersion); deliveredURL = nil
+        }
+        status = "Resultado copiado al portapapeles por tu acción."
+    }
+    func exportTreatmentReceipt() {
+        guard let receipt = treatmentReceipt else { return }
+        let panel = NSSavePanel(); panel.title = L10n.text("Guardar informe técnico")
+        panel.nameFieldStringValue = "Bael-\(receipt.inspection.operationID.uuidString).json"; panel.allowedContentTypes = [.json]
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        let target = url.resolvingSymlinksInPath().standardizedFileURL
+        guard url.pathExtension.lowercased() == "json", ![activeSource, summary?.url, deliveredURL].compactMap({$0}).contains(where: { $0.resolvingSymlinksInPath().standardizedFileURL == target }) else {
+            error = "Elige un archivo JSON nuevo para el informe técnico."; return
+        }
+        run {
+            let access = ScopedFileAccess(url); defer { withExtendedLifetime(access) {} }
+            try await self.service.exportReceipt(receipt,to:url)
+            self.status = "Informe técnico guardado. No contiene originales ni claves."
+        }
     }
     func paste() {
         if let value = NSPasteboard.general.string(forType: .string) {

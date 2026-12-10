@@ -273,8 +273,11 @@ private struct OutputView: View {
                 ScrollView { Text(text).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding(10) }.frame(minHeight: 70, maxHeight: 130).background(Color(nsColor: .textBackgroundColor)).border(Color(nsColor: .separatorColor))
             }
             if let sheet = model.outputSheet { SheetPreview(sheet: sheet).frame(height: 120) }
+            if model.page == .protect, let prepared = model.protectedExport {
+                ProtectionInspectionView(inspection:prepared.inspection,receipt:model.treatmentReceipt,onSave:model.exportTreatmentReceipt)
+            }
             if model.outputSheet != nil && model.page == .protect {
-                Button(L10n.text("Guardar perfil opcional para el generador docente…")) { model.exportReportProfile() }.disabled(!model.reviewed)
+                Button(L10n.text("Guardar perfil opcional para el generador docente…")) { model.exportReportProfile() }.disabled(!model.canDeliver)
             }
             if !model.issues.isEmpty {
                 DisclosureGroup(L10n.text("\(model.issues.count) referencias sin restaurar · revisar")) {
@@ -284,8 +287,8 @@ private struct OutputView: View {
             HStack {
                 Toggle(L10n.text("He revisado el resultado y las incidencias"), isOn: $model.reviewed).toggleStyle(.checkbox)
                 Spacer()
-                if model.outputText != nil { Button(L10n.text("Copiar")) { model.copyOutput() }.disabled(!model.reviewed) }
-                Button(L10n.text("Guardar resultado…")) { model.exportOutput() }.disabled(!model.reviewed)
+                if model.outputText != nil { Button(L10n.text("Copiar")) { model.copyOutput() }.disabled(!model.canDeliver) }
+                Button(L10n.text("Guardar resultado…")) { model.exportOutput() }.disabled(!model.canDeliver)
             }
         }
     }

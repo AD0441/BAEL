@@ -395,3 +395,28 @@
 "Guardar perfil opcional para el generador docente…" = "Guardar perfil opcional para el generador docente…";
 "Perfil opcional guardado para el generador docente. Los Word de otras IA no lo necesitan." = "Perfil opcional guardado para el generador docente. Los Word de otras IA no lo necesitan.";
 "Entrega los informes en Word (.docx), conservando los tokens completos en el texto. Los PDF se generan después de restaurar localmente. No necesitas crear un manifiesto; la bóveda .bael y sus claves se quedan en el Mac del usuario." = "Entrega los informes en Word (.docx), conservando los tokens completos en el texto. Los PDF se generan después de restaurar localmente. No necesitas crear un manifiesto; la bóveda .bael y sus claves se quedan en el Mac del usuario.";
+
+"La inspección no coincide con el resultado. Vuelve a preparar la protección." = "La inspección no coincide con el resultado. Vuelve a preparar la protección.";
+"La inspección agotó su tiempo. Divide el contenido y vuelve a protegerlo." = "La inspección agotó su tiempo. Divide el contenido y vuelve a protegerlo.";
+"No se pudo verificar el archivo guardado. Vuelve a guardar el resultado." = "No se pudo verificar el archivo guardado. Vuelve a guardar el resultado.";
+"No se pudo copiar el resultado. Vuelve a intentarlo." = "No se pudo copiar el resultado. Vuelve a intentarlo.";
+"Guardar informe técnico" = "Guardar informe técnico";
+"Elige un archivo JSON nuevo para el informe técnico." = "Elige un archivo JSON nuevo para el informe técnico.";
+"Informe técnico guardado. No contiene originales ni claves." = "Informe técnico guardado. No contiene originales ni claves.";
+"Inspección antes de compartir" = "Inspección antes de compartir";
+"Registros: %@ · Valores con token: %@ · Valores retirados: %@" = "Registros: %@ · Valores con token: %@ · Valores retirados: %@";
+"Tratamientos por columna" = "Tratamientos por columna";
+"Columna %@: %@ · %@ · Valores no vacíos: %@" = "Columna %@: %@ · %@ · Valores no vacíos: %@";
+"Se crea un Excel nuevo con una hoja de valores. No se trasladan comentarios, objetos, propiedades personales ni otras hojas del archivo original." = "Se crea un Excel nuevo con una hoja de valores. No se trasladan comentarios, objetos, propiedades personales ni otras hojas del archivo original.";
+"Referencias sustituidas por tokens: %@" = "Referencias sustituidas por tokens: %@";
+"No se encontraron coincidencias con los patrones revisados en la salida completa." = "No se encontraron coincidencias con los patrones revisados en la salida completa.";
+"Posibles identificadores todavía visibles: %@" = "Posibles identificadores todavía visibles: %@";
+"%@: %@ coincidencias" = "%@: %@ coincidencias";
+"Revisa las coincidencias antes de compartir. Se buscan patrones de correo, RUT con separadores y móvil chileno; no se validan identidades ni se clasifican nombres, datos sensibles o identificadores indirectos. Cero coincidencias no garantiza anonimato." = "Revisa las coincidencias antes de compartir. Se buscan patrones de correo, RUT con separadores y móvil chileno; no se validan identidades ni se clasifican nombres, datos sensibles o identificadores indirectos. Cero coincidencias no garantiza anonimato.";
+"Resultado guardado y verificado. Puedes guardar su informe técnico." = "Resultado guardado y verificado. Puedes guardar su informe técnico.";
+"Resultado copiado. El informe describe el texto UTF-8 entregado al portapapeles, sin verificar un archivo." = "Resultado copiado. El informe describe el texto UTF-8 entregado al portapapeles, sin verificar un archivo.";
+"Guardar informe técnico…" = "Guardar informe técnico…";
+"Incluye fecha, versión, cantidades y hash de la salida; no incluye originales, claves, nombres de columnas ni rutas. Es un registro técnico sin firma, no una certificación legal o de anonimato." = "Incluye fecha, versión, cantidades y hash de la salida; no incluye originales, claves, nombres de columnas ni rutas. Es un registro técnico sin firma, no una certificación legal o de anonimato.";
+"Tras guardar o copiar el resultado podrás guardar un informe técnico de esta operación." = "Tras guardar o copiar el resultado podrás guardar un informe técnico de esta operación.";
+
+"La salida supera el límite de inspección de 4 MB." = "La salida supera el límite de inspección de 4 MB.";

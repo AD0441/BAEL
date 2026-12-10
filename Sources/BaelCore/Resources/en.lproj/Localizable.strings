@@ -395,3 +395,28 @@
 "Guardar perfil opcional para el generador docente…" = "Save optional profile for the teacher generator…";
 "Perfil opcional guardado para el generador docente. Los Word de otras IA no lo necesitan." = "Optional profile saved for the teacher generator. Word documents from other AIs do not need it.";
 "Entrega los informes en Word (.docx), conservando los tokens completos en el texto. Los PDF se generan después de restaurar localmente. No necesitas crear un manifiesto; la bóveda .bael y sus claves se quedan en el Mac del usuario." = "Deliver reports as Word (.docx), preserving complete tokens in the text. PDFs are generated after local restoration. No manifest is needed; the .bael vault and its keys stay on the user’s Mac.";
+
+"La inspección no coincide con el resultado. Vuelve a preparar la protección." = "The inspection does not match the result. Prepare protection again.";
+"La inspección agotó su tiempo. Divide el contenido y vuelve a protegerlo." = "Inspection reached its time limit. Split the content and protect it again.";
+"No se pudo verificar el archivo guardado. Vuelve a guardar el resultado." = "The saved file could not be verified. Save the result again.";
+"No se pudo copiar el resultado. Vuelve a intentarlo." = "The result could not be copied. Try again.";
+"Guardar informe técnico" = "Save technical report";
+"Elige un archivo JSON nuevo para el informe técnico." = "Choose a new JSON file for the technical report.";
+"Informe técnico guardado. No contiene originales ni claves." = "Technical report saved. It contains no originals or keys.";
+"Inspección antes de compartir" = "Inspect before sharing";
+"Registros: %@ · Valores con token: %@ · Valores retirados: %@" = "Records: %@ · Tokenized values: %@ · Removed values: %@";
+"Tratamientos por columna" = "Column treatments";
+"Columna %@: %@ · %@ · Valores no vacíos: %@" = "Column %@: %@ · %@ · Nonempty values: %@";
+"Se crea un Excel nuevo con una hoja de valores. No se trasladan comentarios, objetos, propiedades personales ni otras hojas del archivo original." = "A new Excel file is created with one sheet of values. Comments, objects, personal properties and other sheets from the original file are not carried over.";
+"Referencias sustituidas por tokens: %@" = "References replaced with tokens: %@";
+"No se encontraron coincidencias con los patrones revisados en la salida completa." = "No matches for the checked patterns were found in the complete output.";
+"Posibles identificadores todavía visibles: %@" = "Possible identifiers still visible: %@";
+"%@: %@ coincidencias" = "%@: %@ matches";
+"Revisa las coincidencias antes de compartir. Se buscan patrones de correo, RUT con separadores y móvil chileno; no se validan identidades ni se clasifican nombres, datos sensibles o identificadores indirectos. Cero coincidencias no garantiza anonimato." = "Review matches before sharing. Checks cover email, formatted RUT and Chilean mobile patterns; identities are not validated and names, sensitive data or indirect identifiers are not classified. Zero matches does not guarantee anonymity.";
+"Resultado guardado y verificado. Puedes guardar su informe técnico." = "Result saved and verified. You can save its technical report.";
+"Resultado copiado. El informe describe el texto UTF-8 entregado al portapapeles, sin verificar un archivo." = "Result copied. The report describes the UTF-8 text delivered to the clipboard; no file was verified.";
+"Guardar informe técnico…" = "Save technical report…";
+"Incluye fecha, versión, cantidades y hash de la salida; no incluye originales, claves, nombres de columnas ni rutas. Es un registro técnico sin firma, no una certificación legal o de anonimato." = "Includes date, version, counts and output hash; no originals, keys, column names or paths. This is an unsigned technical record, not a legal or anonymity certification.";
+"Tras guardar o copiar el resultado podrás guardar un informe técnico de esta operación." = "After saving or copying the result, you can save a technical report of this operation.";
+
+"La salida supera el límite de inspección de 4 MB." = "The output exceeds the 4 MB inspection limit.";
