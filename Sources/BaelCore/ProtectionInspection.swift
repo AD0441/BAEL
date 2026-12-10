@@ -28,16 +28,20 @@ public struct ProtectionInspection: Codable, Equatable, Sendable {
 
 public enum ProtectionInspector {
     public static func text(_ output: String) throws -> ProtectionInspection {
+        guard output.utf8.count <= 4_000_000 else { throw BaelError.invalid("La salida supera el límite de inspección de 4 MB.") }
         var scanner = try Scanner()
         try scanner.inspect(output)
         return scanner.result(format:.textUTF8,records:0,columns:[],removed:0)
     }
     public static func sheet(original: Sheet, rules: [ColumnRule], output: Sheet) throws -> ProtectionInspection {
-        guard original.width == rules.count, output.rows.count == original.rows.count else {
+        guard original.width == rules.count, output.rows.count == original.rows.count,
+              output.rows.first?.first?.display == "_SAFE_ID",
+              output.width == rules.filter({ $0.treatment != .remove }).count + 1 else {
             throw BaelError.invalid("La inspección no coincide con el resultado. Vuelve a preparar la protección.")
         }
         var columns = [ColumnTreatmentSummary](), removed = 0
         for index in rules.indices {
+            try Task.checkCancellation()
             let count = original.rows.dropFirst().reduce(0) { $0 + (index < $1.count && !$1[index].display.isEmpty ? 1 : 0) }
             columns.append(ColumnTreatmentSummary(column:index+1,treatment:rules[index].treatment,category:rules[index].category,nonemptyValues:count))
             if rules[index].treatment == .remove { removed += count }

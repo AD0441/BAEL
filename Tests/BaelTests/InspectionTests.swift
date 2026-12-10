@@ -6,6 +6,12 @@ import BaelCore
 @testable import BaelApp
 
 struct InspectionTests {
+    @Test func `rejects an unrecognized first column rather than silently skipping user data`() throws {
+        let original=Sheet(name:"Synthetic",rows:[[.text("Contact")],[.text("clara@example.invalid")]])
+        let rules=[ColumnRule(.keep)]
+        #expect(throws:(any Error).self) { try ProtectionInspector.sheet(original:original,rules:rules,output:original) }
+        #expect(throws:(any Error).self) { try ProtectionInspector.text(String(repeating:"x",count:4_000_001)) }
+    }
     @Test func `counts every residual pattern and excludes complete tokens`() throws {
         let token="[[PER_0123456789ABCDEF0123456789ABCDEF]]"
         let inspection=try ProtectionInspector.text("\(token) clara@example.invalid clara@example.invalid 11.111.111-1 +56 9 1234 5678")
