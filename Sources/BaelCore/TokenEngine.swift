@@ -39,11 +39,7 @@ public enum TokenEngine {
         try ContentRestorer(vault: vault, categories: categories).restore(text)
     }
     public static func suggestions(in text: String) -> [TextRule] {
-        let patterns: [(String, TokenCategory)] = [
-            (#"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b"#, .email),
-            (#"\b\d{1,2}\.\d{3}\.\d{3}-[\dKk]\b|\b\d{7,8}-[\dKk]\b"#, .rut),
-            (#"(?<!\d)\+56[ -]?9(?:[ -]?\d){8}(?!\d)"#, .phone)
-        ]
+        let patterns = IdentifierPatterns.values
         var seen = Set<String>(), result: [TextRule] = []
         for (pattern, category) in patterns {
             guard let regex = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else { continue }

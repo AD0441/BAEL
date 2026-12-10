@@ -16,6 +16,7 @@ public struct ProtectedResult: Sendable {
     public var sheet: Sheet?
     public var date1904: Bool
     public var summary: ProjectSummary
+    public var prepared: ProtectedExport
 }
 public actor Workspace {
     private struct Session { var vault: Vault; var key: Data; var url: URL; var fingerprint: Data? = nil; var access: ScopedFileAccess? = nil }
@@ -110,15 +111,17 @@ public actor Workspace {
     public func protectText(_ text: String, rules: [TextRule]) throws -> ProtectedResult {
         let old = try current(); var vault = old.vault
         let result = try TokenEngine.protect(text, rules: rules, vault: &vault)
+        let inspection = try ProtectionInspector.text(result)
         let updated = try commit(vault, from: old)
-        return ProtectedResult(text: result, sheet: nil, date1904: false, summary: updated)
+        return ProtectedResult(text: result, sheet: nil, date1904: false, summary: updated, prepared:ProtectedExport(bytes:Data(result.utf8),inspection:inspection))
     }
     public func protectSheet(_ sheet: Sheet, rules: [ColumnRule], date1904: Bool) throws -> ProtectedResult {
         let old = try current(); var vault = old.vault
         let result = try TableEngine.protect(sheet, rules: rules, date1904: date1904, vault: &vault)
-        _ = try XLSX.write(Workbook(sheets: [result], date1904: date1904)) // Validate export before committing mappings.
+        let bytes = try XLSX.write(Workbook(sheets: [result], date1904: date1904)) // Freeze the exact inspected export before committing mappings.
+        let inspection = try ProtectionInspector.sheet(original:sheet,rules:rules,output:result)
         let updated = try commit(vault, from: old)
-        return ProtectedResult(text: nil, sheet: result, date1904: date1904, summary: updated)
+        return ProtectedResult(text: nil, sheet: result, date1904: date1904, summary: updated, prepared:ProtectedExport(bytes:bytes,inspection:inspection))
     }
     public func restoreText(_ text: String, categories: Set<TokenCategory>) throws -> Restoration {
         try TokenEngine.restore(text, categories: categories, vault: current().vault)
