@@ -36,17 +36,18 @@ enum SecurityCapture {
             }
             let examples=URL(fileURLWithPath:"/Ejemplos/Bael/Clientes - Bruma Comercial.bael")
             model.locations.useSyntheticRecents([RecentVault(id:UUID(),path:examples.path,bookmark:Data(),scoped:false,opened:Date().addingTimeInterval(-110*86400),displayName:"Clientes - Bruma Comercial · ejemplo ficticio")])
-            model.page = .options
+            model.page = .options;model.optionsSection = .security
             guard let window=NSApp.windows.first(where:{$0.contentView != nil && $0.isVisible}) else {return}
             UserDefaults.standard.set("es",forKey:"language");UserDefaults.standard.set("Claro",forKey:"appearance")
             window.appearance=NSAppearance(named:.aqua);window.setContentSize(NSSize(width:1280,height:850))
-            try await capture(window,to:folder.appendingPathComponent("security-es-light.png"),offset:420)
+            try await capture(window,to:folder.appendingPathComponent("security-es-light.png"),offset:0)
             UserDefaults.standard.set("en",forKey:"language");UserDefaults.standard.set("Oscuro",forKey:"appearance")
             window.appearance=NSAppearance(named:.darkAqua);window.setContentSize(NSSize(width:940,height:640))
-            try await capture(window,to:folder.appendingPathComponent("security-en-dark.png"),offset:450)
+            try await capture(window,to:folder.appendingPathComponent("security-en-dark.png"),offset:0)
             UserDefaults.standard.set("es",forKey:"language");UserDefaults.standard.set("Claro",forKey:"appearance")
             window.appearance=NSAppearance(named:.aqua);window.setContentSize(NSSize(width:1280,height:850))
-            try await capture(window,to:folder.appendingPathComponent("retention-es-light.png"),offset:700)
+            model.optionsSection = .retention
+            try await capture(window,to:folder.appendingPathComponent("retention-es-light.png"),offset:0)
             model.noteActivity(at:ProcessInfo.processInfo.systemUptime-Double(model.security.idleMinutes)*60-1)
             try await Task.sleep(for:.seconds(6)) // Exercise the real app-local timer at a simulated expired deadline.
             let timerChecks=["realTimerLocked":!model.unlocked,"visibleResultCleared":model.outputText == nil,"idleDeadlineSimulated":true]
