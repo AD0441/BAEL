@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T00:24:27.516658Z",
+  "generatedAt": "2026-12-11T02:04:52.450862Z",
   "title": "Design System: Bael",
   "extensions": {
     "colorMeta": {
@@ -8,82 +8,249 @@
         "role": "primary",
         "displayName": "Petróleo profundo",
         "tonalRamp": [
-          "oklch(15.0% 0.05779 235.515)",
+          "oklch(15.00% 0.05779 235.515)",
           "oklch(26.43% 0.05779 235.515)",
           "oklch(37.86% 0.05779 235.515)",
           "oklch(49.29% 0.05779 235.515)",
           "oklch(60.71% 0.05779 235.515)",
           "oklch(72.14% 0.05779 235.515)",
           "oklch(83.57% 0.05779 235.515)",
-          "oklch(95.0% 0.05779 235.515)"
+          "oklch(95.00% 0.05779 235.515)"
         ]
       },
       "petroleum-dark": {
         "role": "primary",
         "displayName": "Petróleo luminoso",
         "tonalRamp": [
-          "oklch(15.0% 0.05791 218.376)",
+          "oklch(15.00% 0.05791 218.376)",
           "oklch(26.43% 0.05791 218.376)",
           "oklch(37.86% 0.05791 218.376)",
           "oklch(49.29% 0.05791 218.376)",
           "oklch(60.71% 0.05791 218.376)",
           "oklch(72.14% 0.05791 218.376)",
           "oklch(83.57% 0.05791 218.376)",
-          "oklch(95.0% 0.05791 218.376)"
+          "oklch(95.00% 0.05791 218.376)"
+        ]
+      },
+      "canvas-light": {
+        "role": "neutral",
+        "displayName": "Lienzo claro",
+        "tonalRamp": [
+          "oklch(15.00% 0.00304 259.814)",
+          "oklch(26.43% 0.00304 259.814)",
+          "oklch(37.86% 0.00304 259.814)",
+          "oklch(49.29% 0.00304 259.814)",
+          "oklch(60.71% 0.00304 259.814)",
+          "oklch(72.14% 0.00304 259.814)",
+          "oklch(83.57% 0.00304 259.814)",
+          "oklch(95.00% 0.00304 259.814)"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Lienzo carbón",
+        "tonalRamp": [
+          "oklch(15.00% 0.00867 258.372)",
+          "oklch(26.43% 0.00867 258.372)",
+          "oklch(37.86% 0.00867 258.372)",
+          "oklch(49.29% 0.00867 258.372)",
+          "oklch(60.71% 0.00867 258.372)",
+          "oklch(72.14% 0.00867 258.372)",
+          "oklch(83.57% 0.00867 258.372)",
+          "oklch(95.00% 0.00867 258.372)"
+        ]
+      },
+      "secondary-light": {
+        "role": "neutral",
+        "displayName": "Texto secundario claro",
+        "tonalRamp": [
+          "oklch(15.00% 0.01885 255.598)",
+          "oklch(26.43% 0.01885 255.598)",
+          "oklch(37.86% 0.01885 255.598)",
+          "oklch(49.29% 0.01885 255.598)",
+          "oklch(60.71% 0.01885 255.598)",
+          "oklch(72.14% 0.01885 255.598)",
+          "oklch(83.57% 0.01885 255.598)",
+          "oklch(95.00% 0.01885 255.598)"
+        ]
+      },
+      "secondary-dark": {
+        "role": "neutral",
+        "displayName": "Texto secundario oscuro",
+        "tonalRamp": [
+          "oklch(15.00% 0.02143 253.960)",
+          "oklch(26.43% 0.02143 253.960)",
+          "oklch(37.86% 0.02143 253.960)",
+          "oklch(49.29% 0.02143 253.960)",
+          "oklch(60.71% 0.02143 253.960)",
+          "oklch(72.14% 0.02143 253.960)",
+          "oklch(83.57% 0.02143 253.960)",
+          "oklch(95.00% 0.02143 253.960)"
+        ]
+      },
+      "critical-light": {
+        "role": "secondary",
+        "displayName": "Incidencia roja clara",
+        "tonalRamp": [
+          "oklch(15.00% 0.17999 29.326)",
+          "oklch(26.43% 0.17999 29.326)",
+          "oklch(37.86% 0.17999 29.326)",
+          "oklch(49.29% 0.17999 29.326)",
+          "oklch(60.71% 0.17999 29.326)",
+          "oklch(72.14% 0.17999 29.326)",
+          "oklch(83.57% 0.17999 29.326)",
+          "oklch(95.00% 0.17999 29.326)"
+        ]
+      },
+      "critical-dark": {
+        "role": "secondary",
+        "displayName": "Incidencia roja oscura",
+        "tonalRamp": [
+          "oklch(15.00% 0.14018 24.869)",
+          "oklch(26.43% 0.14018 24.869)",
+          "oklch(37.86% 0.14018 24.869)",
+          "oklch(49.29% 0.14018 24.869)",
+          "oklch(60.71% 0.14018 24.869)",
+          "oklch(72.14% 0.14018 24.869)",
+          "oklch(83.57% 0.14018 24.869)",
+          "oklch(95.00% 0.14018 24.869)"
+        ]
+      },
+      "caution-light": {
+        "role": "secondary",
+        "displayName": "Precaución amarilla clara",
+        "tonalRamp": [
+          "oklch(15.00% 0.10337 73.005)",
+          "oklch(26.43% 0.10337 73.005)",
+          "oklch(37.86% 0.10337 73.005)",
+          "oklch(49.29% 0.10337 73.005)",
+          "oklch(60.71% 0.10337 73.005)",
+          "oklch(72.14% 0.10337 73.005)",
+          "oklch(83.57% 0.10337 73.005)",
+          "oklch(95.00% 0.10337 73.005)"
+        ]
+      },
+      "caution-dark": {
+        "role": "secondary",
+        "displayName": "Precaución amarilla oscura",
+        "tonalRamp": [
+          "oklch(15.00% 0.13687 86.522)",
+          "oklch(26.43% 0.13687 86.522)",
+          "oklch(37.86% 0.13687 86.522)",
+          "oklch(49.29% 0.13687 86.522)",
+          "oklch(60.71% 0.13687 86.522)",
+          "oklch(72.14% 0.13687 86.522)",
+          "oklch(83.57% 0.13687 86.522)",
+          "oklch(95.00% 0.13687 86.522)"
+        ]
+      },
+      "success-light": {
+        "role": "secondary",
+        "displayName": "Comprobación verde clara",
+        "tonalRamp": [
+          "oklch(15.00% 0.11260 151.707)",
+          "oklch(26.43% 0.11260 151.707)",
+          "oklch(37.86% 0.11260 151.707)",
+          "oklch(49.29% 0.11260 151.707)",
+          "oklch(60.71% 0.11260 151.707)",
+          "oklch(72.14% 0.11260 151.707)",
+          "oklch(83.57% 0.11260 151.707)",
+          "oklch(95.00% 0.11260 151.707)"
+        ]
+      },
+      "success-dark": {
+        "role": "secondary",
+        "displayName": "Comprobación verde oscura",
+        "tonalRamp": [
+          "oklch(15.00% 0.12888 155.158)",
+          "oklch(26.43% 0.12888 155.158)",
+          "oklch(37.86% 0.12888 155.158)",
+          "oklch(49.29% 0.12888 155.158)",
+          "oklch(60.71% 0.12888 155.158)",
+          "oklch(72.14% 0.12888 155.158)",
+          "oklch(83.57% 0.12888 155.158)",
+          "oklch(95.00% 0.12888 155.158)"
         ]
       },
       "brand-tile": {
         "role": "neutral",
         "displayName": "Azul profundo de baldosa",
         "tonalRamp": [
-          "oklch(15.0% 0.02618 251.403)",
+          "oklch(15.00% 0.02618 251.403)",
           "oklch(26.43% 0.02618 251.403)",
           "oklch(37.86% 0.02618 251.403)",
           "oklch(49.29% 0.02618 251.403)",
           "oklch(60.71% 0.02618 251.403)",
           "oklch(72.14% 0.02618 251.403)",
           "oklch(83.57% 0.02618 251.403)",
-          "oklch(95.0% 0.02618 251.403)"
+          "oklch(95.00% 0.02618 251.403)"
         ]
       },
       "brand-ivory": {
         "role": "neutral",
         "displayName": "Marfil del sello",
         "tonalRamp": [
-          "oklch(15.0% 0.01748 99.614)",
+          "oklch(15.00% 0.01748 99.614)",
           "oklch(26.43% 0.01748 99.614)",
           "oklch(37.86% 0.01748 99.614)",
           "oklch(49.29% 0.01748 99.614)",
           "oklch(60.71% 0.01748 99.614)",
           "oklch(72.14% 0.01748 99.614)",
           "oklch(83.57% 0.01748 99.614)",
-          "oklch(95.0% 0.01748 99.614)"
+          "oklch(95.00% 0.01748 99.614)"
         ]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Mensaje inicial",
-        "purpose": "Frase de bienvenida; SwiftUI system semibold."
-      },
-      "title": {
-        "displayName": "Título de trabajo",
-        "purpose": "Proteger, Restaurar y Bóveda."
+      "page-title": {
+        "displayName": "Título de página",
+        "purpose": "PageHeading compartido por bienvenida y páginas de trabajo."
       },
       "body": {
         "displayName": "Cuerpo nativo",
-        "purpose": "Estilo semántico body sin tamaño global fijado."
+        "purpose": "SwiftUI body y estilos semánticos; sin tamaño global impuesto."
+      },
+      "table": {
+        "displayName": "Celdas",
+        "purpose": "Datos de la muestra, seleccionables y limitados a dos líneas."
+      },
+      "table-header": {
+        "displayName": "Encabezados de muestra",
+        "purpose": "Primera fila semibold."
+      },
+      "brand-name": {
+        "displayName": "BAEL",
+        "purpose": "Nombre de marca en cabecera y pie completo."
+      },
+      "credit": {
+        "displayName": "Autoría literal",
+        "purpose": "Creado por Sebastián Pastén F."
+      },
+      "support": {
+        "displayName": "Apoyo voluntario",
+        "purpose": "Enlace Ko-fi de la familia."
+      },
+      "help-glyph": {
+        "displayName": "Pregunta contextual",
+        "purpose": "questionmark.circle dentro de HelpButton."
       }
     },
     "native": {
       "platform": "macos",
-      "implementation": "0.1.0 · preliminar",
+      "implementation": "0.6.0 · preliminar",
+      "authority": ".impeccable/mocks/bael-visual-proposals/A-inspector.png",
+      "surface": ".impeccable/surfaces/sources-baelapp-workspaceview-swift-modern.md",
       "sources": [
         "Sources/BaelApp/Brand.swift",
+        "Sources/BaelApp/InterfaceStyle.swift",
+        "Sources/BaelApp/ContextHelp.swift",
         "Sources/BaelApp/WorkspaceView.swift",
+        "Sources/BaelApp/OptionsView.swift",
+        "Sources/BaelApp/ProtectionInspectionView.swift",
+        "Sources/BaelApp/ReportBatchView.swift",
         "Sources/BaelApp/BaelApp.swift",
-        "Sources/BaelApp/AppModel.swift",
         "Sources/BaelCore/MarkGeometry.swift",
+        "Sources/BaelCore/TokenEngine.swift",
         "script/make_brand.swift"
       ],
       "appearance": [
@@ -91,114 +258,283 @@
         "Claro",
         "Oscuro"
       ],
+      "languages": [
+        "es",
+        "en"
+      ],
       "surfaces": {
-        "window": "NSColor.windowBackgroundColor",
+        "canvas": "Brand.canvas",
+        "panel-and-data": "NSColor.textBackgroundColor",
         "table-header": "NSColor.controlBackgroundColor",
-        "data": "NSColor.textBackgroundColor",
+        "delivery-and-help": "NSColor.windowBackgroundColor",
         "separator": "NSColor.separatorColor",
-        "secondary-text": "SwiftUI.secondary",
-        "issues": "SwiftUI.orange"
+        "secondary-text": "Brand.secondary",
+        "inspector": "NSColor.textBackgroundColor at 0.65 opacity"
       },
-      "navigation": "NavigationSplitView + List.sidebar",
+      "status": {
+        "critical": "Incidencia que revisar; exclamationmark.octagon.fill",
+        "caution": "Precaución o límite; exclamationmark.triangle.fill",
+        "success": "Comprobación concreta; checkmark.circle.fill",
+        "messageBackgroundOpacity": 0.08,
+        "limit": "Ningún color certifica anonimato."
+      },
+      "navigation": "NavigationSplitView + List.sidebar; seis destinos, segundo grupo para Bóveda/Opciones",
       "sidebarWidthPt": {
-        "min": 195,
-        "ideal": 225,
-        "max": 290
+        "min": 190,
+        "ideal": 210,
+        "max": 260
       },
       "windowPt": {
         "defaultWidth": 1280,
         "defaultHeight": 850,
-        "minWidth": 940,
-        "minHeight": 640
+        "declaredMinWidth": 940,
+        "declaredMinHeight": 640,
+        "observedMinimumWidth": 940,
+        "observedMinimumHeight": 692
       },
-      "controlGeometry": "Native macOS; no custom radius or shadow scale.",
-      "motion": "No explicit app animation tokens. System behavior is authoritative.",
-      "componentPreviewLimit": "Illustrative HTML/CSS translations only; not SwiftUI/AppKit rendering or functional evidence.",
-      "tonalRampLimit": "Synthesized OKLCH strips for the design panel, not colors used in the app.",
+      "processing": {
+        "topology": "Documento central y scroll propio, inspector derecho con scroll independiente, revisión/entrega por safeAreaInset",
+        "inspectorWidth": "max(260 pt, 30.5% del área de procesamiento)",
+        "sourceName": "Visible en la cabecera fuera de Entrada original, una línea con truncado central y help completo",
+        "documentMarginPt": 20,
+        "headerHorizontalMarginPt": 22,
+        "headerVerticalMarginPt": 18,
+        "tableScroll": "horizontal y vertical; hasta 20 filas de datos y 8 columnas"
+      },
+      "controlGeometry": "Radios de contenedores extraídos en DESIGN.md; controles, selección y foco nativos conservan geometría del sistema.",
+      "motion": "Sin animaciones decorativas ni tokens explícitos; respuesta nativa del sistema.",
+      "componentPreviewLimit": "HTML/CSS ilustrativo para el panel, no SwiftUI/AppKit, captura ni recurso distribuido. Los estados de navegador no prueban los estados nativos.",
+      "tonalRampLimit": "Tiras OKLCH sintéticas para el panel; no son nuevos colores de la app.",
       "evidence": [
-        "docs/evidence/welcome-light.png",
-        "docs/evidence/protect-light.png",
-        "docs/evidence/protect-minimum-dark.png",
-        "docs/evidence/restore-minimum-dark.png",
-        "docs/evidence/excel-protect-light.png",
-        "docs/evidence/excel-restore-minimum-dark.png"
+        {
+          "path": "docs/evidence/design-a-0.6/excel-en-dark.png",
+          "state": {
+            "appActive": true,
+            "windowKey": true
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/excel-es-light.png",
+          "state": {
+            "appActive": true,
+            "windowKey": true
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/excel-es-minimum.png",
+          "state": {
+            "appActive": true,
+            "windowKey": true
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/help-tokens-en.png",
+          "state": {
+            "appActive": false,
+            "windowKey": false
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/input-es-light.png",
+          "state": {
+            "appActive": false,
+            "windowKey": false
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/options-es-light.png",
+          "state": {
+            "method": "screencapture targeted Bael debug window, includes native chrome",
+            "language": "es",
+            "selectedLanguageVisible": "Español",
+            "captureScope": "own Bael window only",
+            "source": "optionsOnly DEBUG capture; no user documents",
+            "activation": "window metadata true when prepared; capture follows asynchronously"
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/project-es-light.png",
+          "state": {
+            "appActive": false,
+            "windowKey": false
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/reports-en-dark.png",
+          "state": {
+            "appActive": false,
+            "windowKey": false
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/reports-summary-es-light.png",
+          "state": {
+            "appActive": false,
+            "windowKey": false
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/restore-en-dark.png",
+          "state": {
+            "appActive": false,
+            "windowKey": false
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/result-es-light.png",
+          "state": {
+            "appActive": false,
+            "windowKey": false
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/retention-en-dark.png",
+          "state": {
+            "appActive": false,
+            "windowKey": false
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/security-en-dark.png",
+          "state": {
+            "appActive": false,
+            "windowKey": false
+          }
+        },
+        {
+          "path": "docs/evidence/design-a-0.6/vault-en-dark.png",
+          "state": {
+            "appActive": false,
+            "windowKey": false
+          }
+        }
       ],
-      "verificationLimit": "Source extraction and inspection of six existing synthetic content-window captures only. Independent closeout verdict is scoped to four corrections and valid captures; no comprehensive audit, accessibility certification or distribution approval."
+      "captureScope": "Normal 1280×850 pt y mínimo observado 940×692 pt, a 2×. Ayuda 330×205 pt. Opciones es screencapture de la propia ventana con chrome; las demás son capturas nativas de contenido, no prueba de todo el chrome.",
+      "review": "docs/VISUAL_DESIGN_REVIEW.md",
+      "verificationLimit": "Revisión completa atribuida al reviewer del chat y cierre de su único fix de nombre de fuente en tres recapturas. SHIP acotado; no auditoría integral de seguridad, accesibilidad ni distribución.",
+      "nativeTooling": "Spec: 36 regiones y 0 plates. La fase automática web no completó su gate; se utiliza evidencia SwiftUI/NSWindow. Ver .impeccable/build/NATIVE_EQUIVALENTS.md.",
+      "provenance": "Actualiza la extracción histórica de 0.1.0. La familia, sello, petróleo y San Francisco continúan; los parámetros antiguos no son normas actuales."
     }
   },
   "components": [
     {
       "name": "Acción principal",
       "kind": "button",
-      "description": "Traducción ilustrativa de Button.borderedProminent; el control real, su radio y sus estados son nativos de macOS.",
+      "description": "Ilustración de una acción borderedProminent. El botón de navegador no reproduce la geometría, material ni estado de AppKit.",
       "html": "<button class=\"ds-primary\">Revisar protección</button>",
-      "css": ".ds-primary {font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;accent-color:rgb(13.7% 29% 37.6%);} .ds-primary:hover{filter:brightness(1.05);} .ds-primary:focus-visible{outline:auto;} .ds-primary:active{filter:brightness(.95);} .ds-primary:disabled{opacity:.5;}"
+      "css": ".ds-primary{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;accent-color:rgb(13.7% 29% 37.6%);appearance:auto;} .ds-primary:hover,.ds-secondary:hover{cursor:default;} .ds-primary:focus-visible,.ds-secondary:focus-visible{outline:auto;} .ds-primary:active,.ds-secondary:active{opacity:.85;} .ds-primary:disabled,.ds-secondary:disabled{opacity:.5;} @media(prefers-color-scheme:dark){.ds-primary{accent-color:rgb(51% 71% 77%);}}"
     },
     {
       "name": "Acción secundaria",
       "kind": "button",
-      "description": "Traducción ilustrativa del botón nativo secundario; sin medidas de AppKit inventadas.",
+      "description": "Traducción ilustrativa del Button nativo secundario; dimensiones y estados reales siguen a macOS.",
       "html": "<button class=\"ds-secondary\">Abrir bóveda…</button>",
-      "css": ".ds-secondary{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;} .ds-secondary:hover{filter:brightness(1.05);} .ds-secondary:focus-visible{outline:auto;} .ds-secondary:active{filter:brightness(.95);}"
+      "css": ".ds-secondary{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;appearance:auto;} .ds-primary:hover,.ds-secondary:hover{cursor:default;} .ds-primary:focus-visible,.ds-secondary:focus-visible{outline:auto;} .ds-primary:active,.ds-secondary:active{opacity:.85;} .ds-primary:disabled,.ds-secondary:disabled{opacity:.5;}"
     },
     {
-      "name": "Fragmento a proteger",
+      "name": "Fragmento exacto",
       "kind": "input",
-      "description": "Traducción ilustrativa del TextField con roundedBorder. Foco y forma reales los resuelve macOS.",
+      "description": "Ilustración del TextField roundedBorder; el navegador resuelve su forma y foco.",
       "html": "<input class=\"ds-fragment\" aria-label=\"Dato o fragmento exacto a proteger\" placeholder=\"Dato o fragmento exacto a proteger\">",
-      "css": ".ds-fragment{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;background:Field;color:FieldText;} .ds-fragment:hover{cursor:text;} .ds-fragment:focus-visible{outline:auto;}"
+      "css": ".ds-fragment{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;background:Field;color:FieldText;appearance:auto;} .ds-fragment:hover{cursor:text;} .ds-fragment:focus-visible{outline:auto;}"
     },
     {
-      "name": "Navegación de proyecto",
+      "name": "Navegación de trabajo",
       "kind": "nav",
-      "description": "Las cuatro páginas reales. Selección ilustrativa con colores de sistema del navegador; la app usa List.sidebar y SF Symbols.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Bael\"><button>Proyecto</button><button aria-current=\"page\">Proteger</button><button>Restaurar</button><button>Bóveda</button></nav>",
-      "css": ".ds-nav{font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:grid;gap:6pt;color-scheme:light dark;} .ds-nav button{text-align:left;} .ds-nav button[aria-current]{background:Highlight;color:HighlightText;} .ds-nav button:hover{filter:brightness(1.05);} .ds-nav button:focus-visible{outline:auto;}"
+      "description": "Seis destinos reales, traducidos a controles de navegador. List.sidebar y SF Symbols permanecen en la app nativa.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Bael\"><button>Proyecto</button><button aria-current=\"page\">Proteger</button><button>Restaurar</button><button>Informes</button><hr><button>Bóveda</button><button>Opciones</button></nav>",
+      "css": ".ds-nav{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;display:grid;gap:8pt;} .ds-nav button{text-align:left;} .ds-nav button[aria-current]{background:Highlight;color:HighlightText;} .ds-nav button:hover{cursor:default;} .ds-nav button:focus-visible{outline:auto;} .ds-nav button:active{opacity:.85;}"
     },
     {
-      "name": "Vista previa de texto",
-      "kind": "custom",
-      "description": "Traducción ilustrativa de la salida seleccionable. La altura real se acota entre 70 y 130 pt.",
-      "html": "<div class=\"ds-preview\" tabindex=\"0\">Informe sintético: Alicia Ejemplo tiene promedio 4,2.</div>",
-      "css": ".ds-preview{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;background:Field;color:FieldText;padding:10pt;min-height:70pt;max-height:130pt;overflow:auto;border:1px solid GrayText;user-select:text;} .ds-preview:focus-visible{outline:auto;}"
+      "name": "Panel de trabajo",
+      "kind": "card",
+      "refersTo": "work-panel",
+      "description": "Radio y margen extraídos de WorkPanel. Field/GrayText son equivalentes ilustrativos de roles NSColor, no muestras medidas de macOS.",
+      "html": "<section class=\"ds-panel\"><strong>Idioma y apariencia</strong><p>Los datos, tokens e identificadores de tus archivos se conservan.</p></section>",
+      "css": ".ds-panel{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;border-radius:12pt;padding:18pt;background:Field;color:FieldText;border:.5pt solid color-mix(in srgb,GrayText 45%,transparent);} .ds-panel p{margin-bottom:0;}"
     },
     {
-      "name": "Pie de marca",
+      "name": "Muestra de tabla",
       "kind": "custom",
-      "description": "Geometría original de MarkGeometry, sello de 30 pt con trazo equivalente a 1,3 pt; autoría y apoyo voluntario reales.",
+      "refersTo": "sheet-preview",
+      "description": "Ilustración de SheetPreview: celdas de 150 pt más 10 pt por lado, alturas 34/46 pt, sin edición. Contenido sintético.",
+      "html": "<div class=\"ds-sheet\" tabindex=\"0\"><table><thead><tr><th>_SAFE_ID</th><th>Campo 1 · Persona</th><th>Pedido</th></tr></thead><tbody><tr><td>5D552E27-8EB5-4FF8-B079-D91D2442B6AD</td><td>[[PER_00000000000000000000000000000000]]</td><td>FICT-001</td></tr></tbody></table></div>",
+      "css": ".ds-sheet{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;overflow:auto;border-radius:8pt;background:Field;color:FieldText;border:.5pt solid color-mix(in srgb,GrayText 50%,transparent);user-select:text;} .ds-sheet table{border-collapse:collapse;table-layout:fixed;} .ds-sheet th,.ds-sheet td{font-size:12pt;min-width:150pt;width:150pt;padding:0 10pt;text-align:left;overflow-wrap:anywhere;border-bottom:.5pt solid GrayText;} .ds-sheet th{height:34pt;font-weight:600;background:ButtonFace;} .ds-sheet td{height:46pt;font-weight:400;} .ds-sheet tbody tr:nth-child(even){background:rgb(96.5% 97% 97.8%);} .ds-sheet:focus-visible{outline:auto;} @media(prefers-color-scheme:dark){.ds-sheet tbody tr:nth-child(even){background:rgb(7.5% 8.5% 10%);}}"
+    },
+    {
+      "name": "Estados con alcance",
+      "kind": "custom",
+      "refersTo": "status-message",
+      "description": "Mensajes nativos traducidos al panel. Símbolos gráficos ilustrativos; el producto usa SF Symbols. El texto conserva el color primario.",
+      "html": "<div class=\"ds-statuses\"><p class=\"ds-status ds-critical\"><span aria-hidden=\"true\">!</span>Posibles identificadores todavía visibles: 1</p><p class=\"ds-status ds-caution\"><span aria-hidden=\"true\">!</span>Cero coincidencias no garantiza anonimato.</p><p class=\"ds-status ds-success\"><span aria-hidden=\"true\">✓</span>No se encontraron coincidencias con los patrones revisados.</p></div>",
+      "css": ".ds-statuses{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;color:CanvasText;} .ds-status{display:flex;gap:8pt;padding:10pt;border-radius:8pt;font-size:small;} .ds-status span{font-weight:600;} .ds-critical{background:rgb(70% 14% 10% / .08);} .ds-critical span{color:rgb(70% 14% 10%);} .ds-caution{background:rgb(52% 34% 2% / .08);} .ds-caution span{color:rgb(52% 34% 2%);} .ds-success{background:rgb(9% 42% 22% / .08);} .ds-success span{color:rgb(9% 42% 22%);} @media(prefers-color-scheme:dark){.ds-critical{background:rgb(100% 55% 52% / .08);}.ds-critical span{color:rgb(100% 55% 52%);}.ds-caution{background:rgb(100% 82% 39% / .08);}.ds-caution span{color:rgb(100% 82% 39%);}.ds-success{background:rgb(46% 85% 61% / .08);}.ds-success span{color:rgb(46% 85% 61%);}}"
+    },
+    {
+      "name": "Ayuda contextual",
+      "kind": "custom",
+      "refersTo": "help-button",
+      "description": "Ilustración desplegable del botón ? y contenido de ayuda. En macOS es Button con etiqueta accesible y popover anclado, no details ni tooltip de hover.",
+      "html": "<details class=\"ds-help\"><summary aria-label=\"Ayuda: Tokens y _SAFE_ID\">?</summary><div><strong>Tokens y _SAFE_ID</strong><p>Conserva los tokens completos, incluidos los dobles corchetes. No cambies ni elimines _SAFE_ID.</p></div></details>",
+      "css": ".ds-help{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;color:CanvasText;} .ds-help summary{width:22pt;height:22pt;font-size:13pt;color:rgb(36% 39% 43%);cursor:pointer;} .ds-help summary:hover{text-decoration:underline;} .ds-help summary:focus-visible{outline:auto;} .ds-help div{width:290pt;padding:20pt;background:Canvas;} .ds-help p{margin-bottom:0;} @media(prefers-color-scheme:dark){.ds-help summary{color:rgb(68% 72% 77%);}}"
+    },
+    {
+      "name": "Revisión y entrega",
+      "kind": "custom",
+      "refersTo": "delivery-bar",
+      "description": "Ilustración de los elementos del safeAreaInset. El fragmento del panel no demuestra la persistencia ni habilitación de la app.",
+      "html": "<section class=\"ds-delivery\"><label><input type=\"checkbox\"> He revisado el resultado y las incidencias</label><div><span>✓ Bóveda guardada</span><button disabled>Guardar resultado…</button></div></section>",
+      "css": ".ds-delivery{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;padding:13pt 22pt;background:Canvas;color:CanvasText;border-top:.5pt solid GrayText;display:grid;gap:12pt;} .ds-delivery div{display:flex;align-items:center;justify-content:space-between;gap:10pt;} .ds-delivery span{font-size:small;color:rgb(9% 42% 22%);} .ds-delivery button:hover{cursor:default;} .ds-delivery button:focus-visible,.ds-delivery input:focus-visible{outline:auto;} .ds-delivery button:disabled{opacity:.5;} @media(prefers-color-scheme:dark){.ds-delivery span{color:rgb(46% 85% 61%);}}"
+    },
+    {
+      "name": "Pie de marca completo",
+      "kind": "custom",
+      "refersTo": "brand-footer",
+      "description": "Ilustración de BrandFooter completo (Acerca de); el path es el original de MarkGeometry. La sidebar real usa el pie compacto y la marca en su cabecera.",
       "html": "<footer class=\"ds-footer\"><div class=\"ds-brand\"><svg viewBox=\"0 0 100 100\" width=\"30\" height=\"30\" aria-hidden=\"true\"><path d=\"M26 24V66Q26 82 42 82Q58 82 58 66V24 M42 76V34Q42 18 58 18Q74 18 74 34V76 M18 44H82 M18 56H82\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.333333\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>BAEL</span></div><span class=\"ds-credit\">Creado por Sebastián Pastén F.</span><a href=\"https://ko-fi.com/C0C51WQ1T0\">Apoyar en Ko-fi</a></footer>",
-      "css": ".ds-footer{font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:grid;gap:9pt;padding:18pt;color-scheme:light dark;} .ds-brand{display:flex;align-items:center;gap:9pt;color:rgb(13.7% 29% 37.6%);font-size:14pt;font-weight:600;letter-spacing:1.2pt;} .ds-credit{font-size:10pt;color:GrayText;} .ds-footer a{font-size:11pt;} .ds-footer a:hover{text-decoration:underline;} .ds-footer a:focus-visible{outline:auto;} @media(prefers-color-scheme:dark){.ds-brand{color:rgb(51% 71% 77%);}}",
-      "refersTo": "brand-footer"
+      "css": ".ds-footer{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color-scheme:light dark;display:grid;gap:9pt;padding:18pt;} .ds-brand{display:flex;align-items:center;gap:9pt;color:rgb(13.7% 29% 37.6%);font-size:14pt;font-weight:600;letter-spacing:1.2pt;} .ds-credit{font-size:10pt;color:rgb(36% 39% 43%);} .ds-footer a{font-size:11pt;} .ds-footer a:hover{text-decoration:underline;} .ds-footer a:focus-visible{outline:auto;} @media(prefers-color-scheme:dark){.ds-brand{color:rgb(51% 71% 77%);}.ds-credit{color:rgb(68% 72% 77%);}}"
     }
   ],
   "narrative": {
     "northStar": "Simplicidad con impacto",
-    "overview": "Bael conserva el mundo visual de la familia: superficies semánticas de macOS, tipografía del sistema y un acento petróleo adaptativo. La marca se concentra en SF Symbols monocromos, el sello propio de dos puertas enlazadas y el pie de autoría. La densidad favorece leer, seleccionar tratamientos y revisar resultados en una ventana de trabajo.\n\nEl lenguaje de componentes es nativo y contenido. La separación se expresa mediante divisores, superficies de edición y agrupación espacial. El sello representa privacidad reversible como geometría original reproducible, sin atribución histórica.",
+    "overview": "Bael conserva el mundo visual de la familia METATRON/NABERIUS/PAIMON/VAPULA/RAZIEL y la continuidad con ASTAROTH: controles de macOS, tipografía del sistema, acento petróleo adaptativo y sello original de dos puertas enlazadas. El lienzo casi blanco o carbón permite distinguir superficies de trabajo, datos y navegación sin competir con la lectura. La autoría y el apoyo voluntario permanecen visibles.\n\nLa composición A elegida por el usuario concentra el trabajo en un documento central, un inspector derecho y una franja persistente de revisión y entrega. La entrada se pliega al preparar el resultado; el nombre del archivo sigue visible en la cabecera. Rojo, amarillo y verde comunican incidencias, precauciones y comprobaciones concretas mediante texto y símbolos. Las ayudas «?» explican las decisiones junto al control correspondiente. La densidad es de una herramienta de escritorio nativa, con divisores finos y agrupaciones contenidas.",
     "keyCharacteristics": [
-      "Superficies y controles nativos de macOS.",
-      "Acento petróleo adaptativo y SF Symbols monocromos.",
-      "Revisión explícita antes de copiar o guardar.",
-      "Sello original compartido entre interfaz y recursos de marca."
+      "Controles nativos y San Francisco del sistema, con español e inglés.",
+      "Petróleo adaptativo, lienzo claro/carbón y superficies semánticas de macOS.",
+      "Documento central, inspector derecho y revisión/entrega persistente en el procesamiento.",
+      "Estados rojo/amarillo/verde acompañados de texto y símbolo; ayuda contextual «?».",
+      "Sello original, autoría literal y Ko-fi de la familia."
     ],
     "rules": [
       {
-        "name": "The Native Surface Rule",
-        "body": "El acento de marca no sustituye fondos, selección, texto ni estados semánticos de macOS.",
+        "name": "The Scoped Status Rule",
+        "body": "Cada estado describe la comprobación o precaución escrita junto a su símbolo; ningún color certifica anonimato.",
         "section": "colors"
+      },
+      {
+        "name": "The Native Surface Rule",
+        "body": "El acento de marca convive con las superficies, selección y estados nativos; no los sustituye.",
+        "section": "colors"
+      },
+      {
+        "name": "The Persistent Delivery Rule",
+        "body": "La revisión y la acción de entrega permanecen fuera del scroll del documento y del inspector en las vistas de procesamiento.",
+        "section": "layout"
       }
     ],
     "dos": [
-      "Do conservar los colores semánticos de macOS para fondos, datos, texto y divisores.",
-      "Do usar Brand.accent y SF Symbols monocromos en la navegación.",
-      "Do mantener el editor acotado y el scroll exterior para alcanzar el resultado en ventanas pequeñas.",
-      "Do conservar la autoría literal y el enlace Ko-fi en el pie.",
-      "Do indicar el alcance de la muestra y distinguir datos protegidos de restaurados."
+      "Do conservar petróleo, sello original, San Francisco del sistema, autoría literal y Ko-fi.",
+      "Do usar lienzo adaptativo y superficies semánticas nativas para separar contenido, datos y navegación.",
+      "Do acompañar rojo, amarillo y verde de texto, símbolo y alcance concreto.",
+      "Do mantener documento, inspector derecho y entrega persistente en el procesamiento; conservar el nombre de fuente fuera de la entrada plegada.",
+      "Do mantener scroll independiente y tabla horizontal al mínimo, sin reducir la legibilidad de los datos.",
+      "Do conservar la gramática exacta de tokens, el alcance de la muestra y la distinción entre contenido protegido y restaurado."
     ],
     "donts": [
-      "Don't sustituir controles nativos por imitaciones web ni fijar sus radios o estados del sistema.",
+      "Don't sustituir controles nativos por imitaciones web ni imponerles los radios de contenedores.",
+      "Don't presentar seudonimización o un estado verde como certificación de anonimato.",
       "Don't atribuir antigüedad, tradición o procedencia histórica al sello original.",
-      "Don't presentar seudonimización como anonimización ni datos restaurados como protegidos.",
-      "Don't convertir estas capturas en una certificación integral de accesibilidad, seguridad o distribución."
+      "Don't añadir stock art, paneles de vidrio, tarjetas de métricas o animaciones decorativas a esta composición aprobada.",
+      "Don't convertir ilustraciones del sidecar o capturas sintéticas en certificación integral de accesibilidad, seguridad o distribución."
     ]
   }
 }
