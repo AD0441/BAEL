@@ -33,7 +33,12 @@ public struct DeletionResult: Sendable {
 extension Workspace {
     public func artifactStates() -> [UUID:ManagedFileState] {
         guard let session else {return [:]}
-        return Dictionary(uniqueKeysWithValues:session.vault.governance.artifacts.map {($0.id,ManagedFiles.state($0))})
+        var states: [UUID:ManagedFileState]=[:]
+        for artifact in session.vault.governance.artifacts {
+            if Task.isCancelled {break}
+            states[artifact.id]=ManagedFiles.state(artifact)
+        }
+        return states
     }
     public func management() throws -> ProjectManagement {try current().vault.governance}
     public func updateTreatment(_ file: TreatmentFile) throws -> ProjectSummary {
@@ -78,14 +83,22 @@ extension Workspace {
         } else {fields=[Field(field:"selected_value",value:match.value)]}
         let encoder=JSONEncoder();encoder.outputFormatting=[.prettyPrinted,.sortedKeys];encoder.dateEncodingStrategy = .iso8601
         let bytes=try encoder.encode(Extract(fields:fields,blocked:match.blocked))
+        try Task.checkCancellation()
         try PrivateFiles.create(bytes,to:url)
         try registerArtifact(url,kind:.subjectExtract,action:.subjectExtracted)
     }
     public func exportHistory(to url: URL) throws {
         let history=try current().vault.governance.events
         let encoder=JSONEncoder();encoder.outputFormatting=[.prettyPrinted,.sortedKeys];encoder.dateEncodingStrategy = .iso8601
+        try Task.checkCancellation()
         try PrivateFiles.create(encoder.encode(history),to:url)
         try registerArtifact(url,kind:.technicalRecord)
+    }
+    public func unlinkArtifacts(_ ids: Set<UUID>) throws {
+        let old=try current();var vault=old.vault
+        guard !ids.isEmpty, ids.isSubset(of:Set(vault.governance.artifacts.map(\.id))) else {throw BaelError.invalid("Selecciona archivos registrados o la bóveda para revisar su eliminación.")}
+        vault.governance.artifacts.removeAll {ids.contains($0.id)}
+        _ = try commit(vault,from:old,action:.filesUnlinked,count:ids.count)
     }
     public func previewDeletion(ids: Set<UUID>, includingVault: Bool) throws -> DeletionPreview {
         let old=try current()

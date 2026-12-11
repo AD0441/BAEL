@@ -7,8 +7,9 @@ public struct ProjectSummary: Sendable {
     public var mappings: Int
     public var records: Int
     public var url: URL
-    public init(name: String, mappings: Int, records: Int, url: URL) {
-        self.name = name; self.mappings = mappings; self.records = records; self.url = url
+    public var reviewDue: Bool
+    public init(name: String, mappings: Int, records: Int, url: URL, reviewDue: Bool = false) {
+        self.name = name; self.mappings = mappings; self.records = records; self.url = url; self.reviewDue=reviewDue
     }
 }
 public struct ProtectedResult: Sendable {
@@ -26,7 +27,7 @@ public actor Workspace {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Bael/Vaults", isDirectory: true)
     }
     private func summary(_ session: Session) -> ProjectSummary {
-        ProjectSummary(name: session.vault.name, mappings: session.vault.mappings.count, records: session.vault.records.count, url: session.url)
+        ProjectSummary(name: session.vault.name, mappings: session.vault.mappings.count, records: session.vault.records.count, url: session.url, reviewDue:session.vault.governance.treatment.needsReview())
     }
     public func create(name: String, at destination: URL? = nil) throws -> ProjectSummary {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -102,16 +103,35 @@ public actor Workspace {
         try Task.checkCancellation()
         var payload=vault; payload.version=2
         if let action {payload.governance.record(action,count:count)}
-        let encrypted = try VaultCipher.seal(payload, key: old.key)
-        _ = try VaultCipher.open(encrypted, key: old.key)
-        try Task.checkCancellation()
+        var originalBytes: Data?
         if let fingerprint = old.fingerprint {
-            let currentBytes = try PrivateFiles.read(old.url, maximum: 48_000_000)
-            guard Data(SHA256.hash(data: currentBytes)) == fingerprint else { throw BaelError.invalid("La bóveda cambió fuera de esta sesión. Bloquéala y vuelve a abrirla antes de continuar.") }
+            let bytes = try PrivateFiles.read(old.url, maximum: 48_000_000)
+            guard Data(SHA256.hash(data:bytes)) == fingerprint else {throw BaelError.invalid("La bóveda cambió fuera de esta sesión. Bloquéala y vuelve a abrirla antes de continuar.")}
+            originalBytes=bytes
         }
-        try PrivateFiles.write(encrypted, to: old.url)
-        let updated = Session(vault: payload, key: old.key, url: old.url, fingerprint: Data(SHA256.hash(data: encrypted)), access: old.access)
-        session = updated; return summary(updated)
+        var compatibility: ManagedArtifact?
+        do {
+            if old.vault.version == 1, let originalBytes {
+                let name=old.vault.name + " · antes de 0.7 · " + UUID().uuidString.prefix(8)
+                let copy=VaultFileNames.availableURL(name:name,directory:old.url.deletingLastPathComponent())
+                try PrivateFiles.create(originalBytes,to:copy)
+                do {compatibility=try ManagedFiles.reference(copy,kind:.compatibilityVault)}
+                catch {try? FileManager.default.removeItem(at:copy);throw error}
+                if let compatibility {payload.governance.artifacts.append(compatibility)}
+            }
+            let encrypted = try VaultCipher.seal(payload, key: old.key)
+            _ = try VaultCipher.open(encrypted, key: old.key)
+            try Task.checkCancellation()
+            if let originalBytes {
+                guard try PrivateFiles.read(old.url,maximum:48_000_000) == originalBytes else {throw BaelError.invalid("La bóveda cambió fuera de esta sesión. Bloquéala y vuelve a abrirla antes de continuar.")}
+            }
+            try PrivateFiles.write(encrypted, to: old.url)
+            let updated = Session(vault:payload,key:old.key,url:old.url,fingerprint:Data(SHA256.hash(data:encrypted)),access:old.access)
+            session=updated;return summary(updated)
+        } catch {
+            if let compatibility {try? ManagedFiles.remove(compatibility)}
+            throw error
+        }
     }
     public func protectText(_ text: String, rules: [TextRule]) throws -> ProtectedResult {
         let old = try current(); var vault = old.vault
@@ -155,13 +175,13 @@ public actor Workspace {
     public func reportPlan(in folder: URL) throws -> ReportBatchPlan {
         let vault = try current().vault
         let plan = try ReportBatch.plan(in:folder)
-        if let manifest = plan.manifest, manifest.vaultID != vault.id { throw BaelError.invalid("Este lote pertenece a otra bóveda. Abre el proyecto que protegió el Excel.") }
+        if let manifest = plan.manifest, !vault.acceptsManifest(manifest.vaultID) { throw BaelError.invalid("Este lote pertenece a otra bóveda. Abre el proyecto que protegió el Excel.") }
         return plan
     }
     public func prepareReport(_ source: WordReportSource, plan: ReportBatchPlan, in folder: URL) throws -> PreparedReport {
         let vault = try current().vault
         if let manifest = plan.manifest {
-            guard manifest.vaultID == vault.id, let reference = manifest.reports.first(where: { $0.id == source.id }) else { throw BaelError.invalid("Este lote pertenece a otra bóveda. Abre el proyecto que protegió el Excel.") }
+            guard vault.acceptsManifest(manifest.vaultID), let reference = manifest.reports.first(where: { $0.id == source.id }) else { throw BaelError.invalid("Este lote pertenece a otra bóveda. Abre el proyecto que protegió el Excel.") }
             return try ReportBatch.prepare(reference,in:folder,vault:vault)
         }
         return try ReportBatch.prepare(source,in:folder,vault:vault)
@@ -173,13 +193,16 @@ public actor Workspace {
         do { try registerArtifact(url,kind:.backup,action:.backupCreated) }
         catch {
             // Never lose the only displayed recovery key after an inventory failure.
-            if let reference=try? ManagedFiles.reference(url,kind:.backup), reference.sha256 == Data(SHA256.hash(data:data)) {try? ManagedFiles.remove(reference)}
-            throw error
+            if let reference=try? ManagedFiles.reference(url,kind:.backup), reference.sha256 == Data(SHA256.hash(data:data)), (try? ManagedFiles.remove(reference)) != nil {
+                throw BaelError.invalid("No se pudo registrar el respaldo y se retiró la copia fallida. Reabre el proyecto antes de intentarlo de nuevo.")
+            }
+            throw BaelError.invalid("El respaldo falló y su archivo no se pudo retirar. No se mostró su clave; no lo consideres una copia recuperable. Revisa el archivo y vuelve a crear el respaldo.")
         }
         return VaultCipher.recoveryString(key)
     }
     public func recover(_ url: URL, recovery: String, to destination: URL? = nil) throws -> ProjectSummary {
         var vault = try VaultCipher.open(PrivateFiles.read(url, maximum: 48_000_000), key: VaultCipher.recoveryKey(recovery))
+        vault.governance.sourceVaultIDs.insert(vault.id)
         vault.governance.artifacts=[] // Recovered projects never own the original project’s files.
         vault.governance.record(.recovered)
         vault.id = UUID(); vault.name += " · recuperado"

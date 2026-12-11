@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 import BaelCore
+import BaelFormats
 
 struct DataRightsTests {
     func fixture() throws -> (Vault,Sheet) {
@@ -44,6 +45,21 @@ struct DataRightsTests {
         let output=try TableEngine.restore(safe,vault:vault).sheet
         #expect(output.rows[1][2] == .blank)
         #expect(output.rows[2][2] == .number("6"))
+        #expect(vault.records.count == 2)
+    }
+}
+
+extension DataRightsTests {
+    @Test func blockedReferencesAlsoPreventWordRestoration() throws {
+        var (vault,safe)=try fixture()
+        let match=try #require(DataRights.matches("FICTICIO-A",in:vault).first)
+        try DataRights.apply(.block,to:match,vault:&vault)
+        let fixture=ReportBatchTests()
+        let bytes=try fixture.word(fixture.paragraph(match.id))
+        #expect(throws:(any Error).self) {try BaelFormats.DOCX.restore(bytes,using:ContentRestorer(vault:vault,categories:Set(TokenCategory.allCases)))}
+        let rowID=vault.records[0].id
+        let record=try #require(DataRights.matches(rowID,in:vault).first(where:{$0.id == rowID}))
+        #expect(throws:(any Error).self) {try DataRights.apply(.suppress,to:record,confirmingSharedUses:true,vault:&vault)}
         #expect(vault.records.count == 2)
     }
 }
