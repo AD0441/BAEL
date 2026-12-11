@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "version": "0.7.0",
+  "build": 10,
+  "configuration": "Debug",
+  "binarySHA256": "eea58801a749be3e667591f9bcd0483d9a937fd266b8ce19345d3136c1e39a3c",
+  "synthetic": true,
+  "fileGrantCreationProtectionExportAndInventory": "passed; sibling write denied",
+  "bookmarkReopenAndNewCommitInNewProcess": "passed",
+  "realAppModelSystemAuthorizedRestore": "passed",
+  "corePortableBackupRecoveryAndCheckedDeletionWithNativeGrants": "passed",
+  "nativeLegacyFolderCopyAndCleanup": "passed",
+  "credentialsRecorded": false,
+  "scope": "Native success paths use real panels, scoped bookmarks and system authorization at restoration. Final cancellation/mismatched-folder/relocation guards are additionally verified by unit tests. No claim of a physical prompt for every other sensitive UI action."
+}

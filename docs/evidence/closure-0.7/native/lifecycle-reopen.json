@@ -1,0 +1,15 @@
+{
+  "checks" : {
+    "checkedDeletionRemovedOnlySyntheticFilesAndKeys" : true,
+    "fileBookmarkReopenedInNewProcess" : true,
+    "newCommitAfterRelaunch" : true,
+    "portableBackupVerifiedAndInventoried" : true,
+    "realAppModelSystemAuthorizedRestore" : true,
+    "recoveredMappingsAndClearedFileAuthority" : true,
+    "success" : true
+  },
+  "credentialsRecorded" : false,
+  "phase" : "reopen",
+  "step" : "complete",
+  "synthetic" : true
+}

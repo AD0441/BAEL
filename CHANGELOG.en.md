@@ -10,7 +10,9 @@
 - Encrypted compatibility copy before upgrading a legacy vault; manifest provenance retained after recovery.
 
 ### Fixed
-- Private file updates use the macOS replacement directory, keep 0600 permissions and reject links/directories. Native single-file grant revalidation remains pending after the user cancelled the Keychain-dependent check; this is not a final delivery.
+- Private file updates use the macOS replacement directory, keep 0600 permissions, reject links/directories and pass the native single-file grant check.
+- Explicit parent-folder authorization for legacy compatibility copies. Cancelling or choosing another folder closes the new session and clears prior prepared data; relocating a legacy vault preserves its compatible copy first.
+- Restored native content and complete review/save controls at minimum window size, preserving composition A.
 
 ### Security and distribution
 - Restrictions apply to text, tables and Word; fresh authorization for sensitive actions, stale selection checks and rejection of ambiguous shared-reference changes.

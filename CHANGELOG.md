@@ -10,7 +10,9 @@
 - Copia cifrada compatible antes de convertir una bóveda anterior; procedencia de manifiestos preservada al recuperar respaldos.
 
 ### Corregido
-- Actualización privada de archivos mediante el directorio de reemplazo de macOS, conservando permisos 0600 y rechazando enlaces y carpetas. La repetición nativa con permiso de archivo único sigue pendiente tras cancelar la prueba del Llavero; no se declara entrega final.
+- Actualización privada mediante el directorio de reemplazo de macOS: permisos 0600, rechazo de enlaces/carpetas y guardado probado con permiso limitado al archivo.
+- Permiso explícito de la carpeta de bóvedas anteriores para conservar la copia de compatibilidad. Cancelar o elegir otra carpeta cierra la nueva sesión y limpia la vista previa anterior; trasladar una bóveda anterior conserva primero su copia compatible.
+- Contenido nativo restablecido y controles de revisión/guardado visibles al tamaño mínimo, conservando la composición A.
 
 ### Seguridad y distribución
 - Restricciones aplicadas a texto, tablas y Word; autenticación nueva para acciones sensibles, revalidación de selecciones y rechazo de cambios ambiguos sobre referencias compartidas.

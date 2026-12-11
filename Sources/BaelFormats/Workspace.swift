@@ -8,8 +8,9 @@ public struct ProjectSummary: Sendable {
     public var records: Int
     public var url: URL
     public var reviewDue: Bool
-    public init(name: String, mappings: Int, records: Int, url: URL, reviewDue: Bool = false) {
-        self.name = name; self.mappings = mappings; self.records = records; self.url = url; self.reviewDue=reviewDue
+    public var requiresUpgrade: Bool
+    public init(name: String, mappings: Int, records: Int, url: URL, reviewDue: Bool = false, requiresUpgrade: Bool = false) {
+        self.name = name; self.mappings = mappings; self.records = records; self.url = url; self.reviewDue=reviewDue; self.requiresUpgrade=requiresUpgrade
     }
 }
 public struct ProtectedResult: Sendable {
@@ -20,14 +21,14 @@ public struct ProtectedResult: Sendable {
     public var prepared: ProtectedExport
 }
 public actor Workspace {
-    struct Session { var vault: Vault; var key: Data; var url: URL; var fingerprint: Data? = nil; var access: ScopedFileAccess? = nil }
+    struct Session { var vault: Vault; var key: Data; var url: URL; var fingerprint: Data? = nil; var access: ScopedFileAccess? = nil; var migrationAccess: ScopedFileAccess? = nil }
     var session: Session?
     public init() {}
     public static var directory: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Bael/Vaults", isDirectory: true)
     }
     private func summary(_ session: Session) -> ProjectSummary {
-        ProjectSummary(name: session.vault.name, mappings: session.vault.mappings.count, records: session.vault.records.count, url: session.url, reviewDue:session.vault.governance.treatment.needsReview())
+        ProjectSummary(name: session.vault.name, mappings: session.vault.mappings.count, records: session.vault.records.count, url: session.url, reviewDue:session.vault.governance.treatment.needsReview(),requiresUpgrade:session.vault.version == 1)
     }
     public func create(name: String, at destination: URL? = nil) throws -> ProjectSummary {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -58,12 +59,30 @@ public actor Workspace {
         let new = Session(vault: vault, key: key, url: url, fingerprint: Data(SHA256.hash(data: bytes)), access: access)
         session = new; return summary(new)
     }
+    /// Retain only the explicitly selected parent needed for a visible legacy copy.
+    /// This does not convert the vault or change the user's default folder.
+    public func authorizeLegacyMigration(in directory: URL) throws {
+        var current=try current()
+        guard current.vault.version == 1 else {return}
+        let access=ScopedFileAccess(directory)
+        guard directory.isFileURL,
+              directory.resolvingSymlinksInPath().standardizedFileURL == current.url.deletingLastPathComponent().resolvingSymlinksInPath().standardizedFileURL else {
+            throw BaelError.invalid("Elige la carpeta que contiene esta bóveda.")
+        }
+        current.migrationAccess=access
+        session=current
+    }
     public func relocate(to destination: URL) throws -> ProjectSummary {
-        let old = try current()
+        var old = try current()
         guard destination.isFileURL, destination.pathExtension.lowercased() == "bael" else { throw BaelError.invalid("Elige un archivo de bóveda con extensión .bael.") }
         if old.url.standardizedFileURL == destination.standardizedFileURL { return summary(old) }
         let access = ScopedFileAccess(destination)
         guard !FileManager.default.fileExists(atPath: destination.path) else { throw BaelError.invalid("La bóveda ya existe.") }
+        if old.vault.version == 1 {
+            // Preserve the legacy copy while its explicitly granted parent is still held.
+            _ = try commit(old.vault,from:old)
+            old = try current()
+        }
         let bytes = try PrivateFiles.read(old.url, maximum: 48_000_000)
         guard old.fingerprint == Data(SHA256.hash(data: bytes)) else { throw BaelError.invalid("La bóveda cambió fuera de esta sesión. Bloquéala y vuelve a abrirla antes de continuar.") }
         try Task.checkCancellation()

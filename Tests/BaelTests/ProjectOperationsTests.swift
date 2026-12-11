@@ -15,9 +15,14 @@ struct ProjectOperationsTests {
         try KeychainStore.save(key,id:legacy.id)
         defer {KeychainStore.delete(id:legacy.id)}
         try PrivateFiles.create(VaultCipher.seal(legacy,key:key),to:url)
-        let workspace=Workspace();_ = try await workspace.open(url)
+        let workspace=Workspace();let opened=try await workspace.open(url)
+        #expect(opened.requiresUpgrade)
+        await #expect(throws:(any Error).self) {try await workspace.authorizeLegacyMigration(in:folder.deletingLastPathComponent())}
+        try await workspace.authorizeLegacyMigration(in:folder)
+        #expect(try VaultCipher.open(PrivateFiles.read(url,maximum:48_000_000),key:key).version == 1)
         var file=TreatmentFile();file.responsible="Responsable sintético";file.reviewAt=Date(timeIntervalSince1970:1)
-        _ = try await workspace.updateTreatment(file)
+        let migrated=try await workspace.updateTreatment(file)
+        #expect(!migrated.requiresUpgrade)
         let backup=folder.appendingPathComponent("Copia.baelbackup")
         let recovery=try await workspace.backup(to:backup)
         #expect(try await workspace.management().artifacts.contains(where:{$0.kind == .backup}))
@@ -32,6 +37,25 @@ struct ProjectOperationsTests {
         #expect(try await workspace.management().treatment.responsible == "Responsable sintético")
         #expect(try await workspace.management().artifacts.isEmpty) // Cannot delete original project's files.
         #expect(try await workspace.restoreText(token,categories:[.person]).text == "Persona de prueba")
+    }
+    @Test func relocatingALegacyVaultKeepsItsCompatibleCopyAndProducesAWritableModernSession() async throws {
+        let folder=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        defer {try? FileManager.default.removeItem(at:folder)}
+        var legacy=Vault(name:"Traslado anterior sintético");legacy.version=1;legacy.management=nil
+        let key=VaultCipher.key(),bytes=try VaultCipher.seal(legacy,key:key)
+        try KeychainStore.save(key,id:legacy.id);defer {KeychainStore.delete(id:legacy.id)}
+        let source=folder.appendingPathComponent("Anterior.bael"),destination=folder.appendingPathComponent("Nueva ubicación.bael")
+        try PrivateFiles.create(bytes,to:source)
+        let workspace=Workspace();_ = try await workspace.open(source)
+        try await workspace.authorizeLegacyMigration(in:folder)
+        let moved=try await workspace.relocate(to:destination)
+        #expect(!moved.requiresUpgrade && !FileManager.default.fileExists(atPath:source.path))
+        let copy=try #require(await workspace.management().artifacts.first(where:{$0.kind == .compatibilityVault}))
+        #expect(try PrivateFiles.read(URL(fileURLWithPath:copy.path),maximum:48_000_000) == bytes)
+        #expect(try VaultCipher.open(PrivateFiles.read(destination,maximum:48_000_000),key:key).version == 2)
+        let protected=try await workspace.protectText("Traslado Ficticio",rules:[TextRule("Traslado Ficticio",.person)])
+        #expect(try await workspace.restoreText(protected.text ?? "",categories:[.person]).text == "Traslado Ficticio")
     }
     @Test func changedOutputPreventsProjectDeletionAndSuccessfulRetryRemovesItsKey() async throws {
         let folder=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

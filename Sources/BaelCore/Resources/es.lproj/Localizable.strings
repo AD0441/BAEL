@@ -675,3 +675,17 @@
 "Revisa los informes antes de usarlos o distribuirlos. Comprueba nombres, identificadores, atribuciones y conclusiones. Bael restaura tokens; no verifica la exactitud de lo generado por una IA. Los documentos restaurados contienen datos personales." = "Revisa los informes antes de usarlos o distribuirlos. Comprueba nombres, identificadores, atribuciones y conclusiones. Bael restaura tokens; no verifica la exactitud de lo generado por una IA. Los documentos restaurados contienen datos personales.";
 "Comprueba nombres y referencias en texto libre; revisa grupos pequeños y combinaciones de organización, ubicación, cargo, fechas y comentarios. Conserva solo lo necesario. La inspección por patrones no determina si esa combinación permite identificar a alguien." = "Comprueba nombres y referencias en texto libre; revisa grupos pequeños y combinaciones de organización, ubicación, cargo, fechas y comentarios. Conserva solo lo necesario. La inspección por patrones no determina si esa combinación permite identificar a alguien.";
 "Clara Modelo (clara@example.invalid), cliente ficticia de Bruma Comercial, tiene el pedido FICT-001 por $125.000.\n\nTomás Ejemplo (tomas@example.invalid) es un proveedor ficticio con el código PROV-002." = "Clara Modelo (clara@example.invalid), cliente ficticia de Bruma Comercial, tiene el pedido FICT-001 por $125.000.\n\nTomás Ejemplo (tomas@example.invalid) es un proveedor ficticio con el código PROV-002.";
+
+"Conservar una copia antes de actualizar" = "Conservar una copia antes de actualizar";
+
+"Esta bóveda se creó con una versión anterior. Elige la carpeta que la contiene para conservar una copia cifrada antes del primer guardado. Abrirla no cambia su formato. Si cancelas, la bóveda quedará cerrada." = "Esta bóveda se creó con una versión anterior. Elige la carpeta que la contiene para conservar una copia cifrada antes del primer guardado. Abrirla no cambia su formato. Si cancelas, la bóveda quedará cerrada.";
+
+"Autorizar carpeta" = "Autorizar carpeta";
+
+"Elige la carpeta que contiene esta bóveda." = "Elige la carpeta que contiene esta bóveda.";
+
+"La captura nativa no se confirmó a tiempo." = "La captura nativa no se confirmó a tiempo.";
+
+"La comprobación sintética no pasó." = "La comprobación sintética no pasó.";
+
+"No se pudo completar la comprobación sintética." = "No se pudo completar la comprobación sintética.";

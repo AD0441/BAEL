@@ -60,11 +60,13 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     let locations: ProjectLocations
     let security: SecurityPreferences
     private let authorization: DeviceAuthorization
+    // Deterministic picker seam, never a preference or a substitute for a macOS grant.
+    private let legacyFolderPicker: (@MainActor (ProjectSummary) -> URL?)?
     private var lastActivity = ProcessInfo.processInfo.systemUptime
     private var pendingLock: Task<Void,Never>?
     private var lockStatus: LocalizedMessage?
-    init(locations: ProjectLocations = ProjectLocations(), security: SecurityPreferences = SecurityPreferences(), authorization: DeviceAuthorization = DeviceAuthorization()) {
-        self.locations=locations;self.security=security;self.authorization=authorization
+    init(locations: ProjectLocations = ProjectLocations(), security: SecurityPreferences = SecurityPreferences(), authorization: DeviceAuthorization = DeviceAuthorization(), legacyFolderPicker: (@MainActor (ProjectSummary) -> URL?)? = nil) {
+        self.locations=locations;self.security=security;self.authorization=authorization;self.legacyFolderPicker=legacyFolderPicker
     }
     let service = Workspace()
     private var task: Task<Void, Never>?
@@ -167,9 +169,32 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     func openProject(at url: URL) {
         run {
             let summary = try await self.service.open(url); try Task.checkCancellation()
+            do {try await self.authorizeLegacyMigrationIfNeeded(summary)}
+            catch {
+                // The actor already opened the new vault; never leave an older project in the UI.
+                await self.service.lock();self.summary=nil;self.lockedURL=nil;self.clearSensitive();self.page = .vault
+                throw error
+            }
             self.clearSensitive(); self.storedProjects = []; self.showStoredProjects = false; self.summary = summary; self.noteActivity(); self.lockStatus=nil; self.lockedURL = summary.url; self.page = .restore
             self.remember(summary.url); self.status = "Bóveda abierta. Abre el documento con tokens en Restaurar, o cambia a Proteger para preparar otros datos."
         }
+    }
+    func authorizeLegacyMigrationIfNeeded(_ summary: ProjectSummary) async throws {
+        guard summary.requiresUpgrade else {return}
+        let selected:URL?
+        if let legacyFolderPicker {selected=legacyFolderPicker(summary)}
+        else {
+            let panel=NSOpenPanel()
+            panel.title=L10n.text("Conservar una copia antes de actualizar")
+            panel.message=L10n.text("Esta bóveda se creó con una versión anterior. Elige la carpeta que la contiene para conservar una copia cifrada antes del primer guardado. Abrirla no cambia su formato. Si cancelas, la bóveda quedará cerrada.")
+            panel.prompt=L10n.text("Autorizar carpeta")
+            panel.directoryURL=summary.url.deletingLastPathComponent()
+            panel.canChooseFiles=false;panel.canChooseDirectories=true;panel.canCreateDirectories=false
+            selected=panel.runModal() == .OK ? panel.url : nil
+        }
+        guard let directory=selected else {throw CancellationError()}
+        try await service.authorizeLegacyMigration(in:directory)
+        try Task.checkCancellation()
     }
     func openRecent(_ record: RecentVault) {
         do { openProject(at:try locations.resolve(record)) }
