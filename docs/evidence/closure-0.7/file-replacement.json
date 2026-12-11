@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "scope": "Synthetic data only",
+  "nativeBefore": {
+    "creationSucceeded": true,
+    "protectionFailedBeforeExport": true,
+    "errorDomain": "NSPOSIXErrorDomain",
+    "errorCode": 1
+  },
+  "change": "Use Foundation itemReplacementDirectory on the destination volume and replaceItemAt with private new metadata; never create an arbitrary sibling temporary file.",
+  "after": {
+    "debugTests": 94,
+    "debugSuites": 25,
+    "debugTestSeconds": 5.789,
+    "releaseTests": 94,
+    "releaseSuites": 25,
+    "releaseTestSeconds": 4.547,
+    "permissions0600": true,
+    "rejectSymlinksAndDirectories": true,
+    "nativeFileGrantRetest": "Pending; user cancelled the Keychain-dependent validation."
+  },
+  "limitations": [
+    "SwiftPM tests are not a native Powerbox grant test.",
+    "Legacy conversion, relaunch/bookmarks and checked deletion remain pending in the candidate bundle."
+  ],
+  "references": [
+    "https://developer.apple.com/documentation/foundation/filemanager/url(for:in:appropriatefor:create:)",
+    "https://developer.apple.com/documentation/foundation/filemanager/replaceitemat(_:withitemat:backupitemname:options:)"
+  ]
+}

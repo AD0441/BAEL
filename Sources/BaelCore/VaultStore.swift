@@ -97,12 +97,21 @@ public enum PrivateFiles {
         catch { try? handle.close(); try? FileManager.default.removeItem(at: url); throw error }
     }
     public static func write(_ data: Data, to url: URL) throws {
-        let temporary=url.deletingLastPathComponent().appendingPathComponent(".bael-write-\(UUID().uuidString)")
-        defer {try? FileManager.default.removeItem(at:temporary)}
-        if let attributes=try? FileManager.default.attributesOfItem(atPath:url.path), attributes[.type] as? FileAttributeType != .typeRegular {
+        let manager=FileManager.default
+        let attributes=try? manager.attributesOfItem(atPath:url.path)
+        if let attributes, attributes[.type] as? FileAttributeType != .typeRegular {
             throw BaelError.invalid("El destino no es un archivo normal. Elige otro archivo.")
         }
+        // A user-selected file does not grant access to arbitrary sibling files.
+        // Foundation supplies a private replacement directory on the same volume.
+        let directory=try manager.url(for:.itemReplacementDirectory,in:.userDomainMask,appropriateFor:url,create:true)
+        defer {try? manager.removeItem(at:directory)}
+        let temporary=directory.appendingPathComponent(UUID().uuidString)
         try create(data,to:temporary)
-        guard Darwin.rename(temporary.path,url.path) == 0 else {throw NSError(domain:NSPOSIXErrorDomain,code:Int(errno))}
+        if attributes != nil {
+            _ = try manager.replaceItemAt(url,withItemAt:temporary,options:.usingNewMetadataOnly)
+        } else {
+            try manager.moveItem(at:temporary,to:url)
+        }
     }
 }

@@ -2,6 +2,22 @@
 
 [Español](CHANGELOG.md)
 
+## 0.7.0 · 2026-12-11 · closure candidate
+
+### Added
+- Encrypted project treatment declarations and review dates, tracked file inventory and checked deletion, scoped lookup/extracts and data actions, bounded technical history.
+- Context reidentification and human review warnings, Spanish/English and native help.
+- Encrypted compatibility copy before upgrading a legacy vault; manifest provenance retained after recovery.
+
+### Fixed
+- Private file updates use the macOS replacement directory, keep 0600 permissions and reject links/directories. Native single-file grant revalidation remains pending after the user cancelled the Keychain-dependent check; this is not a final delivery.
+
+### Security and distribution
+- Restrictions apply to text, tables and Word; fresh authorization for sensitive actions, stale selection checks and rejection of ambiguous shared-reference changes.
+- File identity/hash checks before deletion, partial-failure reporting and checked Keychain removal; unlinking inventory metadata does not delete files.
+- ZIPFoundation pinned to 0.9.21, configurable signing and bundled project license. Developer ID, notarization and commercialization remain deferred.
+- Native acceptance and delivery are recorded in STATUS/VALIDATION. No legal-compliance certification or comprehensive independent security audit.
+
 ## 0.6.0 · 2026-12-10 · preview
 
 - Implement the selected A mockup: central document/table, right inspector and persistent review/save strip.

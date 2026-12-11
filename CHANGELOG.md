@@ -9,6 +9,9 @@
 - Advertencias visibles de reidentificación por contexto y revisión humana de informes; español e inglés y ayuda nativa.
 - Copia cifrada compatible antes de convertir una bóveda anterior; procedencia de manifiestos preservada al recuperar respaldos.
 
+### Corregido
+- Actualización privada de archivos mediante el directorio de reemplazo de macOS, conservando permisos 0600 y rechazando enlaces y carpetas. La repetición nativa con permiso de archivo único sigue pendiente tras cancelar la prueba del Llavero; no se declara entrega final.
+
 ### Seguridad y distribución
 - Restricciones aplicadas a texto, tablas y Word; autenticación nueva para acciones sensibles, revalidación de selecciones y rechazo de cambios ambiguos sobre referencias compartidas.
 - Identidad y hash de archivos antes de eliminar, fallos parciales y borrado de clave comprobado; retirar del inventario no elimina archivos.
