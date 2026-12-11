@@ -11,3 +11,9 @@ Conservación inicial: avisar sobre los últimos10 proyectos no abiertos en30/90
 Pruebas sintéticas de autenticación inyectada (éxito, rechazo, cancelación y éxito tardío), reloj/actividad/límites, bloqueo y reapertura, una autorización por lote y privacidad del historial. Contexto real macOS debe comprobarse aparte; la aprobación biométrica/contraseña corresponde al usuario.
 
 Fuentes oficiales: [LAPolicy.deviceOwnerAuthentication](https://developer.apple.com/documentation/localauthentication/lapolicy/deviceownerauthentication), [LAContext.invalidate](https://developer.apple.com/documentation/localauthentication/lacontext/invalidate()), [monitor local de eventos](https://developer.apple.com/documentation/appkit/nsevent/addlocalmonitorforevents(matching:handler:)).
+
+## Uso y evidencia
+
+Opciones → Seguridad configura el plazo; Opciones → Conservación revisa recientes. Las ayudas «?» explican cada concepto. Rojo, amarillo y verde se acompañan de texto e iconos; verde no significa anónimo. La autorización real sobre una restauración sintética fue aprobada por macOS, sin registrar credenciales ni identificar el método. El temporizador real bloqueó con una fecha de actividad vencida simulada. No son pruebas de cancelación nativa ni de cinco minutos reales de espera.
+
+[English](SESSION_SECURITY.en.md) · [Validación](VALIDATION.md)

@@ -50,3 +50,9 @@ Para evitar bloqueos de caché en carpetas sincronizadas, `BAEL_SCRATCH_PATH=/pr
 
 ## Inspección 0.5.0
 `InspectionTests` añade siete casos de cobertura/contadores, límites, snapshots, exportación y privacidad del recibo. `--verify-inspection` solo existe en Debug: usa datos ficticios, solicita destino TXT y JSON con NSSavePanel de producción y guarda comprobaciones en el contenedor de validación. `--capture-inspection` captura cuatro estados sin escribir archivos reales del usuario. Los PNG no prueban accesibilidad integral ni detección semántica.
+
+## Seguridad de sesión y diseño A · 0.6.0
+
+SessionSecurityTests añade diez pruebas significativas: autorización nueva, rechazo/cancelación/sistema no disponible, éxito tardío tras bloqueo, entrada cambiada durante autorización, límite de inactividad y orden del actor, una autorización por lote sin carpeta si se rechaza, respaldo protegido, preferencias persistentes, fecha de reapertura y olvido de metadatos sin borrar el archivo. Total 76 pruebas/20 suites. El generador E2E se habilita mediante BAEL_E2E_PYTHON y BAEL_E2E_GENERATOR.
+
+VisualCapture prepara únicamente datos comerciales ficticios y captura A en claro/oscuro, ancho normal/mínimo, estados de error/precaución/check y ayuda nativa. Es evidencia visual, no automatización exhaustiva de clics, teclado o VoiceOver. El resumen de lote del arnés es un estado sintético tipado; la funcionalidad de restauración se comprueba aparte en las suites.

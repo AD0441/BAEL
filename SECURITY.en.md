@@ -1,4 +1,4 @@
-# Bael 0.5.0 security
+# Bael 0.6.0 security
 
 [Español](SECURITY.md)
 
@@ -18,3 +18,5 @@ Locations 0.3: native panels and app-scoped bookmarks grant selected-file access
 
 
 Inspection and technical JSON in 0.5.0 are descriptive, unsigned evidence. They do not replace security audits or legal assessment. The scoped internal baseline review and pending work are documented in docs/BASELINE_REVIEW_0.5.md.
+
+Session security 0.6.0 adds fresh macOS device-owner authorization for sensitive actions, inactivity locking and confirmed forgetting of recent metadata only. No encryption, vault format or Keychain ACL changes. [Scope and evidence](docs/SESSION_SECURITY.en.md).

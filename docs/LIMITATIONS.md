@@ -24,3 +24,5 @@ Ubicaciones: el destino predeterminado no mueve bóvedas anteriores. La consulta
 
 
 Inspección 0.5.0: patrones de correo, RUT con separadores y móvil chileno, sin validar existencia o dígito verificador; no detecta todos los nombres, datos sensibles o identificadores indirectos. Límite de texto 4 MB y 15 s de inspección. Cero coincidencias no garantiza anonimato. El JSON técnico no está firmado, no es registro inalterable ni certificado jurídico. Clipboard documenta los bytes UTF-8 entregados, no una exportación de archivo. Detalle en INSPECTION.md.
+
+Seguridad de sesión 0.6.0 observa solo tiempos de actividad local, nunca contenido de teclas ni actividad de otras apps. macOS gestiona la autenticación; Bael no recibe la contraseña. La revisión de recientes usa hasta diez fechas de última apertura, no edad de datos; olvidar historial elimina solo sus metadatos. Archivos, claves y respaldos permanecen. Bloquear no borra copias exportadas. Ver [seguridad de sesión](SESSION_SECURITY.md).

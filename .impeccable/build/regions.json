@@ -1,0 +1,436 @@
+{
+  "regions": [
+    {
+      "id": "titlebar",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1536,
+        "h": 40
+      },
+      "note": "Native titlebar with traffic lights; use macOS chrome",
+      "snap": false
+    },
+    {
+      "id": "sidebar",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 0,
+        "y": 40,
+        "w": 243,
+        "h": 984
+      },
+      "note": "Native sidebar surface",
+      "snap": false
+    },
+    {
+      "id": "mark",
+      "kind": "control",
+      "pixelBox": {
+        "x": 30,
+        "y": 72,
+        "w": 116,
+        "h": 34
+      },
+      "note": "Existing original Bael mark and wordmark",
+      "snap": false
+    },
+    {
+      "id": "navigation",
+      "kind": "control",
+      "pixelBox": {
+        "x": 14,
+        "y": 143,
+        "w": 216,
+        "h": 277
+      },
+      "note": "Six native sidebar navigation rows",
+      "snap": false
+    },
+    {
+      "id": "credit",
+      "kind": "text",
+      "pixelBox": {
+        "x": 24,
+        "y": 945,
+        "w": 202,
+        "h": 22
+      },
+      "note": "Literal author credit",
+      "snap": false
+    },
+    {
+      "id": "kofi",
+      "kind": "control",
+      "pixelBox": {
+        "x": 24,
+        "y": 975,
+        "w": 130,
+        "h": 24
+      },
+      "note": "Ko-fi link",
+      "snap": false
+    },
+    {
+      "id": "heading",
+      "kind": "text",
+      "pixelBox": {
+        "x": 266,
+        "y": 65,
+        "w": 290,
+        "h": 32
+      },
+      "note": "Proteger datos in pinned macOS system type",
+      "snap": false
+    },
+    {
+      "id": "project-name",
+      "kind": "text",
+      "pixelBox": {
+        "x": 267,
+        "y": 108,
+        "w": 340,
+        "h": 25
+      },
+      "note": "Project name",
+      "snap": false
+    },
+    {
+      "id": "open",
+      "kind": "control",
+      "pixelBox": {
+        "x": 606,
+        "y": 78,
+        "w": 148,
+        "h": 41
+      },
+      "note": "Open Excel native button",
+      "snap": false
+    },
+    {
+      "id": "filename",
+      "kind": "text",
+      "pixelBox": {
+        "x": 785,
+        "y": 86,
+        "w": 280,
+        "h": 24
+      },
+      "note": "Source filename",
+      "snap": false
+    },
+    {
+      "id": "kind",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1230,
+        "y": 76,
+        "w": 288,
+        "h": 42
+      },
+      "note": "Text and Excel native segmented control",
+      "snap": false
+    },
+    {
+      "id": "original",
+      "kind": "control",
+      "pixelBox": {
+        "x": 267,
+        "y": 154,
+        "w": 848,
+        "h": 61
+      },
+      "note": "Original input disclosure",
+      "snap": false
+    },
+    {
+      "id": "result-heading",
+      "kind": "text",
+      "pixelBox": {
+        "x": 272,
+        "y": 245,
+        "w": 430,
+        "h": 31
+      },
+      "note": "Protected result label",
+      "snap": false
+    },
+    {
+      "id": "ai-instructions",
+      "kind": "control",
+      "pixelBox": {
+        "x": 866,
+        "y": 246,
+        "w": 245,
+        "h": 29
+      },
+      "note": "Copy AI instructions link",
+      "snap": false
+    },
+    {
+      "id": "table-header",
+      "kind": "control",
+      "pixelBox": {
+        "x": 268,
+        "y": 294,
+        "w": 847,
+        "h": 46
+      },
+      "note": "Four native spreadsheet headers",
+      "snap": false
+    },
+    {
+      "id": "table-row1",
+      "kind": "text",
+      "pixelBox": {
+        "x": 280,
+        "y": 350,
+        "w": 819,
+        "h": 45
+      },
+      "note": "First synthetic tokenized row",
+      "snap": false
+    },
+    {
+      "id": "table-row2",
+      "kind": "text",
+      "pixelBox": {
+        "x": 280,
+        "y": 416,
+        "w": 819,
+        "h": 44
+      },
+      "note": "Second synthetic tokenized row",
+      "snap": false
+    },
+    {
+      "id": "table-ground",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 268,
+        "y": 471,
+        "w": 847,
+        "h": 398
+      },
+      "note": "Empty table working surface",
+      "snap": false
+    },
+    {
+      "id": "inspector-title",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1159,
+        "y": 170,
+        "w": 290,
+        "h": 25
+      },
+      "note": "Treatments heading",
+      "snap": false
+    },
+    {
+      "id": "treatment-name",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1159,
+        "y": 211,
+        "w": 353,
+        "h": 42
+      },
+      "note": "Name treatment native popup",
+      "snap": false
+    },
+    {
+      "id": "treatment-email",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1159,
+        "y": 264,
+        "w": 353,
+        "h": 42
+      },
+      "note": "Email treatment native popup",
+      "snap": false
+    },
+    {
+      "id": "treatment-rut",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1159,
+        "y": 316,
+        "w": 353,
+        "h": 42
+      },
+      "note": "Removed field treatment native popup",
+      "snap": false
+    },
+    {
+      "id": "treatment-order",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1159,
+        "y": 369,
+        "w": 353,
+        "h": 42
+      },
+      "note": "Keep field treatment native popup",
+      "snap": false
+    },
+    {
+      "id": "inspection-heading",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1159,
+        "y": 464,
+        "w": 330,
+        "h": 28
+      },
+      "note": "Inspection heading",
+      "snap": false
+    },
+    {
+      "id": "inspection-counts",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1166,
+        "y": 515,
+        "w": 340,
+        "h": 24
+      },
+      "note": "Counts, not a risk score",
+      "snap": false
+    },
+    {
+      "id": "inspection-caution",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1166,
+        "y": 570,
+        "w": 332,
+        "h": 64
+      },
+      "note": "Zero matches does not guarantee anonymity",
+      "snap": false
+    },
+    {
+      "id": "review",
+      "kind": "control",
+      "pixelBox": {
+        "x": 274,
+        "y": 910,
+        "w": 685,
+        "h": 38
+      },
+      "note": "Explicit unchecked review confirmation",
+      "snap": false
+    },
+    {
+      "id": "save",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1280,
+        "y": 910,
+        "w": 229,
+        "h": 40
+      },
+      "note": "Disabled native save button until reviewed",
+      "snap": false
+    },
+    {
+      "id": "vault-state",
+      "kind": "control",
+      "pixelBox": {
+        "x": 275,
+        "y": 977,
+        "w": 250,
+        "h": 29
+      },
+      "note": "Vault saved with icon",
+      "snap": false
+    },
+    {
+      "id": "offline",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1358,
+        "y": 978,
+        "w": 151,
+        "h": 26
+      },
+      "note": "Local offline status",
+      "snap": false
+    },
+    {
+      "id": "header-surface",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 243,
+        "y": 40,
+        "w": 1293,
+        "h": 107
+      },
+      "note": "Native header surface",
+      "snap": false
+    },
+    {
+      "id": "original-and-result-surface",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 243,
+        "y": 147,
+        "w": 895,
+        "h": 147
+      },
+      "note": "Native document heading surface",
+      "snap": false
+    },
+    {
+      "id": "table-filled-surface",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 243,
+        "y": 294,
+        "w": 895,
+        "h": 200
+      },
+      "note": "Native table surface with header and two data rows",
+      "snap": false
+    },
+    {
+      "id": "table-empty-surface",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 243,
+        "y": 494,
+        "w": 895,
+        "h": 399
+      },
+      "note": "Calm native table ground",
+      "snap": false
+    },
+    {
+      "id": "inspector-surface",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 1138,
+        "y": 147,
+        "w": 398,
+        "h": 746
+      },
+      "note": "Native inspector surface with hairline dividers",
+      "snap": false
+    },
+    {
+      "id": "delivery-surface",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 243,
+        "y": 893,
+        "w": 1293,
+        "h": 131
+      },
+      "note": "Native delivery and status surfaces",
+      "snap": false
+    }
+  ]
+}

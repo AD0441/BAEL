@@ -1,0 +1,107 @@
+{
+  "tool": "build-phase",
+  "version": 2,
+  "startedAt": "2026-12-11T01:35:29.685Z",
+  "comp": ".impeccable/mocks/bael-visual-proposals/A-inspector.png",
+  "direction": null,
+  "breakpoint": "1536x1024",
+  "artifact": "Sources/BaelApp/WorkspaceView.swift",
+  "phase": "plates",
+  "phases": {
+    "comps": {
+      "status": "skipped",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [
+        {
+          "at": "2026-12-11T01:35:29.685Z",
+          "text": "started with an approved comp; the comp round happened before this state (surface round or manual)"
+        }
+      ],
+      "gate": null,
+      "forced": null
+    },
+    "spec": {
+      "status": "closed",
+      "openedAt": "2026-12-11T01:35:29.685Z",
+      "closedAt": "2026-12-11T01:37:17.767Z",
+      "attempts": 2,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "36 regions, 0 plates, 12 text regions measured",
+        "at": "2026-12-11T01:37:17.767Z"
+      },
+      "forced": null
+    },
+    "plates": {
+      "status": "open",
+      "openedAt": "2026-12-11T01:37:17.767Z",
+      "closedAt": null,
+      "attempts": 1,
+      "notes": [
+        {
+          "at": "2026-12-11T01:37:29.693Z",
+          "text": "Native macOS implementation: user pinned system type, exact original mark and existing controls. Google-font ranking is web-only evidence and does not override San Francisco. All 36 regions are semantic native UI; no raster plates to produce or approve. User explicitly selected A and authorized implementation with semantic status colors and help."
+        }
+      ],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no plates owed",
+        "at": "2026-12-11T01:37:31.859Z"
+      },
+      "forced": null
+    },
+    "hero": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "sections": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "motion": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "responsive": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "review": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    }
+  },
+  "finish": null,
+  "sessionId": "01a2436b-4347-75e2-9319-21900b7d0998",
+  "plates": {}
+}

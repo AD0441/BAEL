@@ -114,3 +114,21 @@ Revisión de código del incremento: corrección (snapshot y hash del archivo ef
 
 
 Tiempos finales de ejecución: Debug5,226 s y Release3,094 s. Paquete0.5.0/build6 reextraído, firma estricta y catálogos empaquetados comprobados. Instalación en Aplicaciones y apertura normal realizadas; respaldos0.4.1/0.5.0 extraídos y firmas/hashes comprobados. validation.json e install.json registran controles sin datos privados. No Developer ID/notarización.
+
+
+## Diseño A y seguridad de sesión 0.6.0 · 2026-12-10
+
+Propuesta A generada con imágenes y elegida expresamente por el usuario, con añadidos autorizados de rojo/amarillo/verde y ayudas «?». La implementación mantiene la tabla/documento central, inspector derecho, entrada plegable y confirmación/guardado fijos. Categorías y tokens siguen el formato de producción, conservando funciones existentes aunque el mockup las simplifique. Cabeceras y nombres de archivo de usuario no se traducen.
+
+76 pruebas Swift/20 suites con E2E sintético habilitado; tres pruebas Python del perfil y tres del instalador. Los tiempos/configuraciones finales y paquete se registran en evidence/design-a-0.6/validation.json. Catálogos ES/EN: 492 mensajes. No se añadieron pruebas que solo reflejen el layout.
+
+Diez pruebas nuevas de seguridad cubren autorización nueva, rechazo/cancelación/no disponibilidad, éxito tardío, entrada modificada durante espera, actividad/plazo, orden de bloqueo del actor, respaldo protegido, una autorización por lote sin crear destino cuando se rechaza, preferencias, reapertura y olvido sin borrar archivo. Una restauración sintética fue aprobada por el sistema real (evidence/security-0.6/native-authorization.json); no identifica el método ni acredita cancelación nativa. Timer real con última actividad vencida simulada en native-timer.json; no cinco minutos de espera real.
+
+Catorce imágenes nativas sintéticas en evidence/design-a-0.6: tamaño normal 1280×850 pt, mínimo observado 940×692 pt y popover de ayuda aparte. Los JSON adyacentes registran activación real; la activación varía según el JSON; las tres recapturas Excel del arreglo final registran ventana activa, mientras las otras capturas de contenido están desactivadas. No se afirma una auditoría de foco. El resumen de lote es un estado sintético tipado, no un procesamiento nativo real de ese lote. Los checks de motor y E2E son independientes. No certifica VoiceOver, recorrido integral de teclado, contraste de cada control o fidelidad Office.
+
+Primera inspección agrupada: se corrigió transparencia que dejaba ver contenido bajo la entrega; se añadió fondo nativo al popover y se recompusieron controles al cambiar apariencia. Segunda ronda de confirmación, sin bucle de pulido. El revisor devolvió recapture por el selector de idioma vacío en el bitmap. La captura fiel de la ventana nativa mediante screencapture sobre su ID muestra Español y el control completo; se sustituyó la imagen defectuosa, sin cambiar el selector. Opciones incluye chrome nativo en esta captura, a diferencia de las otras capturas de contenido.
+
+La medición de la composición contiene 36 regiones semánticas y cero placas raster. Las herramientas web de Impeccable no cubren fielmente una app macOS: ranking de Google Fonts no reemplaza San Francisco fijado y el gate automático se detuvo en su revisión de plan sin activos. No se forzó ni se fabricó aprobación. La evidencia nativa y el cierre independiente se documentan por separado, sin afirmar que pasó ese gate web.
+
+
+Cierre final: 76/20 en Debug5,016 s y Release3,070 s con E2E real sobre datos sintéticos, tres pruebas Python de perfil y tres del instalador. Después se corrigió solo la visibilidad del nombre fuente y una traducción de ayuda, se validaron 492 mensajes y se reconstruyó Release. Paquete0.6.0/build7 reextraído y firmado estrictamente verificado; instalado y abierto en Aplicaciones. Respaldos0.5.0/0.6.0 con raíz canónica, hash y firma verificados. validation.json e install.json registran evidencia. Revisor: SHIP al puntuar resuelto el único arreglo de nombre fuente, después de la revisión completa. No certificación global.

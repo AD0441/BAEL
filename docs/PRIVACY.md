@@ -28,3 +28,5 @@ En carpetas Word sin manifiesto, Bael calcula en memoria una lista de rutas rela
 
 
 La inspección 0.5.0 cuenta patrones sobre la salida completa localmente. El informe técnico JSON es opcional, se guarda donde el usuario elige y contiene fecha/versión/cantidades/tratamientos numerados y hash de salida. No contiene celdas, originales, nombres de archivo/proyecto/columna, rutas, tokens, ID de bóveda o claves. Las cantidades y el hash son metadatos; no constituyen un informe anónimo certificado. No se conserva un historial automático de operaciones. La evidencia en memoria se elimina al invalidar o bloquear el resultado.
+
+Seguridad de sesión 0.6.0 observa solo tiempos de actividad local, nunca contenido de teclas ni actividad de otras apps. macOS gestiona la autenticación; Bael no recibe la contraseña. La revisión de recientes usa hasta diez fechas de última apertura, no edad de datos; olvidar historial elimina solo sus metadatos. Archivos, claves y respaldos permanecen. Bloquear no borra copias exportadas. Ver [seguridad de sesión](SESSION_SECURITY.md).

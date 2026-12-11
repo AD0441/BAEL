@@ -14,7 +14,11 @@ Cambiar idioma no traduce nombres de proyectos, celdas, texto introducido ni arc
 
 Abrir Opciones conserva el trabajo del modo de procesamiento actual. Cambiar entre Proteger y Restaurar invalida la vista previa anterior para evitar entregar un resultado con el propósito equivocado. Un contenido largo se alcanza mediante desplazamiento, también en la ventana mínima.
 
-![Opciones en español, apariencia clara](evidence/options-0.3-es-light.png)
+![Opciones en español, apariencia clara](evidence/design-a-0.6/options-es-light.png)
 
 ## Proyectos y bóvedas
 Elige la carpeta predeterminada que usarán Crear proyecto y Abrir bóveda, ábrela en Finder y consulta los proyectos anteriores. Si hay una bóveda abierta, puedes mostrar su archivo o cambiar su nombre y ubicación. La carpeta preferida no mueve archivos por sí sola. [Guía de proyectos y claves](PROJECTS.md).
+
+## Apartados y ayuda · 0.6.0
+
+General reúne idioma/apariencia; Proyectos, carpetas y accesos; Seguridad, bloqueo y autorización del sistema; Conservación, revisión de recientes e historial; Acerca de, versión, capacidad, privacidad, autoría y Ko-fi. Los iconos «?» abren explicaciones nativas, con activación por teclado y cierre. [Guía de sesión](SESSION_SECURITY.md).

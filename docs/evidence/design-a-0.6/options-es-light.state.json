@@ -1,0 +1,8 @@
+{
+  "method": "screencapture targeted Bael debug window, includes native chrome",
+  "language": "es",
+  "selectedLanguageVisible": "Español",
+  "captureScope": "own Bael window only",
+  "source": "optionsOnly DEBUG capture; no user documents",
+  "activation": "window metadata true when prepared; capture follows asynchronously"
+}

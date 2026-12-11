@@ -25,3 +25,5 @@ Locations: changing the default does not move earlier vaults. Explicit lookup in
 
 
 Inspection 0.5.0 covers email, formatted RUT and Chilean mobile patterns without existence/check-digit validation; it does not detect all names, sensitive data or indirect identifiers. Text limit 4 MB, inspection limit 15 s. Zero matches does not guarantee anonymity. Technical JSON is unsigned, not tamper-proof or a legal certificate. Clipboard evidence documents supplied UTF-8 bytes, not a file export. See INSPECTION.en.md.
+
+Session security 0.6.0 observes app-local activity timestamps only, never key content or activity in other apps. macOS handles authentication; Bael does not receive the user password. Recent-project review uses up to ten last-opening dates, not data age; forgetting history deletes only recent metadata. Files, keys and backups remain. Locking does not erase exported copies. See [session security](SESSION_SECURITY.en.md).

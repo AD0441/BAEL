@@ -1,0 +1,23 @@
+{
+  "version": "0.6.0",
+  "build": "7",
+  "configuration": "Release",
+  "strictSignatureVerified": true,
+  "reextractedZipVerified": true,
+  "packagedLocales": [
+    "es",
+    "en"
+  ],
+  "catalogMessages": 492,
+  "swiftTests": 76,
+  "swiftSuites": 20,
+  "debugTestSeconds": 5.016,
+  "releaseTestSeconds": 3.07,
+  "syntheticGeneratorE2E": true,
+  "teacherProfilePythonTests": 3,
+  "installerPythonTests": 3,
+  "zipBytes": 1161303,
+  "zipSHA256": "4dcb35924f7463b4099fea5ce65b7b9f878e10647e0f1e5c36de32c040841a51",
+  "signing": "ad hoc, not notarized",
+  "scope": "Synthetic tests; no comprehensive security or accessibility certification."
+}

@@ -26,3 +26,5 @@ For Word folders without a manifest, Bael computes an in-memory list of relative
 
 
 Inspection 0.5.0 counts patterns locally across the complete output. Optional technical JSON is saved to a chosen destination with date/version/counts/numbered treatments and output hash. It contains no cells, originals, file/project/column names, paths, tokens, vault ID or keys. Counts and hashes remain metadata, not certified anonymous information. No automatic operation history is retained. In-memory evidence is cleared when the result is invalidated or locked.
+
+Session security 0.6.0 observes app-local activity timestamps only, never key content or activity in other apps. macOS handles authentication; Bael does not receive the user password. Recent-project review uses up to ten last-opening dates, not data age; forgetting history deletes only recent metadata. Files, keys and backups remain. Locking does not erase exported copies. See [session security](SESSION_SECURITY.en.md).

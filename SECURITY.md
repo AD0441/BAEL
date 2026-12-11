@@ -1,4 +1,4 @@
-# Seguridad de Bael 0.5.0
+# Seguridad de Bael 0.6.0
 
 Activo principal: correspondencias reversibles, originales, claves y datos restaurados. Fronteras: archivos y texto del usuario, respuestas de IA externas, contenedores ZIP/XML, Keychain y destinos elegidos de exportación.
 
@@ -18,3 +18,5 @@ Ubicaciones 0.3: archivos elegidos mediante paneles nativos y bookmarks app-scop
 
 
 La inspección y el JSON de 0.5.0 son evidencia técnica descriptiva sin firma. No sustituyen auditoría de seguridad ni evaluación jurídica. La revisión interna de base y sus pendientes están en docs/BASELINE_REVIEW_0.5.md.
+
+Seguridad de sesión 0.6.0 añade autorización nueva del propietario del dispositivo para acciones sensibles, bloqueo por inactividad y olvido confirmado de metadatos de recientes. No cambia cifrado, formato de bóveda ni ACL de Keychain. [Alcance y evidencia](docs/SESSION_SECURITY.md).

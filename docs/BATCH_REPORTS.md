@@ -72,3 +72,7 @@ Si el motor no admite una imagen, pierde texto o no puede componer el documento,
 Hasta 1.000 Word por carpeta o manifiesto, 256 MB comprimidos en total, 16 MB por DOCX, 1.024 partes ZIP, 64 MB expandidos y 16 MB por parte. XML limitado en profundidad, nodos y tiempo. La búsqueda de carpetas sin manifiesto se limita a 10.000 entradas y 12 niveles; elige una carpeta específica para los Word. Se omiten archivos ocultos y temporales de Word (~$). Imágenes PDF PNG/JPEG en línea en párrafos independientes, hasta 100 por documento y 20 millones de píxeles por imagen. PDF hasta 1.000 páginas. Se rechazan macros, objetos incrustados, firmas digitales que quedarían invalidadas, entidades XML, enlaces externos y rutas o enlaces simbólicos inseguros. Las funciones Office fuera del subconjunto admitido requieren otro conversor local.
 
 La seudonimización no equivale a anonimización. El Excel original por sí solo no reconstruye tokens aleatorios: conserva la bóveda y su respaldo cifrado, con su clave separada.
+
+## Autorización de sesión
+
+Bael 0.6 solicita una autorización de macOS antes de restaurar todo el lote, antes de crear su carpeta de salida. La inactividad puede cancelar operaciones largas y retirar resultados de la interfaz. Documentos completados y resumen permanecen en el destino elegido. [Configuración y alcance](SESSION_SECURITY.md).

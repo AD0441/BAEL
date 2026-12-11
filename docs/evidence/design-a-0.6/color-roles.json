@@ -1,0 +1,53 @@
+{
+  "scope": "Nominal sRGB role calculation only; not a complete rendered or accessibility audit. Status text also has icon and words. Green means stated check only.",
+  "roles": {
+    "critical-light": {
+      "sRGB": [
+        0.7,
+        0.14,
+        0.1
+      ],
+      "contrastOnNominalPanel": 6.63
+    },
+    "caution-light": {
+      "sRGB": [
+        0.52,
+        0.34,
+        0.02
+      ],
+      "contrastOnNominalPanel": 6.27
+    },
+    "success-light": {
+      "sRGB": [
+        0.09,
+        0.42,
+        0.22
+      ],
+      "contrastOnNominalPanel": 6.56
+    },
+    "critical-dark": {
+      "sRGB": [
+        1,
+        0.55,
+        0.52
+      ],
+      "contrastOnNominalPanel": 7.16
+    },
+    "caution-dark": {
+      "sRGB": [
+        1,
+        0.82,
+        0.39
+      ],
+      "contrastOnNominalPanel": 11.15
+    },
+    "success-dark": {
+      "sRGB": [
+        0.46,
+        0.85,
+        0.61
+      ],
+      "contrastOnNominalPanel": 9.29
+    }
+  }
+}

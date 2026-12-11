@@ -6,7 +6,7 @@
   <p>
     <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-183B4A?style=flat-square&amp;logo=apple&amp;logoColor=white">
     <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-arm64-365D72?style=flat-square">
-    <img alt="Source 0.5.0" src="https://img.shields.io/badge/source-0.5.0-58616B?style=flat-square">
+    <img alt="Source 0.6.0" src="https://img.shields.io/badge/source-0.6.0-58616B?style=flat-square">
     <img alt="AGPL-3.0 license" src="https://img.shields.io/badge/license-AGPL--3.0-58616B?style=flat-square">
   </p>
   <p><a href="README.md">Español</a> · <strong>English</strong> · <a href="#getting-started">Get started</a> · <a href="docs/OPTIONS.en.md">Options</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Support</a></p>
@@ -20,7 +20,7 @@
 
 **Creado por Sebastián Pastén F.** Native tools, local processing and voluntary support, following the visual family of [METATRON](https://github.com/AD0441/METATRON), [NABERIUS](https://github.com/AD0441/NABERIUS), [PAIMON](https://github.com/AD0441/PAIMON), [VAPULA](https://github.com/AD0441/VAPULA), [RAZIEL](https://github.com/AD0441/RAZIEL) and [ASTAROTH](https://github.com/AD0441/ASTAROTH).
 
-**0.5.0 · build 6 · preview.** Restores AI-created Word folders without requiring a manifest and generates PDFs afterward. Adds chosen vault folders and readable filenames, recent and earlier project access, and vault relocation. Spanish and English UI, with a 200,000-position input budget. AGPL-3.0 source; locally built, ad hoc signed development package. No Developer ID or notarization. Tested on M1/macOS 27.3; macOS 14 is the deployment target and has not been tested directly.
+**0.6.0 · build 7 · preview.** A layout with central table and inspector, red issues, yellow precautions, green checks and contextual “?” help. Inactivity locking and macOS authorization before sensitive actions.  Restores AI-created Word folders without requiring a manifest and generates PDFs afterward. Adds chosen vault folders and readable filenames, recent and earlier project access, and vault relocation. Spanish and English UI, with a 200,000-position input budget. AGPL-3.0 source; locally built, ad hoc signed development package. No Developer ID or notarization. Tested on M1/macOS 27.3; macOS 14 is the deployment target and has not been tested directly.
 
 ## Simplicity with impact
 
@@ -39,7 +39,7 @@
 
 ## Getting started
 
-1. Build and open Bael using the commands below. The local ZIP is `dist/Bael-0.5.0.zip`.
+1. Build and open Bael using the commands below. The local ZIP is `dist/Bael-0.6.0.zip`.
 2. Create a project and choose its `.bael` filename and location. The default folder is configured in Options; the key is saved in Keychain.
 3. In **Protect**, paste text and add exact fragments, or open an XLSX and choose treatments by column.
 4. Select **Review protection**, inspect the result and confirm before copying or saving. The AI instructions help preserve tokens.
@@ -53,15 +53,15 @@ Start with the [fully synthetic Excel fixture](Tests/BaelTests/Fixtures/Registro
 
 Entirely fictional business example: **Bruma Comercial**, with clients such as **Clara Modelo** and **Tomás Ejemplo**. No real customer data appears in these images.
 
-![Projects and recents with fictional data](docs/assets/screenshots/clients-0.4/welcome-en-light.png)
+![Implemented A layout with table, inspector and status messages](docs/evidence/design-a-0.6/excel-en-dark.png)
 
 ![Create a project and choose its location](docs/assets/screenshots/clients-0.4/new-project-es.png)
 
 ## Options
 
-![Bael Options in English and Dark appearance](docs/assets/screenshots/clients-0.4/options-en-minimum-dark.png)
+![Bael Options in English and Dark appearance](docs/evidence/design-a-0.6/security-en-dark.png)
 
-The same section is available in the sidebar and **Bael → Settings…** (`⌘,`). It groups language, appearance, capacity, privacy and About. [Options guide](docs/OPTIONS.en.md) · [Projects, vaults and keys](docs/PROJECTS.en.md).
+The same section is available in the sidebar and **Bael → Settings…** (`⌘,`). It is organized into General, Projects, Security, Retention and About, with inactivity locking, system authorization and contextual “?” help. [Options guide](docs/OPTIONS.en.md) · [Projects, vaults and keys](docs/PROJECTS.en.md).
 
 ## Limits you should know
 
@@ -91,13 +91,13 @@ The development machine uses SDK 26.5 to avoid a missing macro in another CLT in
 
 The complete output is checked for email, formatted RUT and Chilean mobile patterns. Review treatments, counts and possible identifiers still visible. After saving or copying, export optional technical JSON with output hash and counts, without originals or keys. Zero matches does not guarantee anonymity. [Guide and scope](docs/INSPECTION.en.md).
 
-![Inspection of fictional client data](docs/evidence/inspection-0.5/receipt-en-dark.png)
+![Inspection of fictional client data](docs/evidence/design-a-0.6/excel-en-dark.png)
 
 ## Batch reports
 
 Give only the protected Excel file to the AI and ask for Word documents preserving complete tokens. Open **Reports** with the same vault and choose the folder: no profile or manifest is required. Bael restores exact matches, generates PDFs afterward and saves a completion/issue summary. The teacher-generator profile and manifest remain optional. PDF layout uses macOS and may differ from Office. [Full guide](docs/BATCH_REPORTS.en.md).
 
-![Batch reports with fictional data](docs/evidence/ai-word-0.4.1/reports-loaded-en-minimum-dark.png)
+![Batch reports with fictional data](docs/evidence/design-a-0.6/reports-en-dark.png)
 
 ## Install and retain backups
 
@@ -105,7 +105,7 @@ The [installation guide](docs/INSTALL.en.md) explains how to place Bael in Appli
 
 ## Tests and documentation
 
-66 tests in 19 suites pass in Debug and Release. They cover encryption, original integrity, restoration, Unicode, hostile input, localization, and synthetic tables with 116,886 and 200,000 positions. [Validation evidence](docs/VALIDATION.md) records what was executed and its limits.
+76 tests in 20 suites pass in Debug and Release. They cover encryption, original integrity, restoration, Unicode, hostile input, localization, and synthetic tables with 116,886 and 200,000 positions. [Validation evidence](docs/VALIDATION.md) records what was executed and its limits.
 
 [Options](docs/OPTIONS.en.md) · [Privacy](docs/PRIVACY.en.md) · [Security](SECURITY.en.md) · [Limits](docs/LIMITATIONS.en.md) · [Changes](CHANGELOG.en.md) · [Architecture, Spanish](docs/ARCHITECTURE.md) · [Design, Spanish](DESIGN.md)
 
@@ -114,3 +114,9 @@ The [installation guide](docs/INSTALL.en.md) explains how to place Bael in Appli
 [AGPL-3.0](LICENSE). ZIPFoundation retains its MIT license: [third-party notices](THIRD_PARTY_LICENSES.md). Use synthetic data only in issues and contributions. Never attach originals, vaults, backups or keys.
 
 **Creado por Sebastián Pastén F.** · [Support on Ko-fi](https://ko-fi.com/C0C51WQ1T0)
+
+## Session security and help
+
+Options offers inactivity locking after 1/5/15/30 minutes. Restoration, batches, and creating or importing a backup request macOS authorization; a batch requests it once. Retention reminders cover up to ten recents without deleting files. [Session security guide](docs/SESSION_SECURITY.en.md).
+
+“?” buttons explain treatments, tokens, `_SAFE_ID`, inspection and recovery. Green confirms only the stated check, not anonymity. Red marks issues to review or resolve; yellow indicates precautions.

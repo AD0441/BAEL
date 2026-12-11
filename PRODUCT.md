@@ -14,7 +14,7 @@ Docentes, investigadores y profesionales que necesitan entregar datos protegidos
 Crear proyecto → importar Excel o texto → seleccionar tratamientos → revisar → exportar contenido protegido → analizar externamente → restaurar tablas o texto usando la bóveda correcta.
 
 ## Capabilities and Constraints
-Versión 0.3.0 preliminar implementada: XLSX y texto UTF-8/portapapeles por acción explícita. ID por registro, tokens de contenido, bóveda cifrada, restauración selectiva, revisión de incidencias y exportación limpia. Procesamiento local offline sin IA, cuentas, red ni telemetría. El análisis externo es una acción del usuario fuera de Bael. App local compilada, firmada ad hoc y comprobada dentro de App Sandbox. Cobertura y límites en docs/VALIDATION.md; no equivale a notarización o auditoría de seguridad integral.
+Versión 0.6.0 preliminar implementada: XLSX y texto UTF-8/portapapeles por acción explícita. ID por registro, tokens de contenido, bóveda cifrada, restauración selectiva, revisión de incidencias y exportación limpia. Procesamiento local offline sin IA, cuentas, red ni telemetría. El análisis externo es una acción del usuario fuera de Bael. App local compilada, firmada ad hoc y comprobada dentro de App Sandbox. Cobertura y límites en docs/VALIDATION.md; no equivale a notarización o auditoría de seguridad integral.
 
 ## Brand Commitments
 Familia METATRON/NABERIUS/PAIMON/VAPULA/RAZIEL y continuidad con ASTAROTH. Superficies semánticas, acento petróleo adaptativo, icono azul profundo/marfil y sello geométrico exclusivo. Autoría: Creado por Sebastián Pastén F. Apoyo voluntario Ko-fi C0C51WQ1T0.
@@ -46,3 +46,7 @@ Generic AI-created DOCX folders restore exact tokens using the open vault withou
 
 ## Export Inspection Extension 0.5.0
 Protection produces frozen, fully inspected TXT/XLSX bytes after vault persistence. Local pattern counts cover email, formatted Chilean RUT and Chilean mobiles; names/sensitive/indirect identifiers are not classified. Native output view shows treatments and limitations before manual review. Successful verified file saves or clipboard delivery enable an optional unsigned technical JSON report with counts and output hash, without original values, names, paths, tokens or keys. No risk score, compliance engine or vault schema change.
+
+## Session Security and Approved A Layout 0.6.0
+
+The user selected image mockup A, preserving its table/inspector topology with semantic red issues, yellow precautions, green scoped checks and native question-mark help. No color certifies anonymity. Context help covers treatments, exact token grammar, _SAFE_ID, review, vault location and recovery. Categorized Options retains ES/EN and native appearance. Inactivity locking defaults to five minutes (choices 1/5/15/30); fresh system device-owner authorization protects restoration, batches and backup create/import. A batch requests authorization once. Recent metadata reminders use the last opening of up to ten recents; confirmed forgetting never deletes vaults, keys or backups. No vault format, encryption or Keychain ACL migration.

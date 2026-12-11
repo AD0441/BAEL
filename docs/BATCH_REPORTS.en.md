@@ -70,3 +70,7 @@ If the renderer cannot handle an image, omits text or fails to compose a documen
 Up to 1,000 Word documents per folder or manifest, 256 MB of compressed documents in total, 16 MB per DOCX, 1,024 ZIP parts, 64 MB expanded and 16 MB per part. XML depth, nodes and processing time are bounded. Folder discovery without a manifest is limited to 10,000 entries and 12 levels; choose a specific report folder. Hidden files and temporary Word files (~$) are ignored. PDF supports up to 100 inline PNG/JPEG images in separate paragraphs per document, 20 million pixels per image, and 1,000 pages. Macros, embedded objects, digital signatures invalidated by editing, XML entities, external links, unsafe paths and symbolic links are rejected. Office features outside the supported subset need another local converter.
 
 Pseudonymization is not anonymization. The original Excel file alone cannot reconstruct random tokens: retain the vault and an encrypted backup, storing its recovery key separately.
+
+## Session authorization
+
+Bael 0.6 requests one macOS authorization before restoring the entire batch, before creating its output folder. Inactivity may cancel long operations and hide UI results. Completed documents and the summary remain at the chosen destination. [Settings and scope](SESSION_SECURITY.en.md).

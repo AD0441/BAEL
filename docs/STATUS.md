@@ -1,6 +1,6 @@
-# Bael · estado de 0.5.0
+# Bael · estado de 0.6.0
 
-2026-12-10 · build 6 · preliminar.
+2026-12-10 · build 7 · preliminar. Estado vigente en el apartado 0.6.0; las cifras de apartados anteriores son históricas.
 
 ## Implementado
 
@@ -31,7 +31,7 @@ Scripts de prueba/build/ejecución, acción Run por proyecto, benchmark CLI y fi
 
 ## Siguientes etapas propuestas
 
-Validación con una selección más amplia de libros sintéticos creados en Excel/Numbers, pruebas integrales de accesibilidad/teclado, recuperación y fallos de IO, revisión de seguridad independiente completa y ciclo Developer ID/notarización antes de distribución pública. CSV/JSON, DOCX/PDF, entidades entre archivos y detección semántica permanecen fuera de esta versión.
+Validación con una selección más amplia de libros sintéticos creados en Excel/Numbers, pruebas integrales de accesibilidad/teclado, recuperación y fallos de IO, revisión de seguridad independiente completa y ciclo Developer ID/notarización antes de distribución pública. CSV/JSON, entidades entre archivos y detección semántica siguen pendientes. DOCX/PDF se incorporó posteriormente en 0.4.x, con los límites documentados.
 
 ## Ampliación 0.2.0
 Entrada de 200.000 posiciones; salida de 220.000 para IDs, 128/129 columnas y 20.000 filas. Prueba de 5.566×21 posiciones y frontera de 200.000 con texto corto; otros presupuestos de bytes/tiempo/bóveda siguen vigentes. Mensajes y controles en catálogos ES/EN (266 claves), argumentos de usuario opacos y alias de intercambio estables. Revisión visual de Opciones: ship acotado a tres capturas; ver OPTIONS_DESIGN_REVIEW.md. Documentación principal y guías de uso, privacidad, seguridad y límites bilingües.
@@ -67,7 +67,18 @@ Release 0.4.1/build5 y ZIP verificados, instalado y abierto en Aplicaciones. Res
 
 Inspección completa tras protección, salida congelada y conteos de patrones residuales, tokens, registros y tratamientos. Entrega de archivo verificada por relectura o texto al portapapeles; informe técnico JSON opcional. Revisión, salida y evidencia se invalidan juntas. Interfaz ES/EN nativa heredada. Guía en INSPECTION.md / INSPECTION.en.md; contrato en EXPORT_INSPECTION.md.
 
-No implica auditoría independiente completa, prueba con archivos reales del usuario, clasificación semántica, anonimización irreversible o certificación legal. Bloqueo por inactividad, autorización biométrica y retención siguen pendientes de ciclos propios.
+No implica auditoría independiente completa, prueba con archivos reales del usuario, clasificación semántica, anonimización irreversible o certificación legal. La ampliación 0.6.0 posterior incorpora bloqueo por inactividad, autorización del sistema y revisión de recientes; ver su alcance abajo.
 
 
 66 pruebas/19 suites pasan en Debug y Release, tres pruebas del perfil y tres del instalador. Bundle Release 0.5.0/build6 firmado ad hoc, ZIP reextraído y verificado; instalado y abierto en Aplicaciones. Respaldos 0.4.1/0.5.0 comprobados. Revisión visual SHIP acotada a cuatro estados; no auditoría integral. Evidencia en evidence/inspection-0.5/.
+
+## Diseño A y seguridad de sesión 0.6.0
+
+Propuesta A elegida por el usuario, implementada como tabla/documento central e inspector derecho. Rojo para incidencias, amarillo para precauciones y verde para controles concretos; siempre con texto y símbolos. Ayudas «?» nativas accesibles por teclado y popovers ES/EN. Opciones por categorías. Firma y entrega final se registran en VALIDATION y evidence/design-a-0.6.
+
+Bloqueo de sesión tras inactividad, autorización nueva del sistema antes de restaurar, restaurar un lote y crear/importar respaldo. Un lote solicita una autorización. Revisión de hasta diez recientes y olvido confirmado de sus metadatos, sin eliminación de archivos. Formato de bóveda y ACL de Keychain conservados. El timeout puede cancelar trabajos largos; lo ya guardado permanece en disco.
+
+76 pruebas/20 suites, catálogos ES/EN de 492 mensajes. Evidencia de autorización real sintética y temporizador real con plazo simulado en evidence/security-0.6; no identifica método biométrico ni acredita cinco minutos de espera real. Guía bilingüe SESSION_SECURITY. Capturas de interfaz sintéticas y revisión independiente posterior no constituyen auditoría integral de accesibilidad o seguridad.
+
+
+Release0.6.0/build7 instalado y abierto en Aplicaciones; respaldos0.5.0/0.6.0 verificados. Revisión visual completa seguida de SHIP sobre el único arreglo solicitado (nombre fuente visible en tres recapturas). Guía de diseño actualizada por documentador independiente. Estado de CI remoto se comprueba aparte.

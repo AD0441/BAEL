@@ -1,0 +1,22 @@
+{
+  "installed": "/Applications/Bael.app",
+  "version": "0.6.0",
+  "build": "7",
+  "strictSignatureVerified": true,
+  "backups": [
+    {
+      "archive": "Bael-0.5.0.zip",
+      "sha256": "009746e51af9bb5d1d51749bf0ddafb3a7ea95a47fa6a8c928e7420cdd8be3e4",
+      "canonicalRoot": true,
+      "signatureVerified": true
+    },
+    {
+      "archive": "Bael-0.6.0.zip",
+      "sha256": "be17d2280c9ceedf5828f61d33e629f22e6afd5e772ceeca6917b6aff31e02c9",
+      "canonicalRoot": true,
+      "signatureVerified": true
+    }
+  ],
+  "normalLaunchRequested": true,
+  "installedProcessObserved": true
+}

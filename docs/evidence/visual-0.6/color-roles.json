@@ -1,0 +1,7 @@
+{
+  "scope": "Nominal custom text/canvas roles only, not a full rendered contrast audit",
+  "secondaryLightOnWhite": 6.04,
+  "secondaryLightOnCanvas": 5.65,
+  "secondaryDarkOnPanel": 8.21,
+  "secondaryDarkOnCanvas": 9.01
+}

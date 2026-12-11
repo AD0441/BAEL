@@ -2,6 +2,16 @@
 
 [English](CHANGELOG.en.md)
 
+## 0.6.0 · 2026-12-10 · preliminar
+
+- Implementar el mockup A elegido: documento/tabla central, inspector derecho y barra fija de revisión y guardado.
+- Incidencias en rojo, precauciones amarillas y comprobaciones concretas en verde, con texto y símbolos.
+- Ayudas «?» nativas para tratamientos, tokens, _SAFE_ID, inspección, revisión, bóvedas, respaldos y opciones.
+- Opciones por categorías, conservando español/inglés y Claro/Oscuro/Sistema.
+- Bloqueo por inactividad (1/5/15/30 minutos), autorización nueva de macOS para acciones sensibles y una por lote Word.
+- Recordatorio de recientes para revisar y olvido confirmado del historial sin borrar archivos, claves ni respaldos.
+- 76 pruebas Swift en 20 suites; formato de bóveda y criptografía conservados.
+
 ## 0.5.0 · 2026-12-10 · preliminar
 
 - Inspección de salida completa TXT/XLSX: patrones residuales de correo, RUT y móvil chileno, con alcance visible.

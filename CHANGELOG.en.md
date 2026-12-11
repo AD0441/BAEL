@@ -2,6 +2,16 @@
 
 [Español](CHANGELOG.md)
 
+## 0.6.0 · 2026-12-10 · preview
+
+- Implement the selected A mockup: central document/table, right inspector and persistent review/save strip.
+- Red issue states, yellow precautions and green scoped checks, paired with text and symbols.
+- Native “?” help for treatments, tokens, _SAFE_ID, inspection, review, vaults, backups and settings.
+- Categorized Options, with Spanish/English and Light/Dark/System preserved.
+- Inactivity locking (1/5/15/30 minutes), fresh macOS authorization for sensitive actions and one authorization per Word batch.
+- Recent-project review reminders and confirmed history forgetting without deleting files, keys or backups.
+- 76 Swift tests in 20 suites; existing vault format and cryptography preserved.
+
 ## 0.5.0 · 2026-12-10 · preview
 
 - Inspect complete TXT/XLSX output for residual email, formatted RUT and Chilean mobile patterns, with visible coverage limits.
