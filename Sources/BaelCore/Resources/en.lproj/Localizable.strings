@@ -508,3 +508,4 @@
 
 "Fuente: %@" = "Source: %@";
 "Bloqueo por inactividad" = "Inactivity locking";
+"Los datos de gestión del proyecto superan sus límites o son incompatibles." = "The project management data exceeds its limits or is incompatible.";

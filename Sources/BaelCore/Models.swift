@@ -75,7 +75,8 @@ public struct Batch: Codable, Sendable {
     public var date1904: Bool
 }
 public struct Vault: Codable, Sendable {
-    public var version = 1
+    public var version = 2
+    public var management: ProjectManagement?
     public var id: UUID
     public var name: String
     public var mappings: [Mapping] = []
@@ -83,7 +84,7 @@ public struct Vault: Codable, Sendable {
     public var batches: [Batch] = []
     public init(name: String, id: UUID = UUID()) { self.name = name; self.id = id }
     public func validate() throws {
-        guard version == 1, !name.isEmpty, mappings.count <= 100_000, records.count <= 100_000,
+        guard (version == 1 || version == 2), (version != 1 || management == nil), !name.isEmpty, mappings.count <= 100_000, records.count <= 100_000,
               Set(mappings.map(\.id)).count == mappings.count, Set(records.map(\.id)).count == records.count,
               Set(batches.map(\.id)).count == batches.count else { throw BaelError.invalid("Bóveda incompatible o dañada.") }
         // Conservative preflight avoids encoding an unbounded expansion of repeated shared strings.
@@ -98,6 +99,7 @@ public struct Vault: Codable, Sendable {
             guard record.removed.count <= 128, record.emitted.count <= 128 else { throw BaelError.invalid("Registro demasiado grande.") }
             try account(256 + (Array(record.removed.values) + Array(record.emitted.values)).reduce(0) { $0 + 64 + 6 * $1.display.utf8.count })
         }
+        if let management { try management.validate(); try account(JSONEncoder().encode(management).count) }
         let batchIDs = Set(batches.map(\.id))
         for mapping in mappings {
             guard mapping.id.hasPrefix("[[\(mapping.category.rawValue)_"), TokenEngine.isToken(mapping.id) else { throw BaelError.invalid("Correspondencia no válida.") }

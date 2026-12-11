@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "base": "9b6cddf8093588b005e030894bda675d21148459",
+  "branch": "feature/closure-tooling",
+  "baselineDebugTests": 76,
+  "baselineSuites": 20,
+  "optionalGeneratorE2EEnabled": false,
+  "remoteBaseCI": {
+    "run": 48695496268,
+    "conclusion": "success"
+  },
+  "newPersistenceTests": 3,
+  "data": "synthetic only"
+}
