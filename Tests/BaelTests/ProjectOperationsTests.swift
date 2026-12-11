@@ -94,7 +94,7 @@ extension ProjectOperationsTests {
         try PrivateFiles.write(JSONEncoder().encode(alien),to:folder.appendingPathComponent("bael-manifest.json"))
         await #expect(throws:(any Error).self) {try await workspace.reportPlan(in:folder)}
     }
-    @Test func extractContainsOnlyTheSelectedRecordAndBackupFailureDoesNotLeaveAKeylessBackup() async throws {
+    @Test func extractIsScopedAndBookkeepingFailureCannotLoseTheRecoveryKey() async throws {
         let folder=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
         defer {try? FileManager.default.removeItem(at:folder)}
@@ -113,8 +113,10 @@ extension ProjectOperationsTests {
         // External replacement invalidates the session after a backup file is created.
         try PrivateFiles.write(Data("archivo alterado sintético".utf8),to:url)
         let backup=folder.appendingPathComponent("Fallido.baelbackup")
-        await #expect(throws:(any Error).self) {try await workspace.backup(to:backup)}
-        #expect(!FileManager.default.fileExists(atPath:backup.path))
+        let delivery=try await workspace.portableBackup(to:backup)
+        #expect(!delivery.inventoryUpdated)
+        let recovered=try VaultCipher.open(PrivateFiles.read(backup,maximum:48_000_000),key:VaultCipher.recoveryKey(delivery.recoveryKey))
+        #expect(try DataRights.matches("FICTICIO-A",in:recovered).count == 1)
     }
 }
 

@@ -2,6 +2,12 @@ import Foundation
 import CryptoKit
 import BaelCore
 
+/// The recovery key is intentionally not Encodable and never belongs in an event or receipt.
+public struct PortableBackupDelivery: Sendable {
+    public let recoveryKey: String
+    public let inventoryUpdated: Bool
+}
+
 public struct DeletionPreview: Sendable {
     public let artifacts: [ManagedArtifact]
     public let vault: ManagedArtifact?

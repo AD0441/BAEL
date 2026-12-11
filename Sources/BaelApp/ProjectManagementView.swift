@@ -134,8 +134,8 @@ struct ProjectManagementView: View {
                 Text(L10n.text("Una herramienta de apoyo")).font(.headline)
                 Label(L10n.text("Bael protege y restaura datos localmente, ejecuta las acciones que confirmas y conserva evidencia técnica de su alcance."),systemImage:"shield")
                 Label(L10n.text("La organización decide la finalidad y el fundamento jurídico, los plazos, los destinatarios, el proveedor de IA y la respuesta a solicitudes de las personas."),systemImage:"building.2")
-                Label(L10n.text("Revisa los informes antes de usarlos o distribuirlos. Comprueba nombres, RUT, atribuciones y conclusiones. Bael restaura tokens; no verifica la exactitud de lo generado por una IA. Los documentos restaurados contienen datos personales."),systemImage:"person.crop.circle.badge.checkmark")
-                Text(L10n.text("La ficha, las advertencias y el historial no certifican por sí solos cumplimiento jurídico. La publicación comercial firmada y notarizada se prepara en una etapa posterior.")).font(.caption).foregroundStyle(Brand.secondary)
+                Label(L10n.text("Revisa los informes antes de usarlos o distribuirlos. Comprueba nombres, identificadores, atribuciones y conclusiones. Bael restaura tokens; no verifica la exactitud de lo generado por una IA. Los documentos restaurados contienen datos personales."),systemImage:"person.crop.circle.badge.checkmark")
+                Text(L10n.text("La ficha, las advertencias y el historial no certifican por sí solos cumplimiento jurídico.")).font(.caption).foregroundStyle(Brand.secondary)
             }.font(.callout)
         }
     }

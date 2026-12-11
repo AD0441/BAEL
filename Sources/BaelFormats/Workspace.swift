@@ -186,19 +186,24 @@ public actor Workspace {
         }
         return try ReportBatch.prepare(source,in:folder,vault:vault)
     }
-    public func backup(to url: URL) throws -> String {
-        let vault = try current().vault, key = VaultCipher.key(), data = try VaultCipher.seal(vault, key: key)
-        _ = try VaultCipher.open(data, key: key); try Task.checkCancellation()
+    /// Convenience for existing callers; UI uses portableBackup to surface partial bookkeeping.
+    public func backup(to url: URL) throws -> String {try portableBackup(to:url).recoveryKey}
+    public func portableBackup(to url: URL) throws -> PortableBackupDelivery {
+        let vault=try current().vault, key=VaultCipher.key(), data=try VaultCipher.seal(vault,key:key)
+        _ = try VaultCipher.open(data,key:key);try Task.checkCancellation()
         try PrivateFiles.create(data,to:url)
-        do { try registerArtifact(url,kind:.backup,action:.backupCreated) }
-        catch {
-            // Never lose the only displayed recovery key after an inventory failure.
-            if let reference=try? ManagedFiles.reference(url,kind:.backup), reference.sha256 == Data(SHA256.hash(data:data)), (try? ManagedFiles.remove(reference)) != nil {
-                throw BaelError.invalid("No se pudo registrar el respaldo y se retiró la copia fallida. Reabre el proyecto antes de intentarlo de nuevo.")
+        guard try PrivateFiles.read(url,maximum:data.count) == data else {throw BaelError.invalid("El respaldo guardado no pasó la verificación. No lo uses para recuperar datos; crea otra copia.")}
+        do {
+            try registerArtifact(url,kind:.backup,action:.backupCreated)
+            return PortableBackupDelivery(recoveryKey:VaultCipher.recoveryString(key),inventoryUpdated:true)
+        } catch {
+            if Task.isCancelled {
+                if (try? PrivateFiles.read(url,maximum:data.count)) == data {try? FileManager.default.removeItem(at:url)}
+                throw CancellationError()
             }
-            throw BaelError.invalid("El respaldo falló y su archivo no se pudo retirar. No se mostró su clave; no lo consideres una copia recuperable. Revisa el archivo y vuelve a crear el respaldo.")
+            // A full inventory or externally changed source must not destroy a verified recovery copy.
+            return PortableBackupDelivery(recoveryKey:VaultCipher.recoveryString(key),inventoryUpdated:false)
         }
-        return VaultCipher.recoveryString(key)
     }
     public func recover(_ url: URL, recovery: String, to destination: URL? = nil) throws -> ProjectSummary {
         var vault = try VaultCipher.open(PrivateFiles.read(url, maximum: 48_000_000), key: VaultCipher.recoveryKey(recovery))

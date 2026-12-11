@@ -27,7 +27,7 @@ struct ProtectionInspectionView: View {
             }
             StatusMessage(tone: .caution, text: L10n.text("Cero coincidencias no garantiza anonimato. Revisa también los datos conservados."))
             DisclosureGroup(L10n.text("Revisión del contexto")) {
-                Text(L10n.text("Comprueba nombres y referencias en texto libre; revisa grupos pequeños y combinaciones de campus, asignatura, NRC, fechas y comentarios. Conserva solo lo necesario. La inspección por patrones no determina si esa combinación permite identificar a alguien.")).font(.caption).foregroundStyle(Brand.secondary).padding(.top,6)
+                Text(L10n.text("Comprueba nombres y referencias en texto libre; revisa grupos pequeños y combinaciones de organización, ubicación, cargo, fechas y comentarios. Conserva solo lo necesario. La inspección por patrones no determina si esa combinación permite identificar a alguien.")).font(.caption).foregroundStyle(Brand.secondary).padding(.top,6)
             }
             DisclosureGroup(L10n.text("Alcance de la inspección")) {
                 VStack(alignment:.leading,spacing:8) {

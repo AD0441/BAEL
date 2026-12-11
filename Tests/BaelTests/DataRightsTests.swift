@@ -51,7 +51,7 @@ struct DataRightsTests {
 
 extension DataRightsTests {
     @Test func blockedReferencesAlsoPreventWordRestoration() throws {
-        var (vault,safe)=try fixture()
+        var (vault,_)=try fixture()
         let match=try #require(DataRights.matches("FICTICIO-A",in:vault).first)
         try DataRights.apply(.block,to:match,vault:&vault)
         let fixture=ReportBatchTests()

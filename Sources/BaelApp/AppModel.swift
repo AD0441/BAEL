@@ -54,6 +54,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     var showStoredProjects = false
     var storedProjects: [ProjectSummary] = []
     var backupKey: String?
+    var backupWarning: LocalizedMessage?
     var reviewed = false
     var activeSource: URL?
     let locations: ProjectLocations
@@ -134,7 +135,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         projectManagement=nil;treatmentDraft=TreatmentFile();artifactStates=[:];selectedArtifacts=[];deleteVault=false;deletionResult=nil
         dataQuery="";dataMatches=[];selectedMatch=nil;correctedValue="";sharedUsesConfirmed=false
         reportFolder = nil; reportPlan = nil; reportResult = nil; reportConsent = false
-        storedProjects = []; input = ""; rules = []; newValue = ""; workbook = nil; columns = []; selectedSheet = ""; activeSource = nil; recoveryKey = ""; backupKey = nil; invalidate()
+        storedProjects = []; input = ""; rules = []; newValue = ""; workbook = nil; columns = []; selectedSheet = ""; activeSource = nil; recoveryKey = ""; backupKey = nil; backupWarning=nil; invalidate()
     }
     private func vaultSaveURL(name: String, directory: URL? = nil) -> URL? {
         let panel = NSSavePanel(); panel.title = L10n.text("Guardar bóveda del proyecto")
@@ -361,13 +362,18 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     func createBackup(at url: URL) {
         guard unlocked else {return}
         let expected=revision
-        backupKey=nil
+        backupKey=nil;backupWarning=nil
         guard ![activeSource,summary?.url].compactMap({$0}).contains(where:{$0.resolvingSymlinksInPath().standardizedFileURL == url.resolvingSymlinksInPath().standardizedFileURL}) else {error = "Elige un archivo nuevo para conservar el original.";return}
         run {
             try await self.authorizeSensitiveAction("Crear un respaldo recuperable de Bael y mostrar su clave.",revision:expected)
             let access=ScopedFileAccess(url);defer {withExtendedLifetime(access){}}
-            let key = try await self.service.backup(to:url);try Task.checkCancellation()
-            self.backupKey=key;self.status = "Respaldo cifrado guardado. Conserva la clave por separado."
+            let delivery = try await self.service.portableBackup(to:url);try Task.checkCancellation()
+            self.backupKey=delivery.recoveryKey
+            if delivery.inventoryUpdated {self.status = "Respaldo cifrado guardado. Conserva la clave por separado."}
+            else {
+                self.backupWarning="El respaldo se guardó y verificó, pero su inventario e historial no se actualizaron. Conserva esta clave por separado y reabre el proyecto antes de continuar."
+                self.status="Respaldo recuperable guardado sin registrar. Revisa el proyecto y conserva su clave."
+            }
         }
     }
     func recover() {
@@ -466,8 +472,8 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         if let output = reportResult?.output { NSWorkspace.shared.open(output) }
     }
     func demo() {
-        input = "La estudiante Alicia Ejemplo (alicia@example.invalid, RUT 11.111.111-1) tiene promedio 4,2 y asistencia del 65%.\n\nBruno Prueba tiene promedio 6,1 y asistencia del 95%."
-        rules = [TextRule("Alicia Ejemplo", .person), TextRule("Bruno Prueba", .person)] + TokenEngine.suggestions(in: input)
+        input = L10n.text("Clara Modelo (clara@example.invalid), cliente ficticia de Bruma Comercial, tiene el pedido FICT-001 por $125.000.\n\nTomás Ejemplo (tomas@example.invalid) es un proveedor ficticio con el código PROV-002.")
+        rules = [TextRule("Clara Modelo", .person), TextRule("Tomás Ejemplo", .person), TextRule("Bruma Comercial", .organization), TextRule("FICT-001", .value), TextRule("PROV-002", .value)] + TokenEngine.suggestions(in: input)
         kind = .text; page = .protect; invalidate(); status = "Datos ficticios para explorar el recorrido."
     }
     func prepareFixture() async {

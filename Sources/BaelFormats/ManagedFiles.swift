@@ -20,7 +20,7 @@ public enum ManagedFiles {
             url=directory.appendingPathComponent(input.lastPathComponent)
             name=input.lastPathComponent
             guard input.isFileURL, expectedPath == nil || url.path == expectedPath else {throw BaelError.invalid("El archivo cambió de ubicación. Vuelve a asociarlo antes de eliminarlo.")}
-            parent=Darwin.open(directory.path,O_RDONLY | O_DIRECTORY | O_NOFOLLOW)
+            parent=Darwin.open(directory.path,O_SEARCH | O_NOFOLLOW)
             guard parent >= 0 else {throw NSError(domain:NSPOSIXErrorDomain,code:Int(errno))}
             file=openat(parent,name,O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
             guard file >= 0 else {let code=errno;Darwin.close(parent);throw NSError(domain:NSPOSIXErrorDomain,code:Int(code))}
@@ -49,7 +49,7 @@ public enum ManagedFiles {
         func remove(expected: ManagedArtifact) throws {
             let (hash, metadata)=try stamp()
             guard hash == expected.sha256, UInt64(metadata.st_ino) == expected.fileNumber,
-                  UInt64(metadata.st_dev) == expected.volume, Int(metadata.st_size) == expected.bytes else {throw BaelError.invalid("El archivo cambió desde que se registró. No se eliminó.")}
+                  UInt64(bitPattern:Int64(metadata.st_dev)) == expected.volume, Int(metadata.st_size) == expected.bytes else {throw BaelError.invalid("El archivo cambió desde que se registró. No se eliminó.")}
             var named=stat()
             guard fstatat(parent,name,&named,AT_SYMLINK_NOFOLLOW) == 0,
                   named.st_ino == metadata.st_ino, named.st_dev == metadata.st_dev,
@@ -60,7 +60,7 @@ public enum ManagedFiles {
     public static func reference(_ url: URL, kind: ArtifactKind) throws -> ManagedArtifact {
         let file=try OpenFile(url), (hash,metadata)=try file.stamp()
         let bookmark=try url.bookmarkData(options:.withSecurityScope,includingResourceValuesForKeys:nil,relativeTo:nil)
-        return ManagedArtifact(kind:kind,path:file.url.path,bookmark:bookmark,sha256:hash,fileNumber:UInt64(metadata.st_ino),volume:UInt64(metadata.st_dev),bytes:Int(metadata.st_size))
+        return ManagedArtifact(kind:kind,path:file.url.path,bookmark:bookmark,sha256:hash,fileNumber:UInt64(metadata.st_ino),volume:UInt64(bitPattern:Int64(metadata.st_dev)),bytes:Int(metadata.st_size))
     }
     public static func resolve(_ artifact: ManagedArtifact) throws -> URL {
         var stale=false
@@ -70,7 +70,7 @@ public enum ManagedFiles {
         do {
             let url=try resolve(artifact), file=try OpenFile(url,expectedPath:artifact.path)
             let (hash,metadata)=try file.stamp()
-            return hash == artifact.sha256 && UInt64(metadata.st_ino) == artifact.fileNumber && UInt64(metadata.st_dev) == artifact.volume && Int(metadata.st_size) == artifact.bytes ? .available : .changed
+            return hash == artifact.sha256 && UInt64(metadata.st_ino) == artifact.fileNumber && UInt64(bitPattern:Int64(metadata.st_dev)) == artifact.volume && Int(metadata.st_size) == artifact.bytes ? .available : .changed
         } catch {
             let code=(error as NSError).code
             if (error as NSError).domain == NSPOSIXErrorDomain && code == Int(ENOENT) {return .missing}

@@ -482,6 +482,7 @@ private struct BackupKeyView: View {
         VStack(alignment: .leading, spacing: 18) {
             Label(L10n.text("Guarda tu clave de recuperación"), systemImage: "key").font(.title2).bold()
             Text(L10n.text("Esta clave abre el respaldo que acabas de guardar. Consérvala en un gestor de contraseñas, separada del archivo. Bael no puede recuperarla si la pierdes."))
+            if let warning=model.backupWarning {StatusMessage(tone:.caution,text:L10n.text(warning))}
             Text(model.backupKey ?? "").font(.system(.body, design: .monospaced)).textSelection(.enabled).padding(14).frame(maxWidth: .infinity).background(Color(nsColor: .textBackgroundColor))
             Toggle(L10n.text("He guardado esta clave por separado"), isOn: $saved)
             HStack { Spacer(); Button(L10n.text("Cerrar")) { model.backupKey = nil }.disabled(!saved) }
