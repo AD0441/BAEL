@@ -3,7 +3,7 @@ import PackageDescription
 let package = Package(
     name: "BAEL", defaultLocalization: "es", platforms: [.macOS(.v14)],
     products: [.executable(name: "Bael", targets: ["BaelApp"]), .executable(name: "BaelBench", targets: ["BaelBench"])],
-    dependencies: [.package(url: "https://github.com/weichsel/ZIPFoundation.git", exact: "0.9.20")],
+    dependencies: [.package(url: "https://github.com/weichsel/ZIPFoundation.git", exact: "0.9.21")],
     targets: [
         .target(name: "BaelCore", resources: [.process("Resources")]),
         .target(name: "BaelFormats", dependencies: ["BaelCore", .product(name: "ZIPFoundation", package: "ZIPFoundation")]),

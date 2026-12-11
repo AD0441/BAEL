@@ -1,10 +1,10 @@
 # Licencias de terceros
 
-ZIPFoundation 0.9.20 · https://github.com/weichsel/ZIPFoundation · versión fijada en Package.resolved. Única dependencia externa del producto.
+ZIPFoundation 0.9.21 · https://github.com/weichsel/ZIPFoundation · versión fijada en Package.resolved. Única dependencia externa del producto.
 
 MIT License
 
-Copyright (c) 2017-2025 Thomas Zoechling (https://www.peakstep.com)
+Copyright (c) 2017-2026 Thomas Zoechling (https://www.peakstep.com)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
