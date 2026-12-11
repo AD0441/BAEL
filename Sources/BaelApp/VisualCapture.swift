@@ -107,13 +107,15 @@ enum VisualCapture {
         if var summary=model.summary {summary.name="Clientes · Bruma Comercial";model.summary=summary}
         try await pause()
     }
-    private static func capture(_ window:NSWindow,to url:URL) async throws {
-        NSApp.activate(ignoringOtherApps:true);window.makeKeyAndOrderFront(nil)
+    static func capture(_ window:NSWindow,to url:URL) async throws {
+        if !String(describing:type(of:window)).contains("Popover") {
+            NSApp.activate(ignoringOtherApps:true);window.makeKeyAndOrderFront(nil)
+        }
         try await pause()
         guard let view=window.contentView else {return}
         view.layoutSubtreeIfNeeded();window.displayIfNeeded()
         guard let rep=view.bitmapImageRepForCachingDisplay(in:view.bounds) else {return}
-        let state=["appActive":NSApp.isActive,"windowKey":window.isKeyWindow]
+        let state:[String:Any]=["appActive":NSApp.isActive,"windowKey":window.isKeyWindow,"visible":window.isVisible,"windowID":window.windowNumber]
         try JSONSerialization.data(withJSONObject:state,options:[.sortedKeys]).write(to:url.deletingPathExtension().appendingPathExtension("state.json"))
         view.effectiveAppearance.performAsCurrentDrawingAppearance { view.cacheDisplay(in:view.bounds,to:rep) }
         if let data=rep.representation(using:.png,properties:[:]) {try data.write(to:url)}
