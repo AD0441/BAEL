@@ -19,8 +19,8 @@ public struct ProtectedResult: Sendable {
     public var prepared: ProtectedExport
 }
 public actor Workspace {
-    private struct Session { var vault: Vault; var key: Data; var url: URL; var fingerprint: Data? = nil; var access: ScopedFileAccess? = nil }
-    private var session: Session?
+    struct Session { var vault: Vault; var key: Data; var url: URL; var fingerprint: Data? = nil; var access: ScopedFileAccess? = nil }
+    var session: Session?
     public init() {}
     public static var directory: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Bael/Vaults", isDirectory: true)
@@ -35,15 +35,18 @@ public actor Workspace {
     }
     private func storeNew(_ vault: Vault, at destination: URL? = nil) throws -> ProjectSummary {
         if destination == nil { try FileManager.default.createDirectory(at: Self.directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700]) }
+        var initial=vault; initial.version=2
+        if initial.governance.treatment.createdAt == nil {initial.governance.treatment.createdAt=Date()}
+        initial.governance.record(.created)
         let url = destination ?? VaultFileNames.availableURL(name: vault.name, directory: Self.directory)
         guard url.isFileURL, url.pathExtension.lowercased() == "bael" else { throw BaelError.invalid("Elige un archivo de bóveda con extensión .bael.") }
         let access = ScopedFileAccess(url)
         guard !FileManager.default.fileExists(atPath: url.path) else { throw BaelError.invalid("La bóveda ya existe.") }
-        let key = VaultCipher.key(), encrypted = try VaultCipher.seal(vault, key: key)
+        let key = VaultCipher.key(), encrypted = try VaultCipher.seal(initial, key: key)
         try KeychainStore.save(key, id: vault.id)
         do { try PrivateFiles.create(encrypted, to: url) }
         catch { KeychainStore.delete(id: vault.id); throw error }
-        let new = Session(vault: vault, key: key, url: url, fingerprint: Data(SHA256.hash(data: encrypted)), access: access)
+        let new = Session(vault: initial, key: key, url: url, fingerprint: Data(SHA256.hash(data: encrypted)), access: access)
         session = new; return summary(new)
     }
     public func open(_ url: URL) throws -> ProjectSummary {
@@ -92,12 +95,14 @@ public actor Workspace {
         }
     }
     public func lock() { session = nil }
-    private func current() throws -> Session {
+    func current() throws -> Session {
         guard let session else { throw BaelError.invalid("Abre o crea un proyecto para desbloquear su bóveda.") }; return session
     }
-    private func commit(_ vault: Vault, from old: Session) throws -> ProjectSummary {
+    func commit(_ vault: Vault, from old: Session, action: ProjectAction? = nil, count: Int = 0) throws -> ProjectSummary {
         try Task.checkCancellation()
-        let encrypted = try VaultCipher.seal(vault, key: old.key)
+        var payload=vault; payload.version=2
+        if let action {payload.governance.record(action,count:count)}
+        let encrypted = try VaultCipher.seal(payload, key: old.key)
         _ = try VaultCipher.open(encrypted, key: old.key)
         try Task.checkCancellation()
         if let fingerprint = old.fingerprint {
@@ -105,14 +110,14 @@ public actor Workspace {
             guard Data(SHA256.hash(data: currentBytes)) == fingerprint else { throw BaelError.invalid("La bóveda cambió fuera de esta sesión. Bloquéala y vuelve a abrirla antes de continuar.") }
         }
         try PrivateFiles.write(encrypted, to: old.url)
-        let updated = Session(vault: vault, key: old.key, url: old.url, fingerprint: Data(SHA256.hash(data: encrypted)), access: old.access)
+        let updated = Session(vault: payload, key: old.key, url: old.url, fingerprint: Data(SHA256.hash(data: encrypted)), access: old.access)
         session = updated; return summary(updated)
     }
     public func protectText(_ text: String, rules: [TextRule]) throws -> ProtectedResult {
         let old = try current(); var vault = old.vault
         let result = try TokenEngine.protect(text, rules: rules, vault: &vault)
         let inspection = try ProtectionInspector.text(result)
-        let updated = try commit(vault, from: old)
+        let updated = try commit(vault, from: old, action:.protectedData, count:inspection.tokenOccurrences)
         return ProtectedResult(text: result, sheet: nil, date1904: false, summary: updated, prepared:ProtectedExport(bytes:Data(result.utf8),inspection:inspection))
     }
     public func protectSheet(_ sheet: Sheet, rules: [ColumnRule], date1904: Bool) throws -> ProtectedResult {
@@ -120,14 +125,18 @@ public actor Workspace {
         let result = try TableEngine.protect(sheet, rules: rules, date1904: date1904, vault: &vault)
         let bytes = try XLSX.write(Workbook(sheets: [result], date1904: date1904)) // Freeze the exact inspected export before committing mappings.
         let inspection = try ProtectionInspector.sheet(original:sheet,rules:rules,output:result)
-        let updated = try commit(vault, from: old)
+        let updated = try commit(vault, from: old, action:.protectedData, count:inspection.tokenOccurrences)
         return ProtectedResult(text: nil, sheet: result, date1904: date1904, summary: updated, prepared:ProtectedExport(bytes:bytes,inspection:inspection))
     }
     public func restoreText(_ text: String, categories: Set<TokenCategory>) throws -> Restoration {
-        try TokenEngine.restore(text, categories: categories, vault: current().vault)
+        let old=try current(), result=try TokenEngine.restore(text,categories:categories,vault:old.vault)
+        if old.fingerprint != nil {_ = try commit(old.vault,from:old,action:.restoredData,count:result.restored)}
+        return result
     }
     public func restoreSheet(_ sheet: Sheet, categories: Set<TokenCategory>, date1904: Bool) throws -> TableRestoration {
-        try TableEngine.restore(sheet, categories: categories, date1904: date1904, vault: current().vault)
+        let old=try current(), result=try TableEngine.restore(sheet,categories:categories,date1904:date1904,vault:old.vault)
+        if old.fingerprint != nil {_ = try commit(old.vault,from:old,action:.restoredData,count:max(0,result.sheet.rows.count-1))}
+        return result
     }
     public func suggestions(in text: String) -> [TextRule] { TokenEngine.suggestions(in: text) }
     public func readWorkbook(_ url: URL) throws -> Workbook { try XLSX.read(url) }
@@ -135,9 +144,9 @@ public actor Workspace {
         let bytes = try PrivateFiles.read(url, maximum: restoring ? 4_000_000 : 2_000_000)
         guard let text = String(data: bytes, encoding: .utf8) else { throw BaelError.invalid("El texto debe estar codificado en UTF-8.") }; return text
     }
-    public func exportText(_ text: String, to url: URL) throws { try Task.checkCancellation(); try PrivateFiles.write(Data(text.utf8), to: url) }
+    public func exportText(_ text: String, to url: URL) throws { try Task.checkCancellation(); try PrivateFiles.write(Data(text.utf8), to: url); try registerArtifact(url,kind:.restoredFile) }
     public func exportSheet(_ sheet: Sheet, date1904: Bool, to url: URL) throws {
-        let data = try XLSX.write(Workbook(sheets: [sheet], date1904: date1904)); try Task.checkCancellation(); try PrivateFiles.write(data, to: url)
+        let data = try XLSX.write(Workbook(sheets: [sheet], date1904: date1904)); try Task.checkCancellation(); try PrivateFiles.write(data, to: url); try registerArtifact(url,kind:.restoredFile)
     }
     public func reportProfile(_ sheet: Sheet, to url: URL) throws {
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
@@ -159,11 +168,20 @@ public actor Workspace {
     }
     public func backup(to url: URL) throws -> String {
         let vault = try current().vault, key = VaultCipher.key(), data = try VaultCipher.seal(vault, key: key)
-        _ = try VaultCipher.open(data, key: key); try Task.checkCancellation(); try PrivateFiles.write(data, to: url)
+        _ = try VaultCipher.open(data, key: key); try Task.checkCancellation()
+        try PrivateFiles.create(data,to:url)
+        do { try registerArtifact(url,kind:.backup,action:.backupCreated) }
+        catch {
+            // Never lose the only displayed recovery key after an inventory failure.
+            if let reference=try? ManagedFiles.reference(url,kind:.backup), reference.sha256 == Data(SHA256.hash(data:data)) {try? ManagedFiles.remove(reference)}
+            throw error
+        }
         return VaultCipher.recoveryString(key)
     }
     public func recover(_ url: URL, recovery: String, to destination: URL? = nil) throws -> ProjectSummary {
         var vault = try VaultCipher.open(PrivateFiles.read(url, maximum: 48_000_000), key: VaultCipher.recoveryKey(recovery))
+        vault.governance.artifacts=[] // Recovered projects never own the original project’s files.
+        vault.governance.record(.recovered)
         vault.id = UUID(); vault.name += " · recuperado"
         return try storeNew(vault, at: destination)
     }

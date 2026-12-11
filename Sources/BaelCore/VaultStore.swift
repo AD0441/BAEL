@@ -69,6 +69,10 @@ public enum KeychainStore {
         return data
     }
     public static func delete(id: UUID) { SecItemDelete(query(id) as CFDictionary) }
+    public static func deleteChecked(id: UUID) throws {
+        let result=SecItemDelete(query(id) as CFDictionary)
+        guard result == errSecSuccess || result == errSecItemNotFound else {throw BaelError.invalid("No se pudo eliminar la clave del llavero. Revisa el resultado antes de dar el proyecto por eliminado.")}
+    }
 }
 
 public enum PrivateFiles {
@@ -93,7 +97,12 @@ public enum PrivateFiles {
         catch { try? handle.close(); try? FileManager.default.removeItem(at: url); throw error }
     }
     public static func write(_ data: Data, to url: URL) throws {
-        try data.write(to: url, options: [.atomic])
-        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+        let temporary=url.deletingLastPathComponent().appendingPathComponent(".bael-write-\(UUID().uuidString)")
+        defer {try? FileManager.default.removeItem(at:temporary)}
+        if let attributes=try? FileManager.default.attributesOfItem(atPath:url.path), attributes[.type] as? FileAttributeType != .typeRegular {
+            throw BaelError.invalid("El destino no es un archivo normal. Elige otro archivo.")
+        }
+        try create(data,to:temporary)
+        guard Darwin.rename(temporary.path,url.path) == 0 else {throw NSError(domain:NSPOSIXErrorDomain,code:Int(errno))}
     }
 }
