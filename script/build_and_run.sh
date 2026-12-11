@@ -4,6 +4,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT_DIR="$PWD"
 MODE="${1:---run}"
+BAEL_PACKAGE_VERSION="$(cat VERSION)"
+BAEL_PACKAGE_BUILD="$(cat BUILD_NUMBER)"
+BAEL_SIGNING_IDENTITY="${BAEL_SIGNING_IDENTITY:--}"
+[[ "$BAEL_PACKAGE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$BAEL_PACKAGE_BUILD" =~ ^[0-9]+$ ]] || { echo 'Versión inválida.' >&2; exit 2; }
 case "$MODE" in --run|--build-only|--verify|--debug|--logs|--telemetry) ;; *) echo 'Uso: script/build_and_run.sh [--build-only|--verify|--debug|--logs|--telemetry]' >&2; exit 2;; esac
 SDK_PATH="${BAEL_SDK:-/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk}"
 if [[ ! -d "$SDK_PATH" ]]; then SDK_PATH="$(xcrun --show-sdk-path)"; fi
@@ -15,12 +19,12 @@ swift build --scratch-path "$SCRATCH_PATH" --sdk "$SDK_PATH" --disable-sandbox -
 BIN_DIR="$(swift build --scratch-path "$SCRATCH_PATH" --sdk "$SDK_PATH" -c "$CONFIGURATION" --show-bin-path)"
 if [[ ! -f Resources/AppIcon.icns ]]; then ./script/make_brand.sh; fi
 STAGE_DIR="$(mktemp -d /private/tmp/bael-stage.XXXXXX)"
-trap 'rm -rf "$STAGE_DIR"' EXIT
+trap 'BAEL_STAGE_STATUS=$?; rm -rf "$STAGE_DIR"; exit "$BAEL_STAGE_STATUS"' EXIT
 BUNDLE="$STAGE_DIR/Bael.app"
 mkdir -p "$BUNDLE/Contents/MacOS" "$BUNDLE/Contents/Resources" dist
 cp "$BIN_DIR/Bael" "$BUNDLE/Contents/MacOS/Bael"
 cp -R "$BIN_DIR/BAEL_BaelCore.bundle" "$BUNDLE/Contents/Resources/"
-cp Resources/AppIcon.icns THIRD_PARTY_LICENSES.md "$BUNDLE/Contents/Resources/"
+cp Resources/AppIcon.icns THIRD_PARTY_LICENSES.md LICENSE "$BUNDLE/Contents/Resources/"
 if [[ -d "$BIN_DIR/ZIPFoundation_ZIPFoundation.bundle" ]]; then cp -R "$BIN_DIR/ZIPFoundation_ZIPFoundation.bundle" "$BUNDLE/Contents/Resources/"; fi
 cat > "$BUNDLE/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -49,15 +53,18 @@ cat > "$BUNDLE/Contents/Info.plist" <<'PLIST'
 </array>
 </dict></plist>
 PLIST
+/usr/bin/plutil -replace CFBundleShortVersionString -string "$BAEL_PACKAGE_VERSION" "$BUNDLE/Contents/Info.plist"
+/usr/bin/plutil -replace CFBundleVersion -string "$BAEL_PACKAGE_BUILD" "$BUNDLE/Contents/Info.plist"
 /usr/bin/xattr -cr "$BUNDLE"
-/usr/bin/codesign --force --sign - --options runtime --entitlements script/Bael.entitlements "$BUNDLE"
+SIGNING_FLAGS=(--options runtime)
+if [[ "$BAEL_SIGNING_IDENTITY" != "-" ]]; then SIGNING_FLAGS+=(--timestamp); fi
+/usr/bin/codesign --force --sign "$BAEL_SIGNING_IDENTITY" "${SIGNING_FLAGS[@]}" --entitlements script/Bael.entitlements "$BUNDLE"
 /usr/bin/codesign --verify --deep --strict "$BUNDLE"
-/usr/bin/ditto --norsrc --noextattr -c -k --keepParent "$BUNDLE" "$ROOT_DIR/dist/Bael-0.6.0.zip"
+/usr/bin/ditto --norsrc --noextattr -c -k --keepParent "$BUNDLE" "$ROOT_DIR/dist/Bael-${BAEL_PACKAGE_VERSION}.zip"
 if [[ -e "$ROOT_DIR/dist/Bael.app" && ! -L "$ROOT_DIR/dist/Bael.app" ]]; then echo 'dist/Bael.app existe como carpeta. No se sustituye.' >&2; exit 1; fi
 ln -sfn "$BUNDLE" "$ROOT_DIR/dist/Bael.app"
 trap - EXIT
-if [[ "$MODE" == --build-only ]]; then echo "Paquete local: $ROOT_DIR/dist/Bael-0.6.0.zip"; exit 0; fi
-/usr/bin/pkill -x Bael >/dev/null 2>&1 || true
+if [[ "$MODE" == --build-only ]]; then echo "Paquete local: $ROOT_DIR/dist/Bael-${BAEL_PACKAGE_VERSION}.zip"; exit 0; fi
 if [[ "$MODE" == --debug ]]; then /usr/bin/lldb -- "$BUNDLE/Contents/MacOS/Bael"; exit; fi
 if [[ "${BAEL_UI_FIXTURE:-0}" == 1 ]]; then /usr/bin/open -n "$BUNDLE" --args --ui-fixture; else /usr/bin/open -n "$BUNDLE"; fi
 case "$MODE" in
