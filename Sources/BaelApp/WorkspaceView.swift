@@ -9,10 +9,18 @@ struct WorkspaceView: View {
     var body: some View {
         NavigationSplitView {
             VStack(spacing: 0) {
-                List(Page.allCases, selection: Binding<Page?>(get: { model.page }, set: { if let page = $0 { model.page = page } })) { page in Label { Text(L10n.lookup(page.rawValue)) } icon: { Image(systemName: page.symbol).symbolRenderingMode(.monochrome).foregroundStyle(Brand.accent) }.tag(page).padding(.vertical, 3) }
+                HStack(spacing:10) {
+                    BaelMark().stroke(style:StrokeStyle(lineWidth:1.5,lineCap:.round,lineJoin:.round)).frame(width:28,height:28)
+                    Text("BAEL").font(.system(size:14,weight:.semibold)).tracking(1.2)
+                    Spacer()
+                }.foregroundStyle(Brand.accent).padding(.horizontal,20).padding(.vertical,18)
+                List(selection: Binding<Page?>(get: { model.page }, set: { if let page = $0 { model.page = page } })) {
+                    ForEach([Page.project,.protect,.restore,.reports]) { page in navigationRow(page) }
+                    Section {ForEach([Page.vault,.options]) {page in navigationRow(page)}}
+                }
                     .listStyle(.sidebar).disabled(model.busy)
-                Divider(); BrandFooter()
-            }.navigationSplitViewColumnWidth(min: 195, ideal: 225, max: 290)
+                Divider(); BrandFooter(compact:true)
+            }.navigationSplitViewColumnWidth(min: 190, ideal: 210, max: 260)
         } detail: {
             VStack(spacing: 0) {
                 Group {
@@ -29,17 +37,17 @@ struct WorkspaceView: View {
                 Divider()
                 HStack(spacing: 10) {
                     if model.busy { ProgressView().controlSize(.small); Button(L10n.text("Cancelar")) { model.cancel() }.controlSize(.small) }
-                    else { Image(systemName: model.unlocked ? "lock.open" : "lock").foregroundStyle(.secondary) }
+                    else { Image(systemName: model.error != nil ? StatusTone.critical.symbol : model.unlocked ? "lock.open" : "lock").foregroundStyle(model.error != nil ? StatusTone.critical.color : Brand.secondary) }
                     Text(L10n.text(model.status)).font(.caption).lineLimit(2)
                     Spacer()
-                    Text(L10n.text("Local · Sin conexión")).font(.caption).foregroundStyle(.secondary)
+                    Text(L10n.text("Local · Sin conexión")).font(.caption).foregroundStyle(Brand.secondary)
                 }.padding(.horizontal, 20).padding(.vertical, 10)
-            }.background(Color(nsColor: .windowBackgroundColor))
+            }.background(Brand.canvas)
         }
         .frame(minWidth: 940, minHeight: 640)
         .tint(Brand.accent)
         .environment(\.locale, Locale(identifier: language))
-        .id(language)
+        .id(language + "-" + appearance)
         .preferredColorScheme(appearance == "Claro" ? .light : appearance == "Oscuro" ? .dark : nil)
         .navigationTitle("Bael")
         .toolbar {
@@ -56,64 +64,75 @@ struct WorkspaceView: View {
         .sheet(isPresented: Binding(get: { model.backupKey != nil }, set: { if !$0 { model.backupKey = nil } })) { BackupKeyView(model: model) }
         .alert(L10n.text("No se pudo completar"), isPresented: Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil } })) { Button(L10n.text("Aceptar")) { model.error = nil } } message: { Text(L10n.text(model.error ?? "")) }
         .onChange(of: model.page) { _, page in
+            model.helpTopic = nil
             if page == .protect || page == .restore {
                 if page != model.processingMode { model.invalidate() }
                 model.processingMode = page
             }
         }
     }
+    private func navigationRow(_ page: Page) -> some View {
+        Label {Text(L10n.lookup(page.rawValue))} icon: {Image(systemName:page.symbol).symbolRenderingMode(.monochrome).foregroundStyle(Brand.accent)}
+            .tag(page).padding(.vertical,4)
+    }
 }
 private struct ProjectView: View {
     @Bindable var model: AppModel
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 26) {
-                BaelMark().stroke(style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round)).foregroundStyle(Brand.accent).frame(width: 82, height: 82)
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(L10n.text("Protege los datos.\nRecupera su contexto.")).font(.system(size: 32, weight: .semibold))
-                    Text(L10n.text("Prepara Excel y textos para analizarlos fuera de tu Mac. Las correspondencias permanecen en una bóveda cifrada local.")).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                }
-                HStack {
-                    Button(L10n.text("Crear proyecto…")) { model.showNewProject = true }.buttonStyle(.borderedProminent)
-                    Button(L10n.text("Abrir bóveda…")) { model.openProject() }
+            VStack(alignment:.leading,spacing:24) {
+                PageHeading(title:L10n.text("Protege los datos.\nRecupera su contexto."),subtitle:L10n.text("Prepara Excel y textos para analizarlos fuera de tu Mac. Las correspondencias permanecen en una bóveda cifrada local."))
+                HStack(spacing:10) {
+                    Button(L10n.text("Crear proyecto…"),systemImage:"folder.badge.plus") {model.showNewProject=true}.buttonStyle(.borderedProminent)
+                    Button(L10n.text("Abrir bóveda…"),systemImage:"folder") {model.openProject()}
+                }.controlSize(.large)
+                if let summary=model.summary {
+                    WorkPanel {
+                        HStack(spacing:14) {
+                            Image(systemName:"lock.open").foregroundStyle(Brand.accent)
+                            VStack(alignment:.leading,spacing:4) {Text(summary.name).font(.headline);Text(L10n.text("Bóveda abierta")).font(.caption).foregroundStyle(Brand.secondary)}
+                            Spacer()
+                            Button(L10n.text("Continuar")) {model.page = .protect}
+                        }
+                    }
                 }
                 if !model.locations.recent.isEmpty {
-                    Divider()
-                    Text(L10n.text("Proyectos recientes")).font(.headline)
-                    ForEach(model.locations.recent.prefix(5)) { record in
-                        HStack(alignment:.top) {
-                            Image(systemName:"lock.doc").foregroundStyle(Brand.accent)
-                            VStack(alignment:.leading,spacing:4) {
-                                Button(record.title) { model.openRecent(record) }.buttonStyle(.link)
-                                Text(record.opened,format:.dateTime.day().month().year()).font(.caption).foregroundStyle(.secondary)
+                    VStack(alignment:.leading,spacing:12) {
+                        Text(L10n.text("Proyectos recientes")).font(.headline)
+                        WorkPanel {
+                            VStack(spacing:0) {
+                                ForEach(Array(model.locations.recent.prefix(5).enumerated()),id:\.element.id) {index,record in
+                                    if index > 0 {Divider()}
+                                    HStack(spacing:12) {
+                                        Image(systemName:"lock.doc").foregroundStyle(Brand.accent)
+                                        Button(record.title) {model.openRecent(record)}.buttonStyle(.link)
+                                        Spacer()
+                                        Text(record.opened,format:.dateTime.day().month().year()).font(.caption).foregroundStyle(Brand.secondary)
+                                    }.padding(.vertical,10)
+                                }
                             }
-                            Spacer()
                         }
                     }
                 }
                 HStack {
-                    Button(L10n.text("Mostrar carpeta de bóvedas")) { model.revealVaultFolder() }.buttonStyle(.link)
-                    Button(L10n.text("Buscar proyectos anteriores…")) { model.browseStoredProjects() }.buttonStyle(.link)
-                }
+                    Button(L10n.text("Mostrar carpeta de bóvedas")) {model.revealVaultFolder()}.buttonStyle(.link)
+                    Spacer()
+                    Button(L10n.text("Buscar proyectos anteriores…")) {model.browseStoredProjects()}.buttonStyle(.link)
+                }.font(.caption)
                 Divider()
-                VStack(alignment: .leading, spacing: 18) {
-                    WorkflowLine(symbol: "slider.horizontal.3", title: L10n.text("Elige qué proteger"), detail: L10n.text("Conserva los datos útiles y sustituye o retira los identificadores."))
-                    WorkflowLine(symbol: "checkmark.shield", title: L10n.text("Revisa antes de compartir"), detail: L10n.text("Exporta una copia limpia; el archivo original permanece intacto."))
-                    WorkflowLine(symbol: "arrow.uturn.backward", title: L10n.text("Recupera en otro formato"), detail: L10n.text("Los tokens de una tabla también se restauran dentro de un informe de texto."))
-                }
-                if let summary = model.summary {
-                    Divider()
-                    HStack { Label(summary.name, systemImage: "lock.open").font(.headline); Spacer(); Button(L10n.text("Continuar")) { model.page = .protect } }
-                    Button(L10n.text("Cargar ejemplo ficticio")) { model.demo() }
-                }
-                Text(L10n.text("Simplicidad con impacto. Concéntrate en lo que vale la pena.")).font(.caption).foregroundStyle(.secondary)
-            }.padding(40).frame(maxWidth: 780, alignment: .leading).frame(maxWidth: .infinity, alignment: .center)
+                VStack(alignment:.leading,spacing:16) {
+                    WorkflowLine(symbol:"slider.horizontal.3",title:L10n.text("Elige qué proteger"),detail:L10n.text("Conserva los datos útiles y sustituye o retira los identificadores."))
+                    WorkflowLine(symbol:"checkmark.shield",title:L10n.text("Revisa antes de compartir"),detail:L10n.text("Exporta una copia limpia; el archivo original permanece intacto."))
+                    WorkflowLine(symbol:"arrow.uturn.backward",title:L10n.text("Recupera en otro formato"),detail:L10n.text("Los tokens de una tabla también se restauran dentro de un informe de texto."))
+                }.font(.callout)
+                if model.unlocked {Button(L10n.text("Cargar ejemplo ficticio")) {model.demo()}.buttonStyle(.link).font(.caption)}
+            }.padding(32).frame(maxWidth:850,alignment:.leading).frame(maxWidth:.infinity)
         }.disabled(model.busy)
     }
 }
 private struct WorkflowLine: View {
     let symbol: String, title: String, detail: String
-    var body: some View { HStack(alignment: .top, spacing: 14) { Image(systemName: symbol).foregroundStyle(Brand.accent).frame(width: 24); VStack(alignment: .leading, spacing: 4) { Text(title).font(.headline); Text(detail).foregroundStyle(.secondary) } } }
+    var body: some View { HStack(alignment: .top, spacing: 14) { Image(systemName: symbol).foregroundStyle(Brand.accent).frame(width: 24); VStack(alignment: .leading, spacing: 4) { Text(title).font(.headline); Text(detail).foregroundStyle(Brand.secondary) } } }
 }
 private struct LockedView: View {
     @Bindable var model: AppModel
@@ -124,110 +143,238 @@ private struct LockedView: View {
         actions: { Button(L10n.text("Desbloquear")) { model.unlock() }.buttonStyle(.borderedProminent); Button(L10n.text("Crear proyecto…")) { model.showNewProject = true } }
     }
 }
-private struct ProcessingView: View {
+struct ProcessingView: View {
+    @Bindable var model: AppModel
+    @State private var inputExpanded = true
+    private var restoring: Bool { model.page == .restore }
+    private var canProcess: Bool { model.kind == .text ? !model.input.isEmpty && (restoring || !model.rules.isEmpty) : model.sheet != nil }
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 18) {
+                PageHeading(title: restoring ? L10n.text("Restaurar datos") : L10n.text("Proteger datos"), subtitle: model.summary?.name ?? "")
+                VStack(alignment: .leading, spacing: 6) {
+                    Button(model.kind == .excel ? L10n.text("Abrir Excel…") : L10n.text("Abrir texto…"), systemImage: "doc.badge.plus") { model.importFile() }
+                    if let source = model.activeSource {
+                        Text(L10n.text("Fuente: \(source.lastPathComponent)"))
+                            .font(.caption).foregroundStyle(Brand.secondary).lineLimit(1).truncationMode(.middle).help(source.lastPathComponent)
+                    }
+                }.frame(maxWidth: 180, alignment: .leading)
+                Picker(L10n.text("Entrada"), selection: $model.kind) {
+                    ForEach(InputKind.allCases) { Text(L10n.lookup($0.rawValue)).tag($0) }
+                }.pickerStyle(.segmented).frame(width: 148)
+            }.padding(.horizontal, 22).padding(.vertical, 18)
+            Divider()
+            GeometryReader { geometry in
+                HStack(spacing: 0) {
+                    document(height: geometry.size.height)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    Divider()
+                    ProcessingInspector(model: model)
+                        .frame(width: max(260, geometry.size.width * 0.305))
+                        .background(Color(nsColor: .textBackgroundColor).opacity(0.65))
+                }
+            }.clipped()
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) { deliveryBar }
+        .disabled(model.busy)
+        .onChange(of: model.kind) { _, _ in model.invalidate() }
+        .onAppear { inputExpanded = !model.hasOutput }
+        .onChange(of: model.hasOutput) { _, value in inputExpanded = !value }
+    }
+    private func document(height: CGFloat) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                DisclosureGroup(isExpanded: $inputExpanded) {
+                    VStack(alignment: .leading, spacing: 12) {
+                        if let source = model.activeSource {
+                            Label(source.lastPathComponent, systemImage: "doc").font(.caption).foregroundStyle(Brand.secondary).textSelection(.enabled)
+                        }
+                        if model.kind == .text {
+                            HStack {
+                                Button(L10n.text("Pegar"), systemImage: "clipboard") { model.paste() }
+                                Spacer()
+                                if !restoring { Button(L10n.text("Ejemplo ficticio")) { model.demo() }.buttonStyle(.link) }
+                            }
+                            TextInputView(model: model, restoring: restoring)
+                        } else { ExcelInputView(model: model, height: model.hasOutput ? 160 : max(220, height - 185)) }
+                    }.padding(.top, 12)
+                } label: {
+                    HStack {
+                        Text(L10n.text("Entrada original")).font(.headline)
+                        Spacer()
+                        if model.hasOutput { Text(L10n.text("Editar")).font(.caption).foregroundStyle(Brand.secondary) }
+                    }
+                }
+                Divider()
+                if model.hasOutput {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Label(restoring ? L10n.text("Resultado restaurado") : L10n.text("Resultado protegido"), systemImage: "tablecells").font(.headline)
+                        HelpButton(topic: .tokens, selection: $model.helpTopic)
+                        Spacer(minLength: 4)
+                    }
+                    if !restoring {
+                        Button(L10n.text("Copiar instrucciones para la IA"), systemImage: "doc.on.clipboard") { model.copyInstructions() }.buttonStyle(.link).font(.caption)
+                    }
+                    if let sheet = model.outputSheet {
+                        SheetPreview(sheet: sheet).frame(height: max(220, height - (inputExpanded ? 390 : 145)))
+                    }
+                    if let text = model.outputText {
+                        ScrollView { Text(text).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding(14) }
+                            .frame(height: max(220, height - (inputExpanded ? 390 : 145)))
+                            .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 8))
+                    }
+                    if model.outputSheet != nil && !restoring {
+                        DisclosureGroup(L10n.text("Herramientas avanzadas")) {
+                            Button(L10n.text("Guardar perfil opcional para el generador docente…")) { model.exportReportProfile() }.disabled(!model.canDeliver).padding(.top, 6)
+                        }.font(.caption)
+                    }
+                } else if model.kind == .text && model.input.isEmpty {
+                    ContentUnavailableView(L10n.text("Añade el texto que quieres preparar"), systemImage: "doc.text", description: Text(L10n.text("Pega o abre un archivo. Después elige los fragmentos en el inspector de la derecha.")))
+                }
+            }.padding(20).frame(maxWidth: .infinity, minHeight: height, alignment: .topLeading)
+        }
+    }
+    private var deliveryBar: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if model.hasOutput {
+                HStack(spacing: 8) {
+                    Toggle(L10n.text("He revisado el resultado y las incidencias"), isOn: $model.reviewed).toggleStyle(.checkbox)
+                    HelpButton(topic: .review, selection: $model.helpTopic)
+                    Spacer(minLength: 0)
+                }
+            }
+            HStack(spacing: 10) {
+                if model.hasOutput {
+                    Label(restoring ? L10n.text("Contiene datos restaurados") : L10n.text("Bóveda guardada"), systemImage: restoring ? "exclamationmark.triangle.fill" : "checkmark.shield.fill")
+                        .font(.caption).foregroundStyle(restoring ? StatusTone.caution.color : StatusTone.success.color)
+                    Spacer()
+                    if model.outputText != nil { Button(L10n.text("Copiar")) { model.copyOutput() }.disabled(!model.canDeliver) }
+                    Button(L10n.text("Guardar resultado…"), systemImage: "square.and.arrow.down") { model.exportOutput() }.buttonStyle(.borderedProminent).disabled(!model.canDeliver)
+                } else {
+                    Text(L10n.text("Elige los tratamientos y prepara una vista previa.")).font(.caption).foregroundStyle(Brand.secondary)
+                    Spacer()
+                    Button(restoring ? L10n.text("Preparar restauración") : L10n.text("Revisar protección"), systemImage: restoring ? "arrow.uturn.backward" : "checkmark.shield") { model.process() }
+                        .buttonStyle(.borderedProminent).disabled(!canProcess)
+                }
+            }
+        }.padding(.horizontal, 22).padding(.vertical, 13).frame(maxWidth: .infinity).background(Color(nsColor: .windowBackgroundColor)).overlay(alignment: .top) { Divider() }
+    }
+}
+private struct ProcessingInspector: View {
     @Bindable var model: AppModel
     private var restoring: Bool { model.page == .restore }
     var body: some View {
         ScrollView {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(restoring ? L10n.text("Restaurar datos") : L10n.text("Proteger datos")).font(.system(size: 26, weight: .semibold))
-                    Text(model.summary?.name ?? "").foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 16) {
+                HStack {
+                    Text(restoring ? L10n.text("Categorías a restaurar") : L10n.text("Tratamientos")).font(.headline)
+                    Spacer()
+                    HelpButton(topic: restoring ? .restore : .treatments, selection: $model.helpTopic)
                 }
-                Spacer()
-                Picker(L10n.text("Entrada"), selection: $model.kind) { ForEach(InputKind.allCases) { Text(L10n.lookup($0.rawValue)).tag($0) } }.pickerStyle(.segmented).frame(width: 170)
-            }
-            HStack {
-                Button(model.kind == .excel ? L10n.text("Abrir Excel…") : L10n.text("Abrir texto…"), systemImage: "doc.badge.plus") { model.importFile() }
-                if model.kind == .text { Button(L10n.text("Pegar"), systemImage: "clipboard") { model.paste() } }
-                Spacer()
-                if !restoring && model.kind == .text { Button(L10n.text("Ejemplo ficticio")) { model.demo() } }
-            }
-            if restoring {
-                DisclosureGroup(L10n.text("Categorías a restaurar · \(model.categories.count) de \(TokenCategory.allCases.count)")) {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 130))], alignment: .leading) {
-                        ForEach(TokenCategory.allCases) { category in
-                            Toggle(L10n.lookup(category.title), isOn: Binding(get: { model.categories.contains(category) }, set: { value in
-                                if value { model.categories.insert(category) } else { model.categories.remove(category) }; model.invalidate()
-                            }))
-                        }
-                    }.padding(.vertical, 8)
+                if restoring {
+                    ForEach(TokenCategory.allCases) { category in
+                        Toggle(L10n.lookup(category.title), isOn: Binding(get: { model.categories.contains(category) }, set: { value in
+                            if value { model.categories.insert(category) } else { model.categories.remove(category) }; model.invalidate()
+                        }))
+                    }
+                } else if model.kind == .excel {
+                    if model.columns.isEmpty {
+                        Text(L10n.text("Abre un Excel para elegir qué conservar, sustituir o retirar.")).font(.callout).foregroundStyle(Brand.secondary)
+                    } else {
+                        ScrollView {
+                            LazyVStack(alignment: .leading, spacing: 14) {
+                                ForEach($model.columns) { $column in
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        Text(column.title).font(.callout.weight(.medium)).lineLimit(2).help(column.title)
+                                        Picker(L10n.text("Tratamiento de \(column.title)"), selection: Binding(get: { column.rule.treatment }, set: { column.rule.treatment = $0; model.invalidate() })) {
+                                            ForEach(Treatment.allCases) { Text(L10n.lookup($0.title)).tag($0) }
+                                        }.labelsHidden()
+                                        if column.rule.treatment != .keep {
+                                            Picker(L10n.text("Categoría de \(column.title)"), selection: Binding(get: { column.rule.category }, set: { column.rule.category = $0; model.invalidate() })) {
+                                                ForEach(TokenCategory.allCases) { Text(L10n.lookup($0.title)).tag($0) }
+                                            }.font(.caption)
+                                        }
+                                    }
+                                }
+                            }.padding(.trailing, 4)
+                        }.frame(maxHeight: model.hasOutput ? 255 : 420)
+                    }
+                } else { TextRulesView(model: model) }
+                Divider()
+                if !model.issues.isEmpty {
+                    StatusMessage(tone: .critical, text: L10n.text("\(model.issues.count) referencias sin restaurar · revisar"))
+                    DisclosureGroup(L10n.text("Ver referencias sin restaurar")) {
+                        ForEach(model.issues, id: \.self) { Text(L10n.lookup($0)).font(.caption).textSelection(.enabled) }
+                    }.font(.caption)
                 }
-            }
-            if model.kind == .text { TextInputView(model: model, restoring: restoring) }
-            else { ExcelInputView(model: model, restoring: restoring) }
-            HStack(alignment: .center) {
-                Text(restoring ? L10n.text("Los tokens alterados se conservarán como incidencias. Revisa el resultado antes de compartirlo.") : L10n.text("Revisa también los datos que conservas: el contexto puede permitir identificar a una persona."))
-                    .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 16)
-                Button(restoring ? L10n.text("Preparar restauración") : L10n.text("Revisar protección")) { model.process() }
-                    .buttonStyle(.borderedProminent).disabled(model.busy || (model.kind == .text ? model.input.isEmpty || (!restoring && model.rules.isEmpty) : model.sheet == nil))
-            }
-            if model.hasOutput { OutputView(model: model) }
-        }
-        .padding(24)
-        }
-        .disabled(model.busy)
-        .onChange(of: model.kind) { _, _ in model.invalidate() }
+                if !restoring, let prepared = model.protectedExport {
+                    ProtectionInspectionView(inspection: prepared.inspection, receipt: model.treatmentReceipt, onSave: model.exportTreatmentReceipt, helpTopic: $model.helpTopic)
+                } else {
+                    HStack {
+                        Text(L10n.text("Antes de compartir")).font(.headline)
+                        Spacer()
+                        HelpButton(topic: .inspection, selection: $model.helpTopic)
+                    }
+                    StatusMessage(tone: .caution, text: restoring ? L10n.text("Los datos restaurados son sensibles. Revisa el resultado antes de compartirlo.") : L10n.text("Revisa también los datos que conservas: el contexto puede permitir identificar a una persona."))
+                }
+            }.padding(18).frame(maxWidth: .infinity, alignment: .topLeading)
+        }.controlSize(.small)
     }
 }
 private struct TextInputView: View {
     @Bindable var model: AppModel
+    @FocusState private var inputFocused: Bool
     let restoring: Bool
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(restoring ? L10n.text("Texto con tokens") : L10n.text("Texto original")).font(.headline)
-            TextEditor(text: $model.input).font(.body).scrollContentBackground(.visible)
-                .frame(height: model.hasOutput ? 150 : 210).border(Color(nsColor: .separatorColor)).accessibilityLabel(L10n.text("Texto de entrada"))
-                .onChange(of: model.input) { _, _ in model.invalidate() }
-            if !restoring {
-                HStack {
-                    TextField(L10n.text("Dato o fragmento exacto a proteger"), text: $model.newValue).textFieldStyle(.roundedBorder).onSubmit { model.addRule() }
-                    Picker(L10n.text("Tipo"), selection: $model.newCategory) { ForEach(TokenCategory.allCases) { Text(L10n.lookup($0.title)).tag($0) } }.labelsHidden().frame(width: 125)
-                    Button(L10n.text("Añadir")) { model.addRule() }.disabled(model.newValue.isEmpty)
-                    Button(L10n.text("Detectar")) { model.detect() }.help(L10n.text("Sugerir correos, RUT y móviles chilenos. Los nombres requieren selección manual."))
-                }
-                if !model.rules.isEmpty {
-                    ScrollView {
-                        LazyVStack(alignment: .leading, spacing: 6) {
-                            ForEach(model.rules) { rule in
-                                HStack { Text(rule.value).lineLimit(1); Spacer(); Text(L10n.lookup(rule.category.title)).font(.caption).foregroundStyle(.secondary)
-                                    Button(L10n.text("Quitar"), systemImage: "xmark.circle") { model.rules.removeAll { $0.id == rule.id }; model.invalidate() }.labelStyle(.iconOnly).buttonStyle(.plain).help(L10n.text("Quitar regla"))
-                                }.padding(.vertical, 3)
-                            }
-                        }
-                    }.frame(maxHeight: 104)
-                    Text(L10n.text("\(model.rules.count) reglas · coincidencia exacta, sensible a mayúsculas. Revisa variantes y otras menciones.")).font(.caption).foregroundStyle(.secondary)
-                }
+            Text(restoring ? L10n.text("Texto con tokens") : L10n.text("Texto original")).font(.callout.weight(.medium))
+            TextEditor(text: $model.input).font(.body).scrollContentBackground(.visible).focused($inputFocused)
+                .frame(height: 180).clipShape(RoundedRectangle(cornerRadius: 8))
+                .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(inputFocused ? Brand.accent : Color(nsColor: .separatorColor).opacity(0.6), lineWidth: inputFocused ? 1.5 : 0.5) }
+                .accessibilityLabel(L10n.text("Texto de entrada")).onChange(of: model.input) { _, _ in model.invalidate() }
+        }
+    }
+}
+private struct TextRulesView: View {
+    @Bindable var model: AppModel
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            TextField(L10n.text("Dato o fragmento exacto a proteger"), text: $model.newValue).textFieldStyle(.roundedBorder).onSubmit { model.addRule() }
+            HStack {
+                Picker(L10n.text("Tipo"), selection: $model.newCategory) { ForEach(TokenCategory.allCases) { Text(L10n.lookup($0.title)).tag($0) } }.labelsHidden()
+                Button(L10n.text("Añadir")) { model.addRule() }.disabled(model.newValue.isEmpty)
             }
+            Button(L10n.text("Detectar"), systemImage: "sparkle.magnifyingglass") { model.detect() }
+            Text(L10n.text("Los nombres requieren selección manual.")).font(.caption).foregroundStyle(Brand.secondary)
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 10) {
+                    ForEach(model.rules) { rule in
+                        HStack(alignment: .top) {
+                            VStack(alignment: .leading, spacing: 3) { Text(rule.value).lineLimit(2); Text(L10n.lookup(rule.category.title)).font(.caption).foregroundStyle(Brand.secondary) }
+                            Spacer()
+                            Button(L10n.text("Quitar"), systemImage: "xmark.circle") { model.rules.removeAll { $0.id == rule.id }; model.invalidate() }.labelStyle(.iconOnly).buttonStyle(.borderless).help(L10n.text("Quitar regla"))
+                        }
+                    }
+                }
+            }.frame(maxHeight: 170)
+            if !model.rules.isEmpty { Text(L10n.text("\(model.rules.count) reglas · coincidencia exacta, sensible a mayúsculas. Revisa variantes y otras menciones.")).font(.caption).foregroundStyle(Brand.secondary) }
         }
     }
 }
 private struct ExcelInputView: View {
     @Bindable var model: AppModel
-    let restoring: Bool
+    let height: CGFloat
     var body: some View {
         if let workbook = model.workbook, let sheet = model.sheet {
             VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Picker(L10n.text("Hoja"), selection: $model.selectedSheet) { ForEach(workbook.sheets) { Text($0.name).tag($0.id) } }.frame(maxWidth: 380)
-                        .onChange(of: model.selectedSheet) { _, _ in model.configureColumns() }
-                    Spacer()
-                    Text(L10n.text("\(max(0,sheet.rows.count-1)) registros · \(sheet.width) columnas")).font(.caption).foregroundStyle(.secondary)
-                }
-                if !restoring {
-                    List($model.columns) { $column in
-                        HStack { Text(column.title).frame(maxWidth: .infinity, alignment: .leading).lineLimit(1)
-                            Picker(L10n.text("Tratamiento de \(column.title)"), selection: $column.rule.treatment) { ForEach(Treatment.allCases) { Text(L10n.lookup($0.title)).tag($0) } }.labelsHidden().frame(width: 180)
-                            Picker(L10n.text("Categoría de \(column.title)"), selection: $column.rule.category) { ForEach(TokenCategory.allCases) { Text(L10n.lookup($0.title)).tag($0) } }.labelsHidden().frame(width: 125).disabled(column.rule.treatment == .keep)
-                        }.padding(.vertical, 3)
-                    }.frame(minHeight: 110, maxHeight: 180).onChange(of: model.columns.map(\.rule)) { _, _ in model.invalidate() }
-                }
-                SheetPreview(sheet: sheet).frame(height: 160)
-                Text(L10n.text("Vista previa: hasta 20 filas y 8 columnas. La primera fila se usa como encabezado. Fechas: seriales Excel conservados con su sistema original.")).font(.caption).foregroundStyle(.secondary)
+                Picker(L10n.text("Hoja"), selection: Binding(get: { model.selectedSheet }, set: { model.selectedSheet = $0; model.configureColumns() })) {
+                    ForEach(workbook.sheets) { Text($0.name).tag($0.id) }
+                }.frame(maxWidth: 340)
+                Text(L10n.text("\(max(0, sheet.rows.count-1)) registros · \(sheet.width) columnas")).font(.caption).foregroundStyle(Brand.secondary)
+                SheetPreview(sheet: sheet).frame(height: height)
+                Text(L10n.text("Vista previa: hasta 20 filas y 8 columnas. La primera fila se usa como encabezado. Fechas: seriales Excel conservados con su sistema original.")).font(.caption).foregroundStyle(Brand.secondary)
                 DisclosureGroup(L10n.text("Alcance de la exportación")) {
-                    VStack(alignment: .leading, spacing: 6) { ForEach(workbook.notices, id: \.self) { Text(L10n.lookup($0)) }; Text(L10n.text("Solo se exporta la hoja seleccionada. Fórmulas, errores y formatos de fecha personalizados se rechazan.")) }.font(.caption).foregroundStyle(.secondary).padding(.top, 5)
+                    VStack(alignment: .leading, spacing: 6) { ForEach(workbook.notices, id: \.self) { Text(L10n.lookup($0)) }; Text(L10n.text("Solo se exporta la hoja seleccionada. Fórmulas, errores y formatos de fecha personalizados se rechazan.")) }.font(.caption).foregroundStyle(Brand.secondary).padding(.top, 5)
                 }
             }
         } else {
@@ -235,96 +382,63 @@ private struct ExcelInputView: View {
         }
     }
 }
-// Preview IDs represent fixed coordinates in an immutable sheet snapshot. New results get a new sheet ID.
+// Coordinates identify cells in the immutable sheet snapshot; long values remain selectable and available in help.
 struct SheetPreview: View {
-    private struct PreviewCell: Identifiable { let id: String; let text: String }
-    private struct PreviewRow: Identifiable { let id: String; let header: Bool; let cells: [PreviewCell] }
     let sheet: Sheet
-    private var rows: [PreviewRow] {
-        sheet.rows.prefix(21).enumerated().map { r, row in
-            PreviewRow(id: "\(sheet.id):\(r)", header: r == 0, cells: row.prefix(8).enumerated().map { c, cell in PreviewCell(id: "\(sheet.id):\(r):\(c)", text: cell.display) })
-        }
-    }
     var body: some View {
         ScrollView([.horizontal, .vertical]) {
-            Grid(alignment: .leading, horizontalSpacing: 0, verticalSpacing: 0) {
-                ForEach(rows) { row in
-                    GridRow {
-                        ForEach(row.cells) { cell in
-                            Text(cell.text.isEmpty ? "—" : cell.text).font(row.header ? .system(size: 12, weight: .semibold) : .system(size: 12))
-                                .lineLimit(2).frame(width: 160, alignment: .leading).padding(8)
-                                .background(row.header ? Color(nsColor: .controlBackgroundColor) : Color(nsColor: .textBackgroundColor))
-                                .overlay(alignment: .bottom) { Divider() }
+            VStack(spacing: 0) {
+                ForEach(Array(sheet.rows.prefix(21).enumerated()), id: \.offset) { index, row in
+                    HStack(spacing: 0) {
+                        ForEach(0..<min(8, sheet.width), id: \.self) { column in
+                            let value = column < row.count ? row[column].display : ""
+                            Text(value.isEmpty ? "—" : value)
+                                .font(.system(size: 12, weight: index == 0 ? .semibold : .regular)).lineLimit(2).help(value).textSelection(.enabled)
+                                .frame(width: 150, height: index == 0 ? 34 : 46, alignment: .leading).padding(.horizontal, 10)
                         }
-                    }
+                    }.background(index == 0 ? Color(nsColor: .controlBackgroundColor) : index.isMultiple(of: 2) ? Brand.canvas : Color(nsColor: .textBackgroundColor))
+                        .overlay(alignment: .bottom) { Divider().opacity(0.6) }
                 }
             }
-        }.border(Color(nsColor: .separatorColor))
-    }
-}
-private struct OutputView: View {
-    @Bindable var model: AppModel
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Divider()
-            HStack { Label(L10n.text("Vista previa del resultado"), systemImage: "doc.text.magnifyingglass").font(.headline); Spacer(); Text(model.page == .restore ? L10n.text("Contiene datos restaurados") : L10n.text("Bóveda guardada")).font(.caption).foregroundStyle(.secondary) }
-            if model.page == .protect { Button(L10n.text("Copiar instrucciones para la IA")) { model.copyInstructions() }.buttonStyle(.link).font(.caption) }
-            if let text = model.outputText {
-                ScrollView { Text(text).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding(10) }.frame(minHeight: 70, maxHeight: 130).background(Color(nsColor: .textBackgroundColor)).border(Color(nsColor: .separatorColor))
-            }
-            if let sheet = model.outputSheet { SheetPreview(sheet: sheet).frame(height: 120) }
-            if model.page == .protect, let prepared = model.protectedExport {
-                ProtectionInspectionView(inspection:prepared.inspection,receipt:model.treatmentReceipt,onSave:model.exportTreatmentReceipt)
-            }
-            if model.outputSheet != nil && model.page == .protect {
-                Button(L10n.text("Guardar perfil opcional para el generador docente…")) { model.exportReportProfile() }.disabled(!model.canDeliver)
-            }
-            if !model.issues.isEmpty {
-                DisclosureGroup(L10n.text("\(model.issues.count) referencias sin restaurar · revisar")) {
-                    ScrollView { VStack(alignment: .leading) { ForEach(model.issues, id: \.self) { Text(L10n.lookup($0)).font(.caption).textSelection(.enabled) } } }.frame(maxHeight: 80)
-                }.foregroundStyle(.orange)
-            }
-            HStack {
-                Toggle(L10n.text("He revisado el resultado y las incidencias"), isOn: $model.reviewed).toggleStyle(.checkbox)
-                Spacer()
-                if model.outputText != nil { Button(L10n.text("Copiar")) { model.copyOutput() }.disabled(!model.canDeliver) }
-                Button(L10n.text("Guardar resultado…")) { model.exportOutput() }.disabled(!model.canDeliver)
-            }
-        }
+        }.background(Color(nsColor: .textBackgroundColor))
+            .clipShape(RoundedRectangle(cornerRadius: 8)).overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(Color(nsColor: .separatorColor).opacity(0.5), lineWidth: 0.5) }
     }
 }
 private struct VaultView: View {
     @Bindable var model: AppModel
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                Text(L10n.text("Tu bóveda local")).font(.system(size: 26, weight: .semibold))
-                Text(L10n.text("Las correspondencias están cifradas en este Mac. El archivo que compartes contiene los tokens; la bóveda conserva los datos para recuperarlos.")).foregroundStyle(.secondary)
-                if let summary = model.summary {
-                    LabeledContent(L10n.text("Proyecto"), value: summary.name)
-                    LabeledContent(L10n.text("Estado"), value: L10n.text("Desbloqueada"))
-                    LabeledContent(L10n.text("Correspondencias"), value: "\(summary.mappings)")
-                    LabeledContent(L10n.text("Registros"), value: "\(summary.records)")
-                    Divider()
-                    HStack { Button(L10n.text("Crear respaldo cifrado…")) { model.backup() }.buttonStyle(.borderedProminent); Button(L10n.text("Bloquear bóveda")) { model.lock() } }
-                    Text(L10n.text("El respaldo usa una clave de recuperación independiente. Guárdala por separado: la clave del llavero de este Mac no se incluye.")).font(.caption).foregroundStyle(.secondary)
-                    LabeledContent(L10n.text("Archivo de bóveda"),value:summary.url.lastPathComponent)
-                    Text(summary.url.deletingLastPathComponent().path).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
-                    HStack {
-                        Button(L10n.text("Mostrar en Finder")) { model.revealVault() }
-                        Button(L10n.text("Cambiar nombre o ubicación…")) { model.relocateVault() }
+            VStack(alignment:.leading,spacing:22) {
+                PageHeading(title:L10n.text("Tu bóveda local"),subtitle:L10n.text("Las correspondencias están cifradas en este Mac. El archivo que compartes contiene los tokens; la bóveda conserva los datos para recuperarlos."))
+                WorkPanel {
+                    VStack(alignment:.leading,spacing:16) {
+                        if let summary=model.summary {
+                            HStack { Label(summary.name,systemImage:"lock.open").font(.headline); Spacer(); HelpButton(topic: .vault, selection: $model.helpTopic) }
+                            HStack {LabeledContent(L10n.text("Correspondencias"),value:"\(summary.mappings)");Spacer(minLength:30);LabeledContent(L10n.text("Registros"),value:"\(summary.records)")}.font(.callout)
+                            Divider()
+                            HStack {
+                                Button(L10n.text("Crear respaldo cifrado…"),systemImage:"externaldrive.badge.plus") {model.backup()}.buttonStyle(.borderedProminent)
+                                Button(L10n.text("Bloquear bóveda")) {model.lock()}
+                            }
+                            HStack(alignment: .top) { StatusMessage(tone: .caution, text: L10n.text("El respaldo usa una clave de recuperación independiente. Guárdala por separado: la clave del llavero de este Mac no se incluye.")); HelpButton(topic: .recovery, selection: $model.helpTopic) }
+                            DisclosureGroup(L10n.text("Archivo de bóveda")) {
+                                VStack(alignment:.leading,spacing:10) {
+                                    Text(summary.url.path).font(.caption).foregroundStyle(Brand.secondary).textSelection(.enabled)
+                                    HStack {Button(L10n.text("Mostrar en Finder")) {model.revealVault()};Button(L10n.text("Cambiar nombre o ubicación…")) {model.relocateVault()}}
+                                }.padding(.top,8)
+                            }
+                        } else {
+                            Label(L10n.text("Bóveda bloqueada"),systemImage:"lock.fill").font(.headline)
+                            HStack {Button(L10n.text("Desbloquear")) {model.unlock()}.buttonStyle(.borderedProminent);Button(L10n.text("Abrir otra bóveda…")) {model.openProject()}}
+                        }
                     }
-                    Text(L10n.text("La clave se guarda automáticamente en el Llavero de este Mac. La clave de recuperación solo se necesita al importar un respaldo cifrado.")).font(.caption).foregroundStyle(.secondary)
-                } else {
-                    Label(L10n.text("Bóveda bloqueada"), systemImage: "lock.fill").font(.headline)
-                    HStack { Button(L10n.text("Desbloquear")) { model.unlock() }.buttonStyle(.borderedProminent); Button(L10n.text("Abrir otra bóveda…")) { model.openProject() } }
                 }
-                Divider()
-                Button(L10n.text("Recuperar desde un respaldo…")) { model.showRecovery = true }
-                Text(L10n.text("El proyecto recuperado se guarda como una nueva bóveda local, con sus tokens originales. No elimina ni sustituye otras bóvedas.")).font(.caption).foregroundStyle(.secondary)
-                Divider()
-                Text(L10n.text("La seudonimización es reversible. Los datos conservados y su contexto todavía pueden permitir identificar a una persona.")).foregroundStyle(.secondary)
-            }.padding(32).frame(maxWidth: 760, alignment: .leading).frame(maxWidth: .infinity)
+                VStack(alignment:.leading,spacing:10) {
+                    Button(L10n.text("Recuperar desde un respaldo…")) {model.showRecovery=true}
+                    Text(L10n.text("El proyecto recuperado se guarda como una nueva bóveda local, con sus tokens originales. No elimina ni sustituye otras bóvedas.")).font(.caption).foregroundStyle(Brand.secondary)
+                }
+                Text(L10n.text("La seudonimización es reversible. Los datos conservados y su contexto todavía pueden permitir identificar a una persona.")).font(.caption).foregroundStyle(Brand.secondary)
+            }.padding(28).frame(maxWidth:850).frame(maxWidth:.infinity)
         }.disabled(model.busy)
     }
 }
@@ -333,8 +447,8 @@ private struct NewProjectView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             Text(L10n.text("Crear proyecto")).font(.title2).bold()
-            Text(L10n.text("Elige el nombre del proyecto. Después podrás elegir la carpeta y el nombre de su archivo .bael. La clave se guarda automáticamente en el Llavero.")).foregroundStyle(.secondary)
-            Text(L10n.text("El nombre del archivo será visible en Finder. El contenido de la bóveda seguirá cifrado.")).font(.caption).foregroundStyle(.secondary)
+            Text(L10n.text("Elige el nombre del proyecto. Después podrás elegir la carpeta y el nombre de su archivo .bael. La clave se guarda automáticamente en el Llavero.")).foregroundStyle(Brand.secondary)
+            Text(L10n.text("El nombre del archivo será visible en Finder. El contenido de la bóveda seguirá cifrado.")).font(.caption).foregroundStyle(Brand.secondary)
             TextField(L10n.text("Nombre del proyecto"), text: $model.projectName).textFieldStyle(.roundedBorder).onSubmit { if !model.projectName.isEmpty { model.create() } }
             HStack { Spacer(); Button(L10n.text("Cancelar")) { model.showNewProject = false }.keyboardShortcut(.cancelAction); Button(L10n.text("Elegir ubicación…")) { model.create() }.keyboardShortcut(.defaultAction).disabled(model.projectName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) }
         }.padding(28).frame(width: 450).background(Color(nsColor:.windowBackgroundColor)).disabled(model.busy)
@@ -345,7 +459,7 @@ private struct RecoveryView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             Text(L10n.text("Recuperar una bóveda")).font(.title2).bold()
-            Text(L10n.text("Introduce la clave de 64 caracteres que guardaste con tu respaldo. Después elige el archivo .baelbackup.")).foregroundStyle(.secondary)
+            Text(L10n.text("Introduce la clave de 64 caracteres que guardaste con tu respaldo. Después elige el archivo .baelbackup.")).foregroundStyle(Brand.secondary)
             SecureField(L10n.text("Clave de recuperación"), text: $model.recoveryKey).textFieldStyle(.roundedBorder)
             HStack { Spacer(); Button(L10n.text("Cancelar")) { model.recoveryKey = ""; model.showRecovery = false }.keyboardShortcut(.cancelAction); Button(L10n.text("Elegir respaldo…")) { model.recover() }.disabled(model.recoveryKey.count != 64) }
         }.padding(28).frame(width: 480).disabled(model.busy)
@@ -370,7 +484,7 @@ struct StoredProjectsView: View {
     var body: some View {
         VStack(alignment:.leading,spacing:16) {
             Text(L10n.text("Proyectos anteriores")).font(.title2).bold()
-            Text(L10n.text("Elige una bóveda para abrirla. Desde Bóveda puedes cambiar su nombre o ubicación sin perder sus correspondencias.")).foregroundStyle(.secondary)
+            Text(L10n.text("Elige una bóveda para abrirla. Desde Bóveda puedes cambiar su nombre o ubicación sin perder sus correspondencias.")).foregroundStyle(Brand.secondary)
             if model.storedProjects.isEmpty {
                 Text(L10n.text("No se encontraron bóvedas en la carpeta privada anterior. Usa Abrir bóveda para buscar en otra ubicación.")).padding(.vertical)
             } else {
@@ -378,7 +492,7 @@ struct StoredProjectsView: View {
                     HStack {
                         VStack(alignment:.leading,spacing:4) {
                             Text(project.name).font(.headline)
-                            Text(project.url.lastPathComponent).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                            Text(project.url.lastPathComponent).font(.caption).foregroundStyle(Brand.secondary).lineLimit(1)
                         }
                         Spacer()
                         Button(L10n.text("Abrir")) { model.showStoredProjects = false; model.openProject(at:project.url) }

@@ -19,6 +19,8 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
 
 @Observable final class AppModel {
     var page: Page = .project
+    var optionsSection: OptionsSection = .general
+    var helpTopic: HelpTopic?
     var kind: InputKind = .text
     var summary: ProjectSummary?
     var input = ""
@@ -97,7 +99,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     private func cancelledSession() async {
         authorization.cancel()
         await service.lock()
-        summary=nil;clearSensitive();page = .vault
+        summary=nil;helpTopic=nil;clearSensitive();page = .vault
         status=lockStatus ?? "Operación cancelada. Bóveda bloqueada; los archivos ya guardados permanecen en su destino."
     }
     func cancel() {authorization.cancel();task?.cancel()}
@@ -196,7 +198,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     }
     func lock(message: LocalizedMessage = "Bóveda bloqueada.") {
         authorization.cancel();task?.cancel();lockStatus=message
-        summary=nil;clearSensitive();page = .vault;status=message
+        summary=nil;helpTopic=nil;clearSensitive();page = .vault;status=message
         let previous=pendingLock
         pendingLock=Task {if let previous {await previous.value};await service.lock()}
     }
