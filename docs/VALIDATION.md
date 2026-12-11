@@ -1,4 +1,34 @@
-# Evidencia de Bael 0.1.0
+# Evidencia vigente · candidata Bael 0.7.0
+
+Fecha del cliente: 2026-12-11, America/Santiago. Versión 0.7.0/build 8. La aceptación nativa y la entrega final siguen pendientes; los apartados de versiones anteriores son históricos.
+
+## Pruebas del cierre
+
+94 pruebas/25 suites pasan en Debug (6,198 s de ejecución) y Release (3,200 s), excluida compilación. Ambas ejecuciones habilitaron `BAEL_E2E_PYTHON` y `BAEL_E2E_GENERATOR`: el generador docente separado se ejecutó con datos sintéticos y pasó. El caso general de clientes no necesita ese generador, RUT, NRC, periodo ni manifiesto: escribe/reabre XLSX protegido, reabre el cifrado y verifica Word/PDF restaurados y bytes originales intactos.
+
+La ampliación comprueba migración real de payload 1 con copia visible de compatibilidad, payload 2, recuperación con identidad nueva y procedencia de manifiestos, límites de gestión, búsquedas exactas/compartidas, rectificación/conflictos/bloqueo/supresión, extractos limitados, referencias retiradas sin borrar, sustitución de archivos/enlaces, eliminación parcial y autorización denegada/cancelada/no disponible o tardía. El respaldo verificado conserva su clave recuperable incluso si falla el registro del inventario.
+
+Los catálogos validan 659 mensajes por idioma y placeholders equivalentes. Estas pruebas no equivalen a una auditoría externa ni prueban permisos obtenidos mediante un panel nativo.
+
+## Interfaz y permisos pendientes
+
+`CGSessionCopyCurrentDictionary` confirmó `CGSSessionScreenIsLocked = 1`. El escritorio bloqueado impide comprobar correctamente las ventanas, el teclado y los paneles; los fotogramas en blanco y los borradores desactualizados se retiraron. No se da por aprobado el diseño nuevo por revisar solo su código. [Aceptación pendiente](evidence/closure-0.7/native/README.md).
+
+Tras desbloquear: capturas actuales ES/EN, claro/oscuro, normal/mínimo, ayudas y ambas advertencias; recorrido por teclado/foco y revisión VoiceOver; revisión visual fresca; exportación con permiso de archivo único mediante NSSavePanel; apertura/guardado/migración y eliminación sintética con el bundle dentro de App Sandbox. La copia de compatibilidad al lado de una bóveda antigua y el staging atómico requieren verificar el alcance real concedido por macOS. No se instala ni etiqueta la candidata como cerrada antes de resolver este punto.
+
+## Rendimiento y dependencias
+
+M1 con 8 GB, macOS 27.3, Swift 6.4.2 y SDK 26.5 CLT. Corpus CLI Release de 10.000 filas: `correct=true`, protección 75,1 ms, restauración 113,3 ms, XLSX ida/vuelta 403,8 ms, total interno 869,2 ms; proceso 1,69 s y máximo RSS 126.205.952 bytes (120,4 MiB). Medición de una ejecución del motor 0.7, no latencia de GUI, mejora causal aislada, batería o perfil Instruments. Cambios posteriores de textos y respaldo no justificaron repetir ese benchmark.
+
+ZIPFoundation se fija en 0.9.21 y su commit del lockfile; incluye las correcciones de memoria/archivos malformados descritas en su versión oficial. Licencia MIT exacta incluida con AGPL-3.0. [Revisión de dependencia](DEPENDENCIES.md). No se afirma ausencia universal de vulnerabilidades.
+
+## Entrega
+
+Paquete Release 0.7.0/build 8, 1.455.689 bytes, SHA-256 `1f23e3b6a806dc34b211109090ef119b419d023206d00c264e16647e7964575a`. ZIP reextraído y firma estricta verificada; sandbox y bookmarks sin capacidad de red, ambos catálogos y licencias presentes, arnés Debug excluido y bibliotecas dinámicas del sistema. [Registro del paquete](evidence/closure-0.7/package.json). Tres pruebas del perfil opcional y tres del instalador pasan. [Evidencia](evidence/closure-0.7). Firma local ad hoc, sin Developer ID ni notarización; no se declara una publicación comercial. La copia de Aplicaciones sigue siendo 0.6.0/build 7 hasta la aceptación nativa. El CI de la base `9b6cddf` pasó; el de la candidata se registra después de subir la rama.
+
+---
+
+## Evidencia histórica · Bael 0.1.0 a 0.6.0
 
 Fecha del cliente: 2026-12-04, America/Santiago. Versión 0.1.0, build 1, preliminar local.
 

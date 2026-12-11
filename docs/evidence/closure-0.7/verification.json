@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-11",
+  "version": "0.7.0",
+  "build": 8,
+  "data": "synthetic only",
+  "generalPurpose": true,
+  "swift": {
+    "debug": {
+      "tests": 94,
+      "suites": 25,
+      "seconds": 6.198
+    },
+    "release": {
+      "tests": 94,
+      "suites": 25,
+      "seconds": 3.2
+    }
+  },
+  "optionalTeacherGeneratorE2E": "enabled and passed in both configurations",
+  "genericCustomerXLSXToWordAndPDF": "passed in both configurations; no academic identifiers or manifest",
+  "pythonProfileTests": 3,
+  "installerTests": 3,
+  "localizedMessagesPerLanguage": 659,
+  "nativeAcceptance": "pending: locked desktop; no final captures or interactive file-grant proof",
+  "installation": "unchanged 0.6.0/build7",
+  "commercialDistribution": "deferred by user",
+  "sourceCommit": "90e0aa3100e03f2dd2ddab4a121d3b288ed45a6d"
+}

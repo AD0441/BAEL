@@ -8,6 +8,8 @@ Tareas y comprobaciones: [todo.md](todo.md).
 
 ## Objetivo acordado
 
+Aclaración del usuario, 2026-12-11: Bael es de uso general. Docencia es un ejemplo/integración opcional; el flujo principal y los controles de gestión no dependen de un esquema académico.
+
 Cerrar el desarrollo de Bael como herramienta local de seudonimización reversible, preparada para una futura distribución a instituciones. Implementar controles que la herramienta sí puede ejecutar y explicar las decisiones que corresponden al responsable de los datos. El cierre técnico no declara cumplimiento jurídico de todos los usos ni certificación independiente.
 
 El usuario ha pedido dejar para después la cuenta Apple Developer, firma Developer ID, notarización y publicación/venta. Esas dependencias no impiden preparar y verificar la versión local. Deben seguir visibles como pendientes comerciales; no describir un paquete ad hoc como distribución institucional notarizada.
@@ -33,7 +35,7 @@ Antes de compartir, junto a la revisión existente:
 
 Al terminar la restauración y en el resumen del lote, sin ocultarse al hacer scroll:
 
-> Revisa los informes antes de usarlos o distribuirlos. Comprueba nombres, RUT, atribuciones y conclusiones. Bael restaura tokens; no verifica la exactitud de lo generado por una IA. Los documentos restaurados contienen datos personales.
+> Revisa los informes antes de usarlos o distribuirlos. Comprueba nombres, identificadores, atribuciones y conclusiones. Bael restaura tokens; no verifica la exactitud de lo generado por una IA. Los documentos restaurados contienen datos personales.
 
 Preparar equivalentes claros en inglés. Usar el amarillo, texto, símbolo y ayuda «?» de la composición A. Los errores de asociación o tokens desconocidos conservan sus bloqueos actuales. Las advertencias no sustituyen esos controles ni introducen un sello de conformidad legal. Mantener una revisión vinculada al resultado concreto; cualquier cambio la invalida.
 

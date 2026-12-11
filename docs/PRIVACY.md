@@ -8,7 +8,7 @@ El portapapeles se lee o escribe solo al pulsar Pegar/Copiar. Bael no lo vigila 
 
 Un respaldo usa una clave aleatoria independiente mostrada al crearlo. Guardar esa clave en un gestor de contraseñas, separada del archivo. Recuperar crea otra bóveda local con los mismos tokens y una clave nueva en Keychain. No existe recuperación sin clave del respaldo si se pierde el llavero original.
 
-Las ubicaciones de bóveda elegidas conservan bookmarks de acceso; se guardan también idioma, apariencia y metadatos de recientes. Las bóvedas persisten hasta que el usuario las elimina; no hay política automática de vencimiento o eliminación desde la UI. Antes de eliminar un archivo o una clave del llavero, comprobar que se dispone de un respaldo recuperable y tener presentes las otras copias o backups del sistema. El borrado seguro físico no se promete.
+Las ubicaciones de bóveda elegidas conservan bookmarks de acceso; se guardan también idioma, apariencia y metadatos de recientes. Las bóvedas persisten hasta que el usuario las elimina; Gestión permite fijar una fecha de revisión y eliminar selecciones comprobadas de archivos y clave, sin borrado automático. Antes de eliminar un archivo o una clave del llavero, comprobar que se dispone de un respaldo recuperable y tener presentes las otras copias o backups del sistema. El borrado seguro físico no se promete.
 
 Los originales se abren solo para leer. La app bloquea la sustitución directa del archivo de entrada al exportar y la escritura usa un archivo nuevo/guardado atómico. El cifrado de bóveda no cifra automáticamente el archivo restaurado exportado.
 
@@ -30,3 +30,6 @@ En carpetas Word sin manifiesto, Bael calcula en memoria una lista de rutas rela
 La inspección 0.5.0 cuenta patrones sobre la salida completa localmente. El informe técnico JSON es opcional, se guarda donde el usuario elige y contiene fecha/versión/cantidades/tratamientos numerados y hash de salida. No contiene celdas, originales, nombres de archivo/proyecto/columna, rutas, tokens, ID de bóveda o claves. Las cantidades y el hash son metadatos; no constituyen un informe anónimo certificado. No se conserva un historial automático de operaciones. La evidencia en memoria se elimina al invalidar o bloquear el resultado.
 
 Seguridad de sesión 0.6.0 observa solo tiempos de actividad local, nunca contenido de teclas ni actividad de otras apps. macOS gestiona la autenticación; Bael no recibe la contraseña. La revisión de recientes usa hasta diez fechas de última apertura, no edad de datos; olvidar historial elimina solo sus metadatos. Archivos, claves y respaldos permanecen. Bloquear no borra copias exportadas. Ver [seguridad de sesión](SESSION_SECURITY.md).
+
+
+0.7.0 cifra ficha, referencias de archivos e historial técnico limitado dentro de la bóveda. Los extractos de datos y los historiales exportados son sensibles y quedan fuera del cifrado. Las copias de compatibilidad comparten la clave del llavero y son distintas de respaldos portátiles. Retirar referencias del inventario no elimina archivos. [Gestión y límites](PROJECT_MANAGEMENT.md).

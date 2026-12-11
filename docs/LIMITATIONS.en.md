@@ -1,4 +1,4 @@
-# Bael 0.4.1 limits
+# Bael 0.7.0 limits · closure candidate
 
 [Español](LIMITATIONS.md)
 
@@ -27,3 +27,6 @@ Locations: changing the default does not move earlier vaults. Explicit lookup in
 Inspection 0.5.0 covers email, formatted RUT and Chilean mobile patterns without existence/check-digit validation; it does not detect all names, sensitive data or indirect identifiers. Text limit 4 MB, inspection limit 15 s. Zero matches does not guarantee anonymity. Technical JSON is unsigned, not tamper-proof or a legal certificate. Clipboard evidence documents supplied UTF-8 bytes, not a file export. See INSPECTION.en.md.
 
 Session security 0.6.0 observes app-local activity timestamps only, never key content or activity in other apps. macOS handles authentication; Bael does not receive the user password. Recent-project review uses up to ten last-opening dates, not data age; forgetting history deletes only recent metadata. Files, keys and backups remain. Locking does not erase exported copies. See [session security](SESSION_SECURITY.en.md).
+
+
+Management 0.7.0: encrypted payload 2, with a pre-upgrade copy sharing the existing Keychain key. Earlier apps cannot open the new payload. At most 5,000 file references and 8 MB of management JSON within the vault’s 32 MB limit; 128 MB per linked regular file; 1,000 history events, 100 shown; 16,000 bytes per treatment text field and correction. Exact lookup returns at most 200 matches and covers stored mappings/removed fields only. Ambiguous whole-record changes are rejected. Corrections and erasure do not update earlier outputs or external backups. Inventory is not a full-disk search. Local history is neither signed nor tamper-proof. [Guide](PROJECT_MANAGEMENT.en.md).

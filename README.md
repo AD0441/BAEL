@@ -6,7 +6,7 @@
   <p>
     <img alt="macOS 14 o posterior" src="https://img.shields.io/badge/macOS-14%2B-183B4A?style=flat-square&amp;logo=apple&amp;logoColor=white">
     <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-arm64-365D72?style=flat-square">
-    <img alt="Código 0.6.0" src="https://img.shields.io/badge/c%C3%B3digo-0.6.0-58616B?style=flat-square">
+    <img alt="Código 0.7.0" src="https://img.shields.io/badge/c%C3%B3digo-0.7.0-58616B?style=flat-square">
     <img alt="Licencia AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-58616B?style=flat-square">
   </p>
   <p><strong>Español</strong> · <a href="README.en.md">English</a> · <a href="#empezar">Empezar</a> · <a href="docs/OPTIONS.md">Opciones</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Apoyar</a></p>
@@ -20,7 +20,7 @@
 
 **Creado por Sebastián Pastén F.** Aplicación nativa, procesamiento local y apoyo voluntario, siguiendo la identidad de la familia [METATRON](https://github.com/AD0441/METATRON), [NABERIUS](https://github.com/AD0441/NABERIUS), [PAIMON](https://github.com/AD0441/PAIMON), [VAPULA](https://github.com/AD0441/VAPULA), [RAZIEL](https://github.com/AD0441/RAZIEL) y [ASTAROTH](https://github.com/AD0441/ASTAROTH).
 
-**0.6.0 · build 7 · preliminar.** Nueva distribución A con tabla central e inspector, avisos rojos, precauciones amarillas, comprobaciones verdes y ayudas «?». Bloqueo por inactividad y autorización de macOS antes de acciones sensibles.  Restaura carpetas Word creadas por una IA sin exigir manifiesto y crea después sus PDF localmente. Permite elegir carpeta y nombre de bóveda, encontrar proyectos recientes y anteriores, y cambiar su ubicación. Interfaz en español e inglés y capacidad de entrada de 200.000 posiciones. Código fuente AGPL-3.0; paquete de desarrollo local firmado ad hoc. Sin Developer ID ni notarización. La compatibilidad ejecutada es M1/macOS 27.3; macOS 14 es el mínimo de despliegue, pendiente de comprobación en ese sistema.
+**0.7.0 · build 8 · candidata de cierre.** Ficha cifrada, revisión de conservación, inventario de salidas y eliminación comprobada. Consulta por proyecto, extractos seleccionados, rectificación, bloqueo y supresión, con historial técnico limitado. Advertencias de identificación por contexto y revisión humana distinguen los controles de Bael de las decisiones de la organización. Aceptación nativa y entrega pendientes en [estado](docs/STATUS.md). Mantiene TXT/XLSX, restauración Word/PDF, español/inglés y el diseño A aprobado. Código AGPL-3.0; paquete local ad hoc. Apple Developer, Developer ID, notarización y publicación comercial aplazados. Comprobado en M1/macOS 27.3; macOS 14 sigue como mínimo de despliegue sin verificación directa.
 
 ## Simplicidad con impacto
 
@@ -39,7 +39,7 @@
 
 ## Empezar
 
-1. Construye y abre Bael con los comandos siguientes. El ZIP local queda en `dist/Bael-0.6.0.zip`.
+1. Construye y abre Bael con los comandos siguientes. El ZIP local queda en `dist/Bael-0.7.0.zip`.
 2. Crea un proyecto y elige el nombre y la ubicación de su archivo `.bael`. La carpeta predeterminada se configura en Opciones y la clave se guarda en el Llavero.
 3. En **Proteger**, pega texto y añade fragmentos exactos, o abre un XLSX y elige tratamientos por columna.
 4. Pulsa **Revisar protección**, revisa y confirma antes de copiar o guardar. Las instrucciones para la IA ayudan a conservar los tokens.
@@ -120,3 +120,10 @@ La [guía de instalación](docs/INSTALL.md) explica cómo dejar Bael en Aplicaci
 Opciones permite bloquear por inactividad a los 1/5/15/30 minutos. Restaurar, procesar un lote y crear o importar un respaldo pide autorización de macOS; un lote pide una sola. Los recordatorios de conservación revisan hasta diez recientes, sin borrar archivos. [Guía de seguridad de sesión](docs/SESSION_SECURITY.md).
 
 Los botones «?» explican tratamientos, tokens, `_SAFE_ID`, inspección y recuperación. El verde confirma solo el control indicado: no certifica anonimato. Rojo indica incidencias que revisar o resolver; amarillo, precauciones.
+
+
+## Gestión del proyecto
+
+Abre **Gestión** para completar la ficha, revisar archivos conocidos, apoyar solicitudes sobre datos seleccionados y consultar el historial técnico. [Guía de uso](docs/PROJECT_MANAGEMENT.md) · [Alcance y preparación institucional](docs/INSTITUTIONAL_READINESS.md).
+
+Bael es de uso general: clientes, proveedores, personal, investigación y docencia son ejemplos. El flujo habitual no requiere RUT, NRC, periodo, perfil académico ni generador externo.

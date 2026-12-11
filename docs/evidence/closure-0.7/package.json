@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "version": "0.7.0",
+  "build": "8",
+  "configuration": "Release",
+  "archive": "dist/Bael-0.7.0.zip",
+  "bytes": 1455689,
+  "sha256": "1f23e3b6a806dc34b211109090ef119b419d023206d00c264e16647e7964575a",
+  "strictSignatureVerifiedAfterExtraction": true,
+  "signing": "ad hoc",
+  "notarized": false,
+  "entitlements": {
+    "com.apple.security.app-sandbox": true,
+    "com.apple.security.files.bookmarks.app-scope": true,
+    "com.apple.security.files.user-selected.read-write": true
+  },
+  "localizationCatalogs": [
+    "BAEL_BaelCore.bundle/Contents/Resources/en.lproj/Localizable.strings",
+    "BAEL_BaelCore.bundle/Contents/Resources/es.lproj/Localizable.strings"
+  ],
+  "licensesBundled": true,
+  "debugClosureHarnessExcluded": true,
+  "systemLibrariesOnly": true,
+  "nativeAcceptance": "pending: locked desktop",
+  "installed": false,
+  "sourceCommit": "90e0aa3100e03f2dd2ddab4a121d3b288ed45a6d"
+}

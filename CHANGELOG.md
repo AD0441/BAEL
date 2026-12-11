@@ -2,6 +2,19 @@
 
 [English](CHANGELOG.en.md)
 
+## 0.7.0 · 2026-12-11 · candidata de cierre
+
+### Añadido
+- Gestión por proyecto: ficha cifrada, fecha de revisión, inventario de archivos y eliminación controlada, consulta/extractos y decisiones verificadas sobre datos, historial técnico limitado.
+- Advertencias visibles de reidentificación por contexto y revisión humana de informes; español e inglés y ayuda nativa.
+- Copia cifrada compatible antes de convertir una bóveda anterior; procedencia de manifiestos preservada al recuperar respaldos.
+
+### Seguridad y distribución
+- Restricciones aplicadas a texto, tablas y Word; autenticación nueva para acciones sensibles, revalidación de selecciones y rechazo de cambios ambiguos sobre referencias compartidas.
+- Identidad y hash de archivos antes de eliminar, fallos parciales y borrado de clave comprobado; retirar del inventario no elimina archivos.
+- ZIPFoundation fijado en 0.9.21. Firma configurable y licencia propia incluida en el paquete; Developer ID/notarización y venta aplazados.
+- La aceptación nativa final y la entrega se registran en STATUS/VALIDATION; no es certificación legal ni auditoría independiente integral.
+
 ## 0.6.0 · 2026-12-10 · preliminar
 
 - Implementar el mockup A elegido: documento/tabla central, inspector derecho y barra fija de revisión y guardado.

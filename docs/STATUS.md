@@ -1,4 +1,26 @@
-# Bael · estado de 0.6.0
+# Bael · candidata de cierre 0.7.0
+
+2026-12-11 · build 8 · rama `feature/closure-tooling`. La versión instalada de referencia sigue siendo 0.6.0/build 7. Los apartados históricos inferiores no describen una entrega nueva.
+
+## Resultado actual
+
+Bael es de uso general: texto y Excel de clientes, proveedores, personal, investigación o cualquier otro ámbito compatible con sus formatos. El generador docente es una integración externa opcional. No se requieren RUT, NRC, periodo ni manifiesto para restaurar una carpeta de Word. La demostración y las alertas principales usan identificadores generales.
+
+Implementados los seis frentes del cierre: ficha cifrada y fecha de revisión; inventario y eliminación comprobada; advertencias antes de compartir y después de restaurar; búsqueda exacta, extractos y acciones de datos por proyecto; historial técnico cifrado y acotado; controles de compatibilidad y recuperación. Conserva el diseño A, la identidad, Ko-fi, español/inglés y Claro/Oscuro/Sistema. [Guía de gestión](PROJECT_MANAGEMENT.md) · [alcance institucional](INSTITUTIONAL_READINESS.md).
+
+94 pruebas en 25 suites pasan en Debug y Release, con el generador docente real opcional habilitado. El recorrido general comprueba Excel original → Excel protegido guardado/reabierto → bóveda cifrada reabierta → Word y PDF restaurados, sin esquema académico y con el original intacto. Catálogos: 659 mensajes ES/EN con placeholders equivalentes. Evidencia actual en [VALIDATION.md](VALIDATION.md).
+
+## Aceptación pendiente
+
+La sesión de macOS está bloqueada; no se han cerrado las comprobaciones de ventanas, teclado/VoiceOver y selectores nativos del bundle candidato. Debe verificarse especialmente el permiso de archivo único al guardar, la conversión de una bóveda antigua y la reapertura con bookmarks. Las suites sin sandbox no acreditan esos permisos. Las capturas provisionales o en blanco se retiraron; no hay aprobación visual final de 0.7.0.
+
+Hasta completar esas comprobaciones, esta versión permanece como candidata: sin instalación sobre la copia verificada, sin etiqueta final y sin declaración de cierre técnico. Conservar 0.6.0 y los respaldos existentes. Tareas concretas en [todo.md](../tasks/todo.md).
+
+Apple Developer, Developer ID, notarización/stapling, validación en otro Mac y condiciones de venta están aplazados por decisión del usuario. Esos preparativos comerciales no se consideran fallos resueltos por la compilación local ni se anuncian garantías jurídicas. macOS 14 sigue siendo el mínimo declarado, sin ejecución directa en ese sistema.
+
+---
+
+## Registro histórico de 0.6.0 y anteriores
 
 2026-12-10 · build 7 · preliminar. Estado vigente en el apartado 0.6.0; las cifras de apartados anteriores son históricas.
 

@@ -1,4 +1,4 @@
-# Límites de 0.4.1
+# Límites de 0.7.0 · candidata
 
 - Seudonimización reversible, sin garantía de anonimato. No evaluación estadística de reidentificación ni clasificación semántica mediante IA.
 - Protección de texto UTF-8 y libros XLSX sin contraseña. Una hoja seleccionada por operación; primera fila como encabezado único. No reconstrucción del estilo, gráficos, comentarios o estructura original de Excel.
@@ -11,7 +11,7 @@
 - Restaurar texto solo reconoce tokens exactos. No puede recuperar referencias eliminadas ni detectar todas las atribuciones semánticas incorrectas de tokens válidos en un informe. No aplica aproximación ni sustitución recursiva.
 - No hay resolución automática de entidades/homónimos entre archivos. Los IDs de registro son distintos de los tokens de valor; no se deduce identidad de persona por compartir nombre.
 - El bloqueo retira datos visibles y sesión lógica, sin garantizar zeroización física de memoria, borrado de portapapeles o eliminación de otras copias. El llavero usado es el login de macOS no sincronizable; no se declara Data Protection Keychain/ThisDeviceOnly.
-- Datos conservados hasta eliminación manual; sin borrado/retención automática desde la interfaz en esta versión. Los respaldos y restauraciones también son sensibles. Se requiere la clave independiente del respaldo para recuperarlo.
+- Datos conservados hasta eliminación manual; con fecha de revisión y eliminación controlada en Gestión, sin borrado automático. Los respaldos y restauraciones también son sensibles. Se requiere la clave independiente del respaldo para recuperarlo.
 - Guardado atómico por archivo, fingerprint para detectar cambios externos normales y metadatos antes/después de adquirir archivos. No hay transacción distribuida ni bloqueo entre múltiples procesos concurrentes. Usar una instancia de Bael por bóveda.
 - Mínimo de despliegue macOS 14; pruebas ejecutadas en M1 8 GB, macOS 27.3. No comprobación de todos los macOS/hardware ni auditoría integral VoiceOver, accesibilidad o seguridad.
 - Bundle firmado ad hoc con App Sandbox; sin Developer ID, notarización o validación de Mac App Store. Código fuente público; distribución local ad hoc, sin binario público notarizado.
@@ -26,3 +26,6 @@ Ubicaciones: el destino predeterminado no mueve bóvedas anteriores. La consulta
 Inspección 0.5.0: patrones de correo, RUT con separadores y móvil chileno, sin validar existencia o dígito verificador; no detecta todos los nombres, datos sensibles o identificadores indirectos. Límite de texto 4 MB y 15 s de inspección. Cero coincidencias no garantiza anonimato. El JSON técnico no está firmado, no es registro inalterable ni certificado jurídico. Clipboard documenta los bytes UTF-8 entregados, no una exportación de archivo. Detalle en INSPECTION.md.
 
 Seguridad de sesión 0.6.0 observa solo tiempos de actividad local, nunca contenido de teclas ni actividad de otras apps. macOS gestiona la autenticación; Bael no recibe la contraseña. La revisión de recientes usa hasta diez fechas de última apertura, no edad de datos; olvidar historial elimina solo sus metadatos. Archivos, claves y respaldos permanecen. Bloquear no borra copias exportadas. Ver [seguridad de sesión](SESSION_SECURITY.md).
+
+
+Gestión 0.7.0: contenido cifrado 2 y copia anterior con la misma clave del llavero; la app anterior no abre el contenido nuevo. Hasta 5.000 referencias y 8 MB de JSON de gestión dentro de los 32 MB de bóveda; 128 MB por archivo normal asociado; 1.000 eventos, 100 visibles; 16.000 bytes por campo de ficha y corrección. La consulta exacta devuelve hasta 200 coincidencias y cubre solo correspondencias/campos retirados guardados. Las acciones ambiguas sobre registros completos se rechazan. Rectificar o suprimir no actualiza salidas anteriores ni respaldos externos. El inventario no es una búsqueda de todo el disco. El historial local no es firmado ni inalterable. [Guía](PROJECT_MANAGEMENT.md).
