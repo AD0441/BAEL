@@ -57,10 +57,12 @@ public enum TokenEngine {
 /// Validated immutable lookup reused for every cell in one restoration operation.
 public struct ContentRestorer: Sendable {
     private let map: [String: Mapping]
+    private let restricted: Set<String>
     private let categories: Set<TokenCategory>
     public init(vault: Vault, categories: Set<TokenCategory>) throws {
         try vault.validate()
         map = Dictionary(uniqueKeysWithValues: vault.mappings.map { ($0.id, $0) })
+        restricted = vault.governance.blockedTokens.union(vault.governance.revokedTokens)
         self.categories = categories
     }
     public func restore(_ text: String) throws -> Restoration {
@@ -79,6 +81,7 @@ public struct ContentRestorer: Sendable {
             if gap.contains("[[") || gap.contains("]]") { unknown.append("Referencia incompleta: revisar delimitadores [[…]].") }
             try append(gap)
             let token = String(text[range])
+            guard !restricted.contains(token) else { throw BaelError.invalid("La entrada contiene referencias bloqueadas o suprimidas. Revisa los datos del proyecto.") }
             if let mapping = map[token] {
                 if categories.contains(mapping.category) { try append(mapping.original.display); count += 1 }
                 else { try append(token) }
@@ -108,7 +111,10 @@ struct TokenIssuer {
     mutating func token(for original: Cell, category: TokenCategory, scope: String, vault: inout Vault) throws -> String {
         guard vault.id == project else { throw BaelError.invalid("El proyecto cambió durante la protección.") }
         let key = Key(original: original, category: category, scope: scope)
-        if let token = lookup[key] { return token }
+        if let token = lookup[key] {
+            guard !vault.governance.blockedTokens.contains(token) else { throw BaelError.invalid("El dato está bloqueado en este proyecto. Revisa su estado antes de protegerlo.") }
+            return token
+        }
         guard vault.mappings.count < 100_000 else { throw BaelError.invalid("La bóveda alcanzó el límite de correspondencias.") }
         var token: String
         repeat { token = "[[\(category.rawValue)_\(UUID().uuidString.replacingOccurrences(of: "-", with: ""))]]" } while used.contains(token)

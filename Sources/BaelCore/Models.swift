@@ -100,6 +100,11 @@ public struct Vault: Codable, Sendable {
             try account(256 + (Array(record.removed.values) + Array(record.emitted.values)).reduce(0) { $0 + 64 + 6 * $1.display.utf8.count })
         }
         if let management { try management.validate(); try account(JSONEncoder().encode(management).count) }
+        if let management {
+            guard management.blockedRecords.isSubset(of:Set(records.map(\.id))),
+                  management.blockedTokens.isSubset(of:Set(mappings.map(\.id))),
+                  management.revokedTokens.isDisjoint(with:Set(mappings.map(\.id))) else {throw BaelError.invalid("Los estados de gestión no coinciden con los datos de la bóveda.")}
+        }
         let batchIDs = Set(batches.map(\.id))
         for mapping in mappings {
             guard mapping.id.hasPrefix("[[\(mapping.category.rawValue)_"), TokenEngine.isToken(mapping.id) else { throw BaelError.invalid("Correspondencia no válida.") }
