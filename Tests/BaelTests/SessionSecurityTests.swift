@@ -118,6 +118,23 @@ import BaelFormats
         let loaded=SecurityPreferences(defaults:defaults)
         #expect(loaded.idleMinutes == 1);#expect(loaded.reviewDays == 30)
     }
+    @Test func `unlocking updates last-opening metadata after the ordered actor lock`() async throws {
+        let suite="BaelUnlockTest-\(UUID())",defaults=try #require(UserDefaults(suiteName:suite))
+        defer {defaults.removePersistentDomain(forName:suite)}
+        let folder=FileManager.default.temporaryDirectory.appendingPathComponent("BaelUnlock-\(UUID())")
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        defer {try? FileManager.default.removeItem(at:folder)}
+        let file=folder.appendingPathComponent("Synthetic.bael")
+        let model=AppModel(locations:ProjectLocations(defaults:defaults,privateDirectory:folder),security:SecurityPreferences(defaults:defaults))
+        _=try await model.service.create(name:"Synthetic",at:file)
+        let keyID=try VaultCipher.id(in:Data(contentsOf:file));defer {KeychainStore.delete(id:keyID)}
+        model.openProject(at:file);try await idle(model)
+        let first=try #require(model.locations.recent.first?.id)
+        model.lock();model.unlock();try await idle(model)
+        #expect(model.unlocked);#expect(model.locations.recent.count == 1)
+        #expect(model.locations.recent.first?.id != first)
+        await model.service.lock()
+    }
     @Test func `review and forgetting recents preserve the vault file`() throws {
         let suite="BaelHistoryTest-\(UUID())",defaults=try #require(UserDefaults(suiteName:suite))
         defer {defaults.removePersistentDomain(forName:suite)}

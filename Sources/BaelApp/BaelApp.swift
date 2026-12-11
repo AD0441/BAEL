@@ -7,9 +7,9 @@ import AppKit
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     private static func makeModel() -> AppModel {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains(where: { ["--capture-ui","--verify-report-batch","--capture-inspection","--verify-inspection"].contains($0) }), let defaults = UserDefaults(suiteName:"BaelUICapture") {
+        if ProcessInfo.processInfo.arguments.contains(where: { ["--capture-ui","--verify-report-batch","--capture-inspection","--verify-inspection","--capture-session-security","--verify-session-security"].contains($0) }), let defaults = UserDefaults(suiteName:"BaelUICapture") {
             defaults.removePersistentDomain(forName:"BaelUICapture")
-            return AppModel(locations:ProjectLocations(defaults:defaults))
+            return AppModel(locations:ProjectLocations(defaults:defaults),security:SecurityPreferences(defaults:defaults))
         }
         if ProcessInfo.processInfo.arguments.contains(where:{ $0.hasPrefix("--verify-external-project-") }), let defaults = UserDefaults(suiteName:"BaelExternalValidation") {
             return AppModel(locations:ProjectLocations(defaults:defaults))
@@ -22,8 +22,11 @@ import AppKit
         Window("Bael", id: "workspace") {
             WorkspaceView(model: model)
                 .task {
+                    delegate.startSessionMonitor(model)
                     #if DEBUG
-                    if ProcessInfo.processInfo.arguments.contains("--capture-inspection") { await InspectionCapture.run(model) }
+                    if ProcessInfo.processInfo.arguments.contains("--capture-session-security") { await SecurityCapture.run(model) }
+                    else if ProcessInfo.processInfo.arguments.contains("--verify-session-security") { await SecurityCapture.run(model,verifySystem:true) }
+                    else if ProcessInfo.processInfo.arguments.contains("--capture-inspection") { await InspectionCapture.run(model) }
                     else if ProcessInfo.processInfo.arguments.contains("--verify-inspection") { await InspectionCapture.run(model,interactive:true) }
                     else if ProcessInfo.processInfo.arguments.contains("--verify-report-batch") { await BatchSandboxCheck.run(model) }
                     else if ProcessInfo.processInfo.arguments.contains("--verify-external-project-create") { await ExternalProjectCheck.create(model) }
@@ -33,8 +36,8 @@ import AppKit
                     #endif
                 }
                 .onOpenURL { url in if url.pathExtension.lowercased() == "bael" { model.openProject(at:url) } }
-                .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.sessionDidResignActiveNotification)) { _ in model.lock() }
-                .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.screensDidSleepNotification)) { _ in model.lock() }
+                .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.sessionDidResignActiveNotification)) { _ in model.lock(message:"Bóveda bloqueada al suspender o cerrar la sesión de macOS.") }
+                .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.screensDidSleepNotification)) { _ in model.lock(message:"Bóveda bloqueada al suspender o cerrar la sesión de macOS.") }
         }.defaultSize(width: 1280, height: 850)
         .commands {
             CommandGroup(replacing: .newItem) {
@@ -51,6 +54,12 @@ import AppKit
     }
 }
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var sessionMonitor: SessionActivityMonitor?
+    func startSessionMonitor(_ model: AppModel) {
+        guard sessionMonitor == nil else {return}
+        sessionMonitor=SessionActivityMonitor(model:model)
+    }
+    func applicationWillTerminate(_ notification: Notification) {sessionMonitor?.stop();sessionMonitor=nil}
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular); NSApp.activate(ignoringOtherApps: true)
     }

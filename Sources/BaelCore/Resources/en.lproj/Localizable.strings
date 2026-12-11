@@ -420,3 +420,33 @@
 "Tras guardar o copiar el resultado podrás guardar un informe técnico de esta operación." = "After saving or copying the result, you can save a technical report of this operation.";
 
 "La salida supera el límite de inspección de 4 MB." = "The output exceeds the 4 MB inspection limit.";
+
+"Autorización cancelada. La acción solicitada no se ejecutó." = "Authorization cancelled. The requested action was not performed.";
+"macOS no puede autorizar esta acción. Configura la contraseña de tu usuario y vuelve a intentarlo." = "macOS cannot authorize this action. Set up your user password and try again.";
+"Acción sin autorizar." = "Action not authorized.";
+"macOS no autorizó la acción. Vuelve a intentarlo con Touch ID o la contraseña de tu usuario." = "macOS did not authorize the action. Try again with Touch ID or your user password.";
+"Operación cancelada. Bóveda bloqueada; los archivos ya guardados permanecen en su destino." = "Operation cancelled. Vault locked; saved files remain at their destination.";
+"Bóveda bloqueada por inactividad. Vuelve a abrirla para continuar." = "Vault locked due to inactivity. Open it again to continue.";
+"¿Olvidar el historial de proyectos?" = "Forget project history?";
+"Se quitarán los nombres y accesos de Recientes en este Mac. Las bóvedas, sus claves y los respaldos se conservarán. Puedes volver a abrir los archivos desde su ubicación." = "Names and shortcuts will be removed from Recents on this Mac. Vaults, keys and backups will be kept. You can reopen files from their location.";
+"Olvidar historial" = "Forget history";
+"Historial de recientes eliminado. Tus archivos y claves se conservan." = "Recent history cleared. Your files and keys are kept.";
+"Restaurar datos originales con Bael." = "Restore original data with Bael.";
+"Crear un respaldo recuperable de Bael y mostrar su clave." = "Create a recoverable Bael backup and show its key.";
+"Importar un respaldo cifrado en Bael." = "Import an encrypted backup into Bael.";
+"Restaurar los datos originales de este lote de Word con Bael." = "Restore original data in this Word batch with Bael.";
+"Bóveda bloqueada al suspender o cerrar la sesión de macOS." = "Vault locked when macOS slept or its session was locked.";
+"Seguridad de la sesión" = "Session security";
+"Bloquear por inactividad" = "Lock after inactivity";
+"%@ min" = "%@ min";
+"Se cuenta la actividad de teclado, clic y desplazamiento dentro de Bael. Al vencer el plazo se bloquea la bóveda y se retira su contenido de la pantalla. Una operación larga puede cancelarse; los archivos ya guardados permanecen en su destino." = "Keyboard, click and scroll activity inside Bael is counted. When the timeout expires, the vault locks and its content is removed from the screen. Long operations may be cancelled; saved files remain at their destination.";
+"Autorización de macOS antes de restaurar" = "macOS authorization before restoring";
+"Cada restauración, lote, creación o importación de respaldo requiere Touch ID, Apple Watch o la contraseña de tu usuario, según lo que ofrezca macOS. Bael no recibe esa contraseña. Un lote pide una autorización para todos sus Word." = "Each restoration, batch, backup creation or backup import requires Touch ID, Apple Watch or your user password, as offered by macOS. Bael does not receive that password. One authorization covers the entire Word batch.";
+"Conservación y recientes" = "Retention and recents";
+"Revisar proyectos sin abrir durante" = "Review projects not opened for";
+"%@ días" = "%@ days";
+"Proyectos recientes para revisar: %@" = "Recent projects to review: %@";
+"Ver proyectos para revisar" = "View projects to review";
+"El aviso usa la última apertura de los diez proyectos recientes, no la edad de sus datos. Revisa sus bóvedas y copias desde Finder según tu política de conservación; Bael no las elimina automáticamente." = "This reminder uses the last opening date of the ten recent projects, not the age of their data. Review vaults and copies in Finder according to your retention policy; Bael does not delete them automatically.";
+"Olvidar historial de recientes…" = "Forget recent history…";
+"%@ · preliminar" = "%@ · preview";

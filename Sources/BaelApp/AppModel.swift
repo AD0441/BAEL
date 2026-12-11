@@ -192,7 +192,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     }
     func unlock() {
         guard let url = lockedURL else { openProject(); return }
-        run { let summary = try await self.service.open(url); try Task.checkCancellation(); self.summary = summary; self.noteActivity(); self.lockStatus=nil; self.status = "Bóveda desbloqueada." }
+        run { let summary = try await self.service.open(url); try Task.checkCancellation(); self.summary = summary; self.noteActivity(); self.lockStatus=nil; self.remember(summary.url); self.status = "Bóveda desbloqueada." }
     }
     func lock(message: LocalizedMessage = "Bóveda bloqueada.") {
         authorization.cancel();task?.cancel();lockStatus=message

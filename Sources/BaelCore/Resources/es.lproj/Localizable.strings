@@ -420,3 +420,33 @@
 "Tras guardar o copiar el resultado podrás guardar un informe técnico de esta operación." = "Tras guardar o copiar el resultado podrás guardar un informe técnico de esta operación.";
 
 "La salida supera el límite de inspección de 4 MB." = "La salida supera el límite de inspección de 4 MB.";
+
+"Autorización cancelada. La acción solicitada no se ejecutó." = "Autorización cancelada. La acción solicitada no se ejecutó.";
+"macOS no puede autorizar esta acción. Configura la contraseña de tu usuario y vuelve a intentarlo." = "macOS no puede autorizar esta acción. Configura la contraseña de tu usuario y vuelve a intentarlo.";
+"Acción sin autorizar." = "Acción sin autorizar.";
+"macOS no autorizó la acción. Vuelve a intentarlo con Touch ID o la contraseña de tu usuario." = "macOS no autorizó la acción. Vuelve a intentarlo con Touch ID o la contraseña de tu usuario.";
+"Operación cancelada. Bóveda bloqueada; los archivos ya guardados permanecen en su destino." = "Operación cancelada. Bóveda bloqueada; los archivos ya guardados permanecen en su destino.";
+"Bóveda bloqueada por inactividad. Vuelve a abrirla para continuar." = "Bóveda bloqueada por inactividad. Vuelve a abrirla para continuar.";
+"¿Olvidar el historial de proyectos?" = "¿Olvidar el historial de proyectos?";
+"Se quitarán los nombres y accesos de Recientes en este Mac. Las bóvedas, sus claves y los respaldos se conservarán. Puedes volver a abrir los archivos desde su ubicación." = "Se quitarán los nombres y accesos de Recientes en este Mac. Las bóvedas, sus claves y los respaldos se conservarán. Puedes volver a abrir los archivos desde su ubicación.";
+"Olvidar historial" = "Olvidar historial";
+"Historial de recientes eliminado. Tus archivos y claves se conservan." = "Historial de recientes eliminado. Tus archivos y claves se conservan.";
+"Restaurar datos originales con Bael." = "Restaurar datos originales con Bael.";
+"Crear un respaldo recuperable de Bael y mostrar su clave." = "Crear un respaldo recuperable de Bael y mostrar su clave.";
+"Importar un respaldo cifrado en Bael." = "Importar un respaldo cifrado en Bael.";
+"Restaurar los datos originales de este lote de Word con Bael." = "Restaurar los datos originales de este lote de Word con Bael.";
+"Bóveda bloqueada al suspender o cerrar la sesión de macOS." = "Bóveda bloqueada al suspender o cerrar la sesión de macOS.";
+"Seguridad de la sesión" = "Seguridad de la sesión";
+"Bloquear por inactividad" = "Bloquear por inactividad";
+"%@ min" = "%@ min";
+"Se cuenta la actividad de teclado, clic y desplazamiento dentro de Bael. Al vencer el plazo se bloquea la bóveda y se retira su contenido de la pantalla. Una operación larga puede cancelarse; los archivos ya guardados permanecen en su destino." = "Se cuenta la actividad de teclado, clic y desplazamiento dentro de Bael. Al vencer el plazo se bloquea la bóveda y se retira su contenido de la pantalla. Una operación larga puede cancelarse; los archivos ya guardados permanecen en su destino.";
+"Autorización de macOS antes de restaurar" = "Autorización de macOS antes de restaurar";
+"Cada restauración, lote, creación o importación de respaldo requiere Touch ID, Apple Watch o la contraseña de tu usuario, según lo que ofrezca macOS. Bael no recibe esa contraseña. Un lote pide una autorización para todos sus Word." = "Cada restauración, lote, creación o importación de respaldo requiere Touch ID, Apple Watch o la contraseña de tu usuario, según lo que ofrezca macOS. Bael no recibe esa contraseña. Un lote pide una autorización para todos sus Word.";
+"Conservación y recientes" = "Conservación y recientes";
+"Revisar proyectos sin abrir durante" = "Revisar proyectos sin abrir durante";
+"%@ días" = "%@ días";
+"Proyectos recientes para revisar: %@" = "Proyectos recientes para revisar: %@";
+"Ver proyectos para revisar" = "Ver proyectos para revisar";
+"El aviso usa la última apertura de los diez proyectos recientes, no la edad de sus datos. Revisa sus bóvedas y copias desde Finder según tu política de conservación; Bael no las elimina automáticamente." = "El aviso usa la última apertura de los diez proyectos recientes, no la edad de sus datos. Revisa sus bóvedas y copias desde Finder según tu política de conservación; Bael no las elimina automáticamente.";
+"Olvidar historial de recientes…" = "Olvidar historial de recientes…";
+"%@ · preliminar" = "%@ · preliminar";
