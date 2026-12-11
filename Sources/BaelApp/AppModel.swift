@@ -11,9 +11,9 @@ struct EditableRule: Identifiable {
     var rule: ColumnRule
 }
 enum Page: String, CaseIterable, Identifiable {
-    case project = "Proyecto", protect = "Proteger", restore = "Restaurar", vault = "Bóveda", reports = "Informes", options = "Opciones"
+    case project = "Proyecto", protect = "Proteger", restore = "Restaurar", vault = "Bóveda", reports = "Informes", management = "Gestión", options = "Opciones"
     var id: String { rawValue }
-    var symbol: String { switch self { case .project: "folder"; case .protect: "shield.lefthalf.filled"; case .restore: "arrow.uturn.backward"; case .vault: "lock"; case .reports: "doc.on.doc"; case .options: "gearshape" } }
+    var symbol: String { switch self { case .project: "folder"; case .protect: "shield.lefthalf.filled"; case .restore: "arrow.uturn.backward"; case .vault: "lock"; case .reports: "doc.on.doc"; case .management: "checklist"; case .options: "gearshape" } }
 }
 enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel = "Excel"; var id: String { rawValue } }
 
@@ -67,8 +67,20 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     }
     let service = Workspace()
     private var task: Task<Void, Never>?
-    private var lockedURL: URL?
-    private var revision = 0
+    var lockedURL: URL?
+    var projectManagement: ProjectManagement?
+    var treatmentDraft=TreatmentFile()
+    var managementSection=ManagementSection.treatment
+    var artifactStates: [UUID: ManagedFileState] = [:]
+    var selectedArtifacts: Set<UUID> = []
+    var deleteVault=false
+    var deletionResult: DeletionResult?
+    var dataQuery=""
+    var dataMatches: [DataMatch] = []
+    var selectedMatch: DataMatch?
+    var correctedValue=""
+    var sharedUsesConfirmed=false
+    var revision = 0
     var canDeliver: Bool { reviewed && (page != .protect || protectedExport != nil) }
     var appVersion: String { Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "development" }
     var hasOutput: Bool { outputText != nil || outputSheet != nil }
@@ -119,6 +131,8 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         revision += 1; protectedExport = nil; treatmentReceipt = nil; deliveredURL = nil; outputText = nil; outputSheet = nil; reviewed = false; issues = []
     }
     func clearSensitive() {
+        projectManagement=nil;treatmentDraft=TreatmentFile();artifactStates=[:];selectedArtifacts=[];deleteVault=false;deletionResult=nil
+        dataQuery="";dataMatches=[];selectedMatch=nil;correctedValue="";sharedUsesConfirmed=false
         reportFolder = nil; reportPlan = nil; reportResult = nil; reportConsent = false
         storedProjects = []; input = ""; rules = []; newValue = ""; workbook = nil; columns = []; selectedSheet = ""; activeSource = nil; recoveryKey = ""; backupKey = nil; invalidate()
     }
@@ -292,6 +306,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         guard ![activeSource, summary?.url].compactMap({$0}).contains(where: { $0.resolvingSymlinksInPath().standardizedFileURL == url.resolvingSymlinksInPath().standardizedFileURL }), url.pathExtension.lowercased() != "bael" else { error = "Elige un archivo nuevo para conservar el original."; return }
         guard hasOutput, canDeliver, unlocked else {return}
         let sheet = outputSheet, text = outputText, date = outputDate1904, prepared = page == .protect ? protectedExport : nil
+        treatmentReceipt=nil;deliveredURL=nil
         run {
             let scope = url.startAccessingSecurityScopedResource(); defer { if scope { url.stopAccessingSecurityScopedResource() } }
             if let prepared {
@@ -304,12 +319,16 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     }
     func copyOutput() {
         guard canDeliver, let outputText else { return }
+        treatmentReceipt=nil;deliveredURL=nil
         NSPasteboard.general.clearContents()
         guard NSPasteboard.general.setString(outputText, forType:.string) else { error = "No se pudo copiar el resultado. Vuelve a intentarlo."; return }
         if page == .protect, let protectedExport {
             treatmentReceipt = protectedExport.receipt(delivery:.clipboardUTF8,appVersion:appVersion); deliveredURL = nil
         }
-        status = "Resultado copiado al portapapeles por tu acción."
+        run {
+            try await self.service.recordClipboardDelivery()
+            self.status = "Resultado copiado al portapapeles por tu acción."
+        }
     }
     func exportTreatmentReceipt() {
         guard let receipt = treatmentReceipt else { return }
@@ -423,20 +442,22 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
                     } else {
                         let destination = try ReportBatch.write(prepared,to:output)
                         outcome.file = prepared.relativeOutput; outcome.state = .restored; outcome.message = "Word restaurado."
+                        try await self.service.registerArtifact(destination,kind:.report)
                         if pdf {
-                            do { try ReportPDF.write(prepared,docx:destination); outcome.pdf = true; outcome.message = "Word y PDF restaurados. Revisa la composición del PDF." }
+                            do { try ReportPDF.write(prepared,docx:destination); outcome.pdf = true; try await self.service.registerArtifact(destination.deletingPathExtension().appendingPathExtension("pdf"),kind:.report); outcome.message = "Word y PDF restaurados. Revisa la composición del PDF." }
                             catch is CancellationError { result.cancelled = true }
                             catch { outcome.state = .pdfFailed; outcome.message = (error as? BaelError)?.message.rendered(language:"es") ?? "No se pudo crear el PDF. El Word restaurado se conserva." }
                         }
                     }
                 } catch is CancellationError { result.cancelled = true; break }
-                catch { outcome.message = (error as? BaelError)?.message.rendered(language:"es") ?? outcome.message }
+                catch { outcome.state = .invalid; outcome.message = (error as? BaelError)?.message.rendered(language:"es") ?? outcome.message }
                 result.reports.append(outcome)
                 self.reportResult = result
                 await Task.yield()
             }
             if Task.isCancelled { result.cancelled = true }
             try ReportBatch.saveSummary(result)
+            try await self.service.registerArtifact(output.appendingPathComponent("bael-summary.json"),kind:.technicalRecord)
             self.reportResult = result
             self.status = "Lote terminado. Revisa el resumen y los documentos restaurados."
         }

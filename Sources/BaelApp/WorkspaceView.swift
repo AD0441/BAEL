@@ -16,18 +16,26 @@ struct WorkspaceView: View {
                 }.foregroundStyle(Brand.accent).padding(.horizontal,20).padding(.vertical,18)
                 List(selection: Binding<Page?>(get: { model.page }, set: { if let page = $0 { model.page = page } })) {
                     ForEach([Page.project,.protect,.restore,.reports]) { page in navigationRow(page) }
-                    Section {ForEach([Page.vault,.options]) {page in navigationRow(page)}}
+                    Section {ForEach([Page.vault,.management,.options]) {page in navigationRow(page)}}
                 }
                     .listStyle(.sidebar).disabled(model.busy)
                 Divider(); BrandFooter(compact:true)
             }.navigationSplitViewColumnWidth(min: 190, ideal: 210, max: 260)
         } detail: {
             VStack(spacing: 0) {
+                if model.summary?.reviewDue == true {
+                    HStack {
+                        StatusMessage(tone:.caution,text:L10n.text("Ha llegado la fecha de revisión del proyecto. Comprueba si debes conservar, actualizar o eliminar sus datos."))
+                        Button(L10n.text("Revisar ficha")) {model.managementSection = .treatment;model.page = .management}
+                    }.padding(.horizontal,22).padding(.vertical,8)
+                    Divider()
+                }
                 Group {
                     switch model.page {
                     case .project: ProjectView(model: model)
                     case .vault: VaultView(model: model)
                     case .options: OptionsView(model:model)
+                    case .management: if model.unlocked || model.deletionResult != nil {ProjectManagementView(model:model)} else {LockedView(model:model)}
                     case .reports: if model.unlocked || model.reportResult != nil { ReportBatchView(model:model) } else { LockedView(model:model) }
                     case .protect, .restore:
                         if model.unlocked { ProcessingView(model: model) }
@@ -92,6 +100,7 @@ private struct ProjectView: View {
                             Image(systemName:"lock.open").foregroundStyle(Brand.accent)
                             VStack(alignment:.leading,spacing:4) {Text(summary.name).font(.headline);Text(L10n.text("Bóveda abierta")).font(.caption).foregroundStyle(Brand.secondary)}
                             Spacer()
+                            Button(L10n.text("Gestionar")) {model.page = .management}
                             Button(L10n.text("Continuar")) {model.page = .protect}
                         }
                     }
@@ -237,6 +246,7 @@ struct ProcessingView: View {
     private var deliveryBar: some View {
         VStack(alignment: .leading, spacing: 12) {
             if model.hasOutput {
+                StatusMessage(tone:.caution,text:restoring ? ReviewWarnings.human : ReviewWarnings.context)
                 HStack(spacing: 8) {
                     Toggle(L10n.text("He revisado el resultado y las incidencias"), isOn: $model.reviewed).toggleStyle(.checkbox)
                     HelpButton(topic: .review, selection: $model.helpTopic)

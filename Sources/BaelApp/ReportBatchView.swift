@@ -59,10 +59,11 @@ struct ReportBatchView: View {
             }.padding(28).frame(maxWidth:1050).frame(maxWidth:.infinity)
         }
         .safeAreaInset(edge:.bottom,spacing:0) {
-            if model.reportPlan != nil {
+            if model.reportPlan != nil || model.reportResult != nil {
                 VStack(alignment:.leading,spacing:12) {
+                    StatusMessage(tone:.caution,text:ReviewWarnings.human)
                     Toggle(L10n.text("Confirmo que la carpeta de salida contendrá datos personales restaurados"),isOn:$model.reportConsent)
-                    HStack {Spacer();Button(L10n.text("Restaurar lote en una carpeta nueva…"),systemImage:"arrow.uturn.backward") {model.restoreReports()}.buttonStyle(.borderedProminent).disabled(!model.reportConsent)}
+                    HStack {Spacer();Button(L10n.text("Restaurar lote en una carpeta nueva…"),systemImage:"arrow.uturn.backward") {model.restoreReports()}.buttonStyle(.borderedProminent).disabled(!model.reportConsent || model.reportPlan == nil)}
                 }.padding(.horizontal,28).padding(.vertical,14).frame(maxWidth:.infinity).background(Color(nsColor: .windowBackgroundColor)).overlay(alignment:.top) {Divider()}
             }
         }.disabled(model.busy)

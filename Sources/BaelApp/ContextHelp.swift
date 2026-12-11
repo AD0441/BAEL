@@ -11,6 +11,7 @@ enum HelpTopic: String, Identifiable {
     case recovery = "Respaldo y clave de recuperación"
     case inactivity = "Bloqueo por inactividad"
     case retention = "Revisión de proyectos recientes"
+    case management = "Gestión y responsabilidades"
     case reports = "Restaurar una carpeta de Word"
     var id: String { rawValue }
     var title: String { L10n.lookup(rawValue) }
@@ -34,6 +35,8 @@ enum HelpTopic: String, Identifiable {
             L10n.text("Solo cuentan el teclado, los clics y el desplazamiento dentro de Bael. Cuando vence el plazo se bloquea la bóveda y se retiran los datos de la pantalla. Una operación larga puede cancelarse; los archivos ya completados permanecen en su destino. El bloqueo no borra copias exportadas ni el portapapeles.")
         case .retention:
             L10n.text("Este recordatorio usa la última apertura de hasta diez proyectos recientes. No mide la antigüedad de sus datos ni busca todas las bóvedas del Mac. Olvidar el historial quita nombres y accesos de Recientes; no elimina archivos, claves ni respaldos.")
+        case .management:
+            L10n.text("La ficha documenta declaraciones del responsable, no una autorización jurídica. Archivos muestra solo copias registradas; eliminar exige confirmación y autorización de macOS. Datos permite consultar y gestionar selecciones verificadas dentro de esta bóveda. El historial es técnico y limitado. La organización decide qué tratamientos y peticiones corresponden y gestiona sus copias externas.")
         case .reports:
             L10n.text("Elige la carpeta de Word creados por la IA con los tokens intactos y abre la misma bóveda. No necesitas un manifiesto. Se crea una carpeta nueva; los documentos con tokens desconocidos no se exportan. Los PDF se generan después de restaurar los Word y pueden cambiar su composición. El resumen y las salidas contienen datos sensibles.")
         }
