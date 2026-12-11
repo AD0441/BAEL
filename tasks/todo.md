@@ -147,10 +147,22 @@ Estos pendientes no se dan por completados con la compilación local ni con las 
 
 ## Pendientes concretos de la candidata del 11 de diciembre
 
-- Desbloqueo de la sesión de macOS por el usuario; no sustituir ese paso ni interpretar capturas en blanco como aceptación.
+- **P0: corregir la ventana vacía confirmada con sesión desbloqueada.** Las capturas vacías actuales son evidencia del defecto; no acreditan aceptación. Un primer contraste de identidad no lo resolvió y se retiró.
 - T4/T9: comprobar permisos de archivo único, staging atómico, copia de compatibilidad y operaciones de inventario/eliminación dentro del sandbox mediante paneles reales; revisar fallos parciales.
 - T10: capturas finales, teclado/foco/VoiceOver y revisión visual fresca conforme a Impeccable.
 - T12: registrar el paquete verificado y CI del último commit.
 - T13: instalar/abrir, comprobar versión, retener únicamente app actual y anterior, cerrar Git/tag y estado.
 
 No se han tocado documentos, bóvedas ni claves reales durante las pruebas.
+
+## Comprobación de la ventana · 2026-12-11
+
+- [x] Aislar la ventana vacía y restablecer el contenido con Label nativo.
+- [x] Ajustar las columnas al espacio disponible y comprobar título, aviso, revisión y guardado al mínimo.
+- [x] Corregir el staging de guardado y repetir 94 pruebas/25 suites en Debug y Release.
+- [x] Cerrar la evidencia visual fresca: ship acotado a R1/R2/R3; no aceptación funcional.
+- [ ] Repetir el ciclo nativo de permiso de archivo único, bóveda antigua, reapertura/bookmarks y eliminación. Prueba del Llavero cancelada por el usuario; no insistir ni contar aprobación.
+- [x] Comprobar cinco atajos nativos sobre UI sintética (Cmd+N, Escape, Cmd+O, Escape, Cmd+Shift+L), sin abrir archivos ni solicitar contraseña.
+- [ ] Completar foco/VoiceOver y entrega: CI del nuevo head, paquete Release9, instalación y dos respaldos.
+
+Conservar 0.6.0/build7 instalada hasta completar esos controles.

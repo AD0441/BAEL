@@ -18,9 +18,9 @@ struct WorkspaceView: View {
                     ForEach([Page.project,.protect,.restore,.reports]) { page in navigationRow(page) }
                     Section {ForEach([Page.vault,.management,.options]) {page in navigationRow(page)}}
                 }
-                    .listStyle(.sidebar).disabled(model.busy)
-                Divider(); BrandFooter(compact:true)
-            }.navigationSplitViewColumnWidth(min: 190, ideal: 210, max: 260)
+                    .id(language).listStyle(.sidebar).disabled(model.busy)
+                Divider(); BrandFooter(compact:true).id(language)
+            }.frame(minHeight: 0, maxHeight: .infinity).navigationSplitViewColumnWidth(min: 190, ideal: 210, max: 260)
         } detail: {
             VStack(spacing: 0) {
                 if model.summary?.reviewDue == true {
@@ -41,7 +41,7 @@ struct WorkspaceView: View {
                         if model.unlocked { ProcessingView(model: model) }
                         else { LockedView(model: model) }
                     }
-                }.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }.id(language).frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
                 Divider()
                 HStack(spacing: 10) {
                     if model.busy { ProgressView().controlSize(.small); Button(L10n.text("Cancelar")) { model.cancel() }.controlSize(.small) }
@@ -50,12 +50,11 @@ struct WorkspaceView: View {
                     Spacer()
                     Text(L10n.text("Local · Sin conexión")).font(.caption).foregroundStyle(Brand.secondary)
                 }.padding(.horizontal, 20).padding(.vertical, 10)
-            }.background(Brand.canvas)
+            }.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity).background(Brand.canvas)
         }
         .frame(minWidth: 940, minHeight: 640)
         .tint(Brand.accent)
         .environment(\.locale, Locale(identifier: language))
-        .id(language + "-" + appearance)
         .preferredColorScheme(appearance == "Claro" ? .light : appearance == "Oscuro" ? .dark : nil)
         .navigationTitle("Bael")
         .toolbar {
@@ -183,8 +182,8 @@ struct ProcessingView: View {
                         .background(Color(nsColor: .textBackgroundColor).opacity(0.65))
                 }
             }.clipped()
+            deliveryBar
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { deliveryBar }
         .disabled(model.busy)
         .onChange(of: model.kind) { _, _ in model.invalidate() }
         .onAppear { inputExpanded = !model.hasOutput }

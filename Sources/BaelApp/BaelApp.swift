@@ -7,6 +7,9 @@ import AppKit
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     private static func makeModel() -> AppModel {
         #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--validation-ui"), let defaults=UserDefaults(suiteName:"BaelNativeValidation") {
+            return AppModel(locations:ProjectLocations(defaults:defaults),security:SecurityPreferences(defaults:defaults))
+        }
         if ProcessInfo.processInfo.arguments.contains(where: { ["--capture-closure","--capture-ui","--verify-report-batch","--capture-inspection","--verify-inspection","--capture-session-security","--verify-session-security","--capture-visual","--capture-options-only"].contains($0) }), let defaults = UserDefaults(suiteName:"BaelUICapture") {
             defaults.removePersistentDomain(forName:"BaelUICapture")
             return AppModel(locations:ProjectLocations(defaults:defaults),security:SecurityPreferences(defaults:defaults))

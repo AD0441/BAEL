@@ -114,9 +114,25 @@ enum VisualCapture {
         try await pause()
         guard let view=window.contentView else {return}
         view.layoutSubtreeIfNeeded();window.displayIfNeeded()
-        guard let rep=view.bitmapImageRepForCachingDisplay(in:view.bounds) else {return}
-        let state:[String:Any]=["appActive":NSApp.isActive,"windowKey":window.isKeyWindow,"visible":window.isVisible,"windowID":window.windowNumber]
+        func geometry(_ node:NSView,_ depth:Int=0) -> [[String:Any]] {
+            guard depth<5 else {return []}
+            var rows:[[String:Any]]=[["type":String(describing:type(of:node)),"frame":[node.frame.origin.x,node.frame.origin.y,node.frame.width,node.frame.height],"safeArea":[node.safeAreaInsets.top,node.safeAreaInsets.bottom]]]
+            for child in node.subviews.prefix(8) {rows += geometry(child,depth+1)}
+            return rows
+        }
+        let captureID=UUID().uuidString
+        let state:[String:Any]=["captureID":captureID,"appActive":NSApp.isActive,"windowKey":window.isKeyWindow,"visible":window.isVisible,"windowID":window.windowNumber,"windowSize":[window.frame.width,window.frame.height],"contentSize":[view.bounds.width,view.bounds.height],"layoutSize":[window.contentLayoutRect.width,window.contentLayoutRect.height],"viewGeometry":geometry(view)]
         try JSONSerialization.data(withJSONObject:state,options:[.sortedKeys]).write(to:url.deletingPathExtension().appendingPathExtension("state.json"))
+        if ProcessInfo.processInfo.arguments.contains("--capture-windowserver"), !String(describing:type(of:window)).contains("Popover") {
+            // Hold this state until the external collector finishes this exact capture.
+            let receipt=url.deletingPathExtension().appendingPathExtension("captured")
+            for _ in 0..<600 {
+                if (try? String(contentsOf:receipt,encoding:.utf8)) == captureID {return}
+                try await Task.sleep(for:.milliseconds(50))
+            }
+            throw BaelError.invalid("La captura nativa no se confirmó a tiempo.")
+        }
+        guard let rep=view.bitmapImageRepForCachingDisplay(in:view.bounds) else {return}
         view.effectiveAppearance.performAsCurrentDrawingAppearance { view.cacheDisplay(in:view.bounds,to:rep) }
         if let data=rep.representation(using:.png,properties:[:]) {try data.write(to:url)}
     }

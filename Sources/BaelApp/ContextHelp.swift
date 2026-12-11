@@ -85,10 +85,12 @@ struct StatusMessage: View {
     let tone: StatusTone
     let text: String
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
+        // Keep multiline cautions flexible when the window is resized.
+        Label {
+            Text(text)
+        } icon: {
             Image(systemName: tone.symbol).foregroundStyle(tone.color).accessibilityHidden(true)
-            Text(text).frame(maxWidth: .infinity, alignment: .leading)
-        }.font(.caption).fixedSize(horizontal: false, vertical: true).padding(10)
+        }.font(.caption).padding(10).frame(maxWidth: .infinity, alignment: .leading)
             .background(tone.color.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
     }
 }
