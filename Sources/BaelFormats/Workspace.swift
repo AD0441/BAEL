@@ -168,14 +168,34 @@ public actor Workspace {
         return ProtectedResult(text: nil, sheet: result, date1904: date1904, summary: updated, prepared:ProtectedExport(bytes:bytes,inspection:inspection))
     }
     public func restoreText(_ text: String, categories: Set<TokenCategory>) throws -> Restoration {
-        let old=try current(), result=try TokenEngine.restore(text,categories:categories,vault:old.vault)
-        if old.fingerprint != nil {_ = try commit(old.vault,from:old,action:.restoredData,count:result.restored)}
+        let old=try current()
+        try verifyUnchanged(old)
+        var result=try TokenEngine.restore(text,categories:categories,vault:old.vault)
+        result.historyRecorded=try recordRestoration(old,count:result.restored)
         return result
     }
     public func restoreSheet(_ sheet: Sheet, categories: Set<TokenCategory>, date1904: Bool) throws -> TableRestoration {
-        let old=try current(), result=try TableEngine.restore(sheet,categories:categories,date1904:date1904,vault:old.vault)
-        if old.fingerprint != nil {_ = try commit(old.vault,from:old,action:.restoredData,count:max(0,result.sheet.rows.count-1))}
+        let old=try current()
+        try verifyUnchanged(old)
+        var result=try TableEngine.restore(sheet,categories:categories,date1904:date1904,vault:old.vault)
+        result.historyRecorded=try recordRestoration(old,count:max(0,result.sheet.rows.count-1))
         return result
+    }
+    private func verifyUnchanged(_ old:Session) throws {
+        if let fingerprint=old.fingerprint {
+            guard Data(SHA256.hash(data:try PrivateFiles.read(old.url,maximum:48_000_000))) == fingerprint else {throw BaelError.invalid("La bóveda cambió fuera de esta sesión. Bloquéala y vuelve a abrirla antes de continuar.")}
+        }
+        try Task.checkCancellation()
+    }
+    private func recordRestoration(_ old:Session,count:Int) throws -> Bool {
+        guard old.fingerprint != nil else {return false}
+        do {_ = try commit(old.vault,from:old,action:.restoredData,count:count);return true}
+        catch {
+            // Never hide cancellation or an externally changed/blocked vault.
+            try Task.checkCancellation()
+            try verifyUnchanged(old)
+            return false
+        }
     }
     public func suggestions(in text: String) -> [TextRule] { TokenEngine.suggestions(in: text) }
     public func readWorkbook(_ url: URL) throws -> Workbook { try XLSX.read(url) }

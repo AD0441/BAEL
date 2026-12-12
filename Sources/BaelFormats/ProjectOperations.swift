@@ -108,6 +108,7 @@ extension Workspace {
     }
     public func previewDeletion(ids: Set<UUID>, includingVault: Bool) throws -> DeletionPreview {
         let old=try current()
+        guard !includingVault || old.vault.version != 1 else {throw BaelError.invalid("Esta bóveda anterior puede compartir su clave con otras copias. Elimina la copia como archivo registrado desde la bóveda actual; no se permite borrar la clave desde este formato anterior.")}
         let references=old.vault.governance.artifacts.filter {ids.contains($0.id)}
         guard references.count == ids.count, !ids.isEmpty || includingVault else {throw BaelError.invalid("Selecciona archivos registrados o la bóveda para revisar su eliminación.")}
         let vault=includingVault ? try ManagedFiles.reference(old.url,kind:.technicalRecord) : nil
@@ -116,6 +117,7 @@ extension Workspace {
     }
     public func delete(_ preview: DeletionPreview) throws -> DeletionResult {
         let old=try current()
+        guard preview.vault == nil || old.vault.version != 1 else {throw BaelError.invalid("Esta bóveda anterior puede compartir su clave con otras copias. Elimina la copia como archivo registrado desde la bóveda actual; no se permite borrar la clave desde este formato anterior.")}
         guard old.vault.id == preview.projectID, old.fingerprint == preview.fingerprint,
               preview.artifacts.allSatisfy({old.vault.governance.artifacts.contains($0)}) else {throw BaelError.invalid("La selección cambió. Busca los datos de nuevo antes de continuar.")}
         // Verify the live vault before deleting any associated output.

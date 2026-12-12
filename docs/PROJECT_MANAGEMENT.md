@@ -55,3 +55,7 @@ Consulta también [privacidad](PRIVACY.md), [límites](LIMITATIONS.md) y [prepar
 El uso es general. La integración docente es un ejemplo opcional; no se exige RUT, NRC, periodo ni un esquema académico para usar la herramienta.
 
 Si un respaldo se guarda y verifica pero no se puede registrar su inventario/historial, Bael conserva la copia recuperable, muestra su clave y advierte del resultado parcial. Un fallo de registro no debe dejarte sin una clave recuperable. Reabre el proyecto y revisa el inventario antes de continuar.
+
+Al abrir una bóveda anterior, Bael pide autorizar la carpeta que la contiene para poder conservar la copia cifrada de compatibilidad. Esto no cambia la carpeta predeterminada ni convierte el archivo al abrirlo. Cancelar o elegir otra carpeta cierra la nueva sesión y limpia los datos previamente preparados. Al trasladar una bóveda anterior se conserva su copia compatible antes de convertirla y moverla.
+
+Las bóvedas de formato anterior no pueden eliminar su clave desde esa sesión: puede ser compartida con la bóveda actual. Retira una copia anterior como archivo registrado desde el proyecto actual. La confirmación de eliminación de una clave advierte que afecta a todas las copias que dependan de ella, también las no seleccionadas. Si solo falla guardar el historial por capacidad o permisos, la restauración autorizada permanece disponible con una advertencia; no se ignoran bloqueos, cancelación ni cambios externos del cifrado.

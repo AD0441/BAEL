@@ -105,8 +105,9 @@ struct ProjectManagementView: View {
             }
             WorkPanel {
                 VStack(alignment:.leading,spacing:12) {
-                    Toggle(L10n.text("Incluir la bóveda de este proyecto y su clave del llavero"),isOn:$model.deleteVault)
-                    StatusMessage(tone:.caution,text:L10n.text("Eliminar archivos es distinto de olvidar Recientes. Eliminar la bóveda y su clave impide restaurar desde esta copia. Los respaldos y documentos no seleccionados pueden permanecer."))
+                    Toggle(L10n.text("Incluir la bóveda y su clave compartida del llavero"),isOn:$model.deleteVault).disabled(model.summary?.requiresUpgrade == true)
+                    if model.summary?.requiresUpgrade == true {StatusMessage(tone:.caution,text:L10n.text("Una bóveda anterior puede compartir la clave con la bóveda actual. Desde este formato no se elimina la bóveda y su clave. Gestiona la copia registrada desde el proyecto actual."))}
+                    StatusMessage(tone:.caution,text:L10n.text("Eliminar archivos es distinto de olvidar Recientes. Eliminar la clave impide restaurar todas las bóvedas y copias que usen esa misma clave, aunque no estén seleccionadas. Los respaldos con clave independiente y los documentos externos pueden permanecer."))
                     HStack {Button(L10n.text("Actualizar inventario"),systemImage:"arrow.clockwise") {model.loadManagement()};Button(L10n.text("Retirar del inventario…")) {model.unlinkSelectedArtifacts()}.disabled(model.selectedArtifacts.isEmpty);Spacer();Button(L10n.text("Revisar eliminación…"),systemImage:"trash",role:.destructive) {model.deleteManagedFiles()}.disabled(model.selectedArtifacts.isEmpty && !model.deleteVault)}
                 }
             }

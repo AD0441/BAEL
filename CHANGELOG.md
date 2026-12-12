@@ -14,6 +14,10 @@
 - Permiso explícito de la carpeta de bóvedas anteriores para conservar la copia de compatibilidad. Cancelar o elegir otra carpeta cierra la nueva sesión y limpia la vista previa anterior; trasladar una bóveda anterior conserva primero su copia compatible.
 - Contenido nativo restablecido y controles de revisión/guardado visibles al tamaño mínimo, conservando la composición A.
 
+- Las copias de formato anterior no pueden eliminar la clave compartida. La confirmación explica el efecto sobre todas las copias dependientes.
+- Los vacíos y las referencias ya suprimidas no vinculan registros independientes; desbloquear recupera la autorización de carpeta necesaria.
+- Restauración disponible con advertencia si solo falla guardar el historial, incluso al límite de capacidad o con almacenamiento de solo lectura; restricciones y cambios externos siguen bloqueando.
+
 ### Seguridad y distribución
 - Restricciones aplicadas a texto, tablas y Word; autenticación nueva para acciones sensibles, revalidación de selecciones y rechazo de cambios ambiguos sobre referencias compartidas.
 - Identidad y hash de archivos antes de eliminar, fallos parciales y borrado de clave comprobado; retirar del inventario no elimina archivos.

@@ -21,6 +21,13 @@
     "passed" : true
   },
   {
+    "capture" : "history-warning-en-minimum-dark",
+    "missing" : [
+
+    ],
+    "passed" : true
+  },
+  {
     "capture" : "batch-human-review-es-minimum",
     "missing" : [
 

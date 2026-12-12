@@ -120,6 +120,7 @@ extension AppModel {
             alert.messageText=L10n.text("Revisar eliminación irreversible")
             let names=preview.artifacts.prefix(10).map {URL(fileURLWithPath:$0.path).lastPathComponent}.joined(separator:"\n")
             alert.informativeText=L10n.text("Archivos seleccionados: \(preview.artifacts.count). Bóveda y clave: \(vault ? L10n.text("Sí") : L10n.text("No")). Otras copias y respaldos pueden permanecer. No se garantiza borrado físico. Si se elimina la bóveda y su clave, esta copia dejará de permitir la restauración.")+"\n\n"+names
+            if vault {alert.informativeText += "\n\n"+L10n.text("La clave es compartida: al eliminarla quedarán irrecuperables TODAS las bóvedas y copias que dependan de ella, incluidas copias no seleccionadas. Los respaldos portátiles con otra clave no se eliminan por esta acción.")}
             alert.addButton(withTitle:L10n.text("Eliminar selección"));alert.addButton(withTitle:L10n.text("Cancelar"))
             guard alert.runModal() == .alertFirstButtonReturn else {self.status="Eliminación cancelada. No se modificaron los archivos.";return}
             let result=try await self.performConfirmedDeletion(preview,expectedRevision:expected)

@@ -245,6 +245,7 @@ struct ProcessingView: View {
     private var deliveryBar: some View {
         VStack(alignment: .leading, spacing: 12) {
             if model.hasOutput {
+                if restoring && model.restorationHistoryWarning {StatusMessage(tone:.caution,text:L10n.text("Los datos se restauraron, pero no se pudo guardar el historial. La bóveda no cambió. Revisa su capacidad y permisos; este resultado no tiene una operación registrada."))}
                 StatusMessage(tone:.caution,text:restoring ? ReviewWarnings.human : ReviewWarnings.context)
                 HStack(spacing: 8) {
                     Toggle(L10n.text("He revisado el resultado y las incidencias"), isOn: $model.reviewed).toggleStyle(.checkbox)

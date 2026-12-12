@@ -44,6 +44,9 @@ enum ClosureCapture {
             model.projectManagement?.artifacts=[ManagedArtifact(kind:.restoredFile,path:"/Ejemplos/Bael/Informe-Clara-Modelo.docx",bookmark:Data(),sha256:Data(repeating:0,count:32),fileNumber:0,volume:0,bytes:1024)]
             if let id=model.projectManagement?.artifacts.first?.id {model.artifactStates[id] = .changed}
             try await VisualCapture.capture(window,to:directory.appendingPathComponent("files-es-light.png"))
+            model.summary?.requiresUpgrade=true
+            try await VisualCapture.capture(window,to:directory.appendingPathComponent("legacy-key-guard-es-light.png"))
+            model.summary?.requiresUpgrade=false
             model.managementSection = .data
             model.dataQuery="Clara Modelo";model.dataMatches=try await model.service.findData(model.dataQuery)
             if let match=model.dataMatches.first {model.chooseMatch(match)}
@@ -64,6 +67,10 @@ enum ClosureCapture {
             model.outputSheet=try await model.service.restoreSheet(try requireSheet(result.sheet),categories:Set(TokenCategory.allCases),date1904:false).sheet
             model.reviewed=false
             try await VisualCapture.capture(window,to:directory.appendingPathComponent("human-review-en-dark.png"))
+            theme("en",dark:true,minimum:true);try await settle(model)
+            model.restorationHistoryWarning=true
+            try await VisualCapture.capture(window,to:directory.appendingPathComponent("history-warning-en-minimum-dark.png"))
+            model.restorationHistoryWarning=false
             theme("es",dark:false,minimum:true);model.page = .reports;try await settle(model)
             model.reportResult=ReportBatchResult(output:URL(fileURLWithPath:"/Ejemplos/Bael/Resultados ficticios"),reports:[ReportOutcome(id:"synthetic",file:"Informe-Clara-Modelo.docx",state:.restored,references:2,unknown:[],message:"Word y PDF restaurados. Revisa la composición del PDF.",pdf:true)],cancelled:false)
             try await VisualCapture.capture(window,to:directory.appendingPathComponent("batch-human-review-es-minimum.png"))

@@ -32,6 +32,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     var columns: [EditableRule] = []
     var categories = Set(TokenCategory.allCases)
     var outputText: String?
+    var restorationHistoryWarning=false
     var outputSheet: Sheet?
     var protectedExport: ProtectedExport?
     var treatmentReceipt: TreatmentReceipt?
@@ -131,7 +132,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         noteActivity()
     }
     func invalidate() {
-        revision += 1; protectedExport = nil; treatmentReceipt = nil; deliveredURL = nil; outputText = nil; outputSheet = nil; reviewed = false; issues = []
+        revision += 1; restorationHistoryWarning=false; protectedExport = nil; treatmentReceipt = nil; deliveredURL = nil; outputText = nil; outputSheet = nil; reviewed = false; issues = []
     }
     func clearSensitive() {
         projectManagement=nil;treatmentDraft=TreatmentFile();artifactStates=[:];selectedArtifacts=[];deleteVault=false;deletionResult=nil
@@ -234,7 +235,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     }
     func unlock() {
         guard let url = lockedURL else { openProject(); return }
-        run { let summary = try await self.service.open(url); try Task.checkCancellation(); self.summary = summary; self.noteActivity(); self.lockStatus=nil; self.remember(summary.url); self.status = "Bóveda desbloqueada." }
+        openProject(at:url)
     }
     func lock(message: LocalizedMessage = "Bóveda bloqueada.") {
         authorization.cancel();task?.cancel();lockStatus=message
@@ -298,7 +299,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
                 if restoring {
                     let result = try await self.service.restoreText(input, categories: categories); try Task.checkCancellation()
                     guard currentRevision == self.revision else { return }
-                    self.outputText = result.text; self.issues = result.unknown
+                    self.outputText = result.text; self.issues = result.unknown; self.restorationHistoryWarning = !result.historyRecorded
                     self.status = "\(result.restored) referencias restauradas · \(result.unknown.count) incidencias."
                 } else {
                     let result = try await self.service.protectText(input, rules: rules); try Task.checkCancellation()
@@ -311,7 +312,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
                 if restoring {
                     let result = try await self.service.restoreSheet(sheet, categories: categories, date1904: date1904); try Task.checkCancellation()
                     guard currentRevision == self.revision else { return }
-                    self.outputSheet = result.sheet; self.issues = result.issues; self.status = "Tabla restaurada. Revisa las incidencias antes de exportar."
+                    self.outputSheet = result.sheet; self.issues = result.issues; self.restorationHistoryWarning = !result.historyRecorded; self.status = "Tabla restaurada. Revisa las incidencias antes de exportar."
                 } else {
                     let result = try await self.service.protectSheet(sheet, rules: columns.map(\.rule), date1904: date1904); try Task.checkCancellation()
                     guard currentRevision == self.revision else { return }

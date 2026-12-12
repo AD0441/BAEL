@@ -15,6 +15,7 @@ let requirements: [(String, [String])] = [
     ("context-review-es-light", ["proteger datos", "seudonimizado", "he revisado", "guardar resultado"]),
     ("context-review-en-minimum-dark", ["protect data", "pseudonymized", "i have reviewed", "save result"]),
     ("human-review-en-dark", ["restore data", "review reports", "i have reviewed", "save result"]),
+    ("history-warning-en-minimum-dark", ["history could not be saved", "review reports", "i have reviewed", "save result"]),
     ("batch-human-review-es-minimum", ["restaurar informes", "revisa los informes", "confirmo que la carpeta", "restaurar lote"])
 ]
 func normalized(_ text: String) -> String {

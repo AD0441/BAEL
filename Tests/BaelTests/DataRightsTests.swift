@@ -10,6 +10,33 @@ struct DataRightsTests {
         let safe=try TableEngine.protect(sheet,rules:[ColumnRule(.tokenize,.person),ColumnRule(.tokenize,.rut),ColumnRule(.remove,.value)],vault:&vault)
         return (vault,safe)
     }
+    @Test func blankTokenizedCellsDoNotLinkIndependentRecords() throws {
+        var vault=Vault(name:"Vacíos sintéticos")
+        let original=Sheet(name:"Datos",rows:[[.text("Nombre"),.text("Dato opcional"),.text("Retirado")],[.text("Persona Uno"),.blank,.text("Campo A")],[.text("Persona Dos"),.blank,.text("Campo B")]])
+        let safe=try TableEngine.protect(original,rules:[ColumnRule(.tokenize,.person),ColumnRule(.tokenize,.value),ColumnRule(.remove,.value)],vault:&vault)
+        let id=try #require(vault.records.first?.id)
+        let match=try #require(DataRights.matches(id,in:vault).first(where:{if case .record=$0.target {return true};return false}))
+        #expect(!match.shared && match.recordIDs == [id])
+        try DataRights.apply(.block,to:match,vault:&vault)
+        #expect(vault.governance.blockedRecords == [id])
+        let other=Sheet(name:safe.name,rows:[safe.rows[0],safe.rows[2]])
+        #expect(try TableEngine.restore(other,vault:vault).sheet.rows == [original.rows[0],original.rows[2]])
+        let fresh=try #require(DataRights.matches(id,in:vault).first(where:{if case .record=$0.target {return true};return false}))
+        try DataRights.apply(.suppress,to:fresh,vault:&vault)
+        #expect(vault.records.count == 1)
+        #expect(try TableEngine.restore(other,vault:vault).sheet.rows == [original.rows[0],original.rows[2]])
+    }
+    @Test func suppressingASharedFieldDoesNotPreventLaterBlockingOneRecord() throws {
+        var (vault,_)=try fixture()
+        let name=try #require(DataRights.matches("Persona Ejemplo",in:vault).first)
+        try DataRights.apply(.suppress,to:name,confirmingSharedUses:true,vault:&vault)
+        let id=try #require(vault.records.first?.id)
+        let record=try #require(DataRights.matches(id,in:vault).first(where:{if case .record=$0.target {return true};return false}))
+        #expect(!record.shared)
+        try DataRights.apply(.block,to:record,vault:&vault)
+        #expect(vault.governance.blockedRecords == [id])
+        #expect(vault.governance.blockedTokens.isDisjoint(with:vault.governance.revokedTokens))
+    }
     @Test func sharedNamesRequireExplicitScopeAndDoNotMergePeople() throws {
         var (vault,safe)=try fixture()
         let match=try #require(DataRights.matches("Persona Ejemplo",in:vault).first)

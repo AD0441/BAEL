@@ -689,3 +689,15 @@
 "La comprobación sintética no pasó." = "La comprobación sintética no pasó.";
 
 "No se pudo completar la comprobación sintética." = "No se pudo completar la comprobación sintética.";
+
+"Esta bóveda anterior puede compartir su clave con otras copias. Elimina la copia como archivo registrado desde la bóveda actual; no se permite borrar la clave desde este formato anterior." = "Esta bóveda anterior puede compartir su clave con otras copias. Elimina la copia como archivo registrado desde la bóveda actual; no se permite borrar la clave desde este formato anterior.";
+
+"Incluir la bóveda y su clave compartida del llavero" = "Incluir la bóveda y su clave compartida del llavero";
+
+"Una bóveda anterior puede compartir la clave con la bóveda actual. Desde este formato no se elimina la bóveda y su clave. Gestiona la copia registrada desde el proyecto actual." = "Una bóveda anterior puede compartir la clave con la bóveda actual. Desde este formato no se elimina la bóveda y su clave. Gestiona la copia registrada desde el proyecto actual.";
+
+"Eliminar archivos es distinto de olvidar Recientes. Eliminar la clave impide restaurar todas las bóvedas y copias que usen esa misma clave, aunque no estén seleccionadas. Los respaldos con clave independiente y los documentos externos pueden permanecer." = "Eliminar archivos es distinto de olvidar Recientes. Eliminar la clave impide restaurar todas las bóvedas y copias que usen esa misma clave, aunque no estén seleccionadas. Los respaldos con clave independiente y los documentos externos pueden permanecer.";
+
+"La clave es compartida: al eliminarla quedarán irrecuperables TODAS las bóvedas y copias que dependan de ella, incluidas copias no seleccionadas. Los respaldos portátiles con otra clave no se eliminan por esta acción." = "La clave es compartida: al eliminarla quedarán irrecuperables TODAS las bóvedas y copias que dependan de ella, incluidas copias no seleccionadas. Los respaldos portátiles con otra clave no se eliminan por esta acción.";
+
+"Los datos se restauraron, pero no se pudo guardar el historial. La bóveda no cambió. Revisa su capacidad y permisos; este resultado no tiene una operación registrada." = "Los datos se restauraron, pero no se pudo guardar el historial. La bóveda no cambió. Revisa su capacidad y permisos; este resultado no tiene una operación registrada.";

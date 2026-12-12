@@ -29,3 +29,5 @@ Seguridad de sesión 0.6.0 observa solo tiempos de actividad local, nunca conten
 
 
 Gestión 0.7.0: contenido cifrado 2 y copia anterior con la misma clave del llavero; la app anterior no abre el contenido nuevo. Hasta 5.000 referencias y 8 MB de JSON de gestión dentro de los 32 MB de bóveda; 128 MB por archivo normal asociado; 1.000 eventos, 100 visibles; 16.000 bytes por campo de ficha y corrección. La consulta exacta devuelve hasta 200 coincidencias y cubre solo correspondencias/campos retirados guardados. Las acciones ambiguas sobre registros completos se rechazan. Rectificar o suprimir no actualiza salidas anteriores ni respaldos externos. El inventario no es una búsqueda de todo el disco. El historial local no es firmado ni inalterable. [Guía](PROJECT_MANAGEMENT.md).
+
+Un respaldo portátil solo se considera listo cuando recibes y guardas su clave y compruebas la recuperación. Una cancelación tardía puede dejar un archivo cifrado sin haber entregado la clave: no lo uses como respaldo confirmado; crea y verifica uno nuevo antes de eliminar el original. El original no se modifica por esa cancelación.

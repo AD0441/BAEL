@@ -689,3 +689,15 @@
 "La comprobación sintética no pasó." = "The synthetic check did not pass.";
 
 "No se pudo completar la comprobación sintética." = "Could not complete the synthetic check.";
+
+"Esta bóveda anterior puede compartir su clave con otras copias. Elimina la copia como archivo registrado desde la bóveda actual; no se permite borrar la clave desde este formato anterior." = "This earlier vault may share its key with other copies. Delete the registered copy from the current vault; this earlier format cannot remove the key.";
+
+"Incluir la bóveda y su clave compartida del llavero" = "Include the vault and its shared Keychain key";
+
+"Una bóveda anterior puede compartir la clave con la bóveda actual. Desde este formato no se elimina la bóveda y su clave. Gestiona la copia registrada desde el proyecto actual." = "An earlier vault may share the current vault’s key. This format cannot delete the vault and key together. Manage the registered copy from the current project.";
+
+"Eliminar archivos es distinto de olvidar Recientes. Eliminar la clave impide restaurar todas las bóvedas y copias que usen esa misma clave, aunque no estén seleccionadas. Los respaldos con clave independiente y los documentos externos pueden permanecer." = "Deleting files differs from forgetting Recents. Deleting the key prevents restoration from every vault and copy using that same key, including unselected copies. Backups with independent keys and external documents may remain.";
+
+"La clave es compartida: al eliminarla quedarán irrecuperables TODAS las bóvedas y copias que dependan de ella, incluidas copias no seleccionadas. Los respaldos portátiles con otra clave no se eliminan por esta acción." = "The key is shared: deleting it makes ALL vaults and copies that depend on it unrecoverable, including unselected copies. Portable backups using another key are not deleted by this action.";
+
+"Los datos se restauraron, pero no se pudo guardar el historial. La bóveda no cambió. Revisa su capacidad y permisos; este resultado no tiene una operación registrada." = "The data was restored, but the history could not be saved. The vault is unchanged. Check its capacity and permissions; this result has no recorded operation.";

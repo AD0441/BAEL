@@ -30,3 +30,5 @@ Session security 0.6.0 observes app-local activity timestamps only, never key co
 
 
 Management 0.7.0: encrypted payload 2, with a pre-upgrade copy sharing the existing Keychain key. Earlier apps cannot open the new payload. At most 5,000 file references and 8 MB of management JSON within the vault’s 32 MB limit; 128 MB per linked regular file; 1,000 history events, 100 shown; 16,000 bytes per treatment text field and correction. Exact lookup returns at most 200 matches and covers stored mappings/removed fields only. Ambiguous whole-record changes are rejected. Corrections and erasure do not update earlier outputs or external backups. Inventory is not a full-disk search. Local history is neither signed nor tamper-proof. [Guide](PROJECT_MANAGEMENT.en.md).
+
+A portable backup is ready only after you receive and save its key and verify recovery. A late cancellation may leave an encrypted file whose key was not delivered: do not treat it as a confirmed backup; create and verify another before deleting the original. Such cancellation does not change the original.

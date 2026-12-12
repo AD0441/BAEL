@@ -17,7 +17,8 @@ public enum DataRights {
         try vault.validate()
         guard !query.isEmpty, query.utf8.count <= 16_000 else { return [] }
         let selectedRecord = vault.records.first { $0.id == query }
-        let selectedTokens = Set(selectedRecord?.emitted.values.map(\.display) ?? [])
+        let liveTokens=Set(vault.mappings.map(\.id))
+        let selectedTokens = Set(selectedRecord?.emitted.values.map(\.display).filter {TokenEngine.isToken($0) && liveTokens.contains($0)} ?? [])
         let mappings = vault.mappings.filter { $0.id == query || $0.original.display.utf8.elementsEqual(query.utf8) || selectedTokens.contains($0.id) }
         guard mappings.count <= 200 else { throw BaelError.invalid("Hay demasiadas coincidencias. Busca por _SAFE_ID o por un identificador más específico.") }
         let wanted = Set(mappings.map(\.id))
@@ -64,7 +65,8 @@ public enum DataRights {
         case .mapping(let token): tokens=[token]; record=nil
         case .removed(let id,_), .record(let id):
             record=id
-            tokens=Set(updated.records.first(where:{$0.id == id})?.emitted.values.map(\.display).filter(TokenEngine.isToken) ?? [])
+            let liveTokens=Set(updated.mappings.map(\.id))
+            tokens=Set(updated.records.first(where:{$0.id == id})?.emitted.values.map(\.display).filter {TokenEngine.isToken($0) && liveTokens.contains($0)} ?? [])
         }
         switch decision {
         case .correct(let value):

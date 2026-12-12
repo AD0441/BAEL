@@ -38,6 +38,26 @@ struct ProjectOperationsTests {
         #expect(try await workspace.management().artifacts.isEmpty) // Cannot delete original project's files.
         #expect(try await workspace.restoreText(token,categories:[.person]).text == "Persona de prueba")
     }
+    @Test func openingACompatibilityCopyCannotDeleteTheSharedKeyOfTheCurrentVault() async throws {
+        let folder=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        defer {try? FileManager.default.removeItem(at:folder)}
+        var legacy=Vault(name:"Clave compartida sintética")
+        let token=try TokenEngine.token(for:.text("Persona Sintética"),category:.person,scope:"text",vault:&legacy)
+        legacy.version=1;legacy.management=nil
+        let key=VaultCipher.key(),file=folder.appendingPathComponent("Actual.bael")
+        try KeychainStore.save(key,id:legacy.id);defer {KeychainStore.delete(id:legacy.id)}
+        try PrivateFiles.create(VaultCipher.seal(legacy,key:key),to:file)
+        let primary=Workspace();_ = try await primary.open(file);_ = try await primary.updateTreatment(TreatmentFile())
+        let copy=try #require(await primary.management().artifacts.first(where:{$0.kind == .compatibilityVault}))
+        let previous=Workspace();_ = try await previous.open(URL(fileURLWithPath:copy.path))
+        await #expect(throws:(any Error).self) {try await previous.previewDeletion(ids:[],includingVault:true)}
+        #expect(try KeychainStore.load(id:legacy.id) == key)
+        let preview=try await primary.previewDeletion(ids:[copy.id],includingVault:false)
+        let result=try await primary.delete(preview)
+        #expect(result.complete && !result.keyRemoved && result.removed == [copy.id])
+        #expect(try await primary.restoreText(token,categories:[.person]).text == "Persona Sintética")
+    }
     @Test func relocatingALegacyVaultKeepsItsCompatibleCopyAndProducesAWritableModernSession() async throws {
         let folder=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)

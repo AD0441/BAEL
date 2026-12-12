@@ -55,3 +55,7 @@ See [privacy](PRIVACY.en.md), [limitations](LIMITATIONS.en.md), [institutional r
 The tool is general-purpose. Teacher reporting is an optional example; no RUT, NRC, reporting period or academic schema is required to use it.
 
 If a backup is saved and verified but inventory/history registration fails, Bael keeps the recoverable copy, displays its key and warns about the partial result. A bookkeeping failure must not leave you without a recovery key. Reopen the project and review the inventory before continuing.
+
+Before opening a legacy vault for updates, Bael asks you to authorize its containing folder so it can preserve the encrypted compatibility copy. This does not change the default vault folder or convert the file on opening. Cancelling or choosing a different folder closes the new session and clears previously prepared data. Relocating a legacy vault preserves its compatible copy before conversion and movement.
+
+Earlier-format vaults cannot delete their key from that session: the key may be shared with the current vault. Remove an earlier copy as a registered file from the current project. Key-deletion confirmation warns that it affects every dependent copy, including unselected copies. If only history persistence fails due to capacity or permissions, authorized restoration remains available with a warning; restrictions, cancellation and external ciphertext changes are still enforced.

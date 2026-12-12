@@ -18,6 +18,7 @@ NAMES = (
     "data-en-minimum-dark", "history-en-dark", "scope-es-minimum-dark",
     "context-review-es-light", "context-review-en-minimum-dark",
     "human-review-en-dark", "batch-human-review-es-minimum", "management-help-es",
+    "legacy-key-guard-es-light", "history-warning-en-minimum-dark",
 )
 
 
@@ -82,7 +83,7 @@ def collect(app: Path, target: Path) -> None:
     if not (source / "capture-scope.txt").exists():
         raise RuntimeError("Fixture cleanup was not confirmed.")
     shutil.copyfile(source / "capture-scope.txt", target / "capture-scope.txt")
-    print("Collected all 11 synthetic states. Functional and accessibility acceptance are separate.")
+    print("Collected all 13 synthetic states. Functional and accessibility acceptance are separate.")
 
 
 if __name__ == "__main__":

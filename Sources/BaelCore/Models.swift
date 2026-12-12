@@ -127,8 +127,10 @@ public struct Restoration: Sendable {
     public var text: String
     public var restored: Int
     public var unknown: [String]
+    public var historyRecorded=false
 }
 public struct TableRestoration: Sendable {
     public var sheet: Sheet
     public var issues: [String]
+    public var historyRecorded=false
 }
