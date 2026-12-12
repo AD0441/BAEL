@@ -17,7 +17,7 @@ Bael’s supplier remains responsible for the product and the actual services it
 
 ## Readiness
 
-Version 0.7.0 is a local closure candidate. Final status depends on checks, native review and delivery recorded in [STATUS.md](STATUS.md) and [VALIDATION.md](VALIDATION.md). Do not describe it as legally certified, anonymous, comprehensively audited or notarized without the corresponding evidence.
+Version 0.7.0/build11 has a local delivery with completed tests and native lifecycle, within the scope recorded in [STATUS.md](STATUS.md) and [VALIDATION.md](VALIDATION.md). Do not describe it as legally certified, anonymous, comprehensively audited or notarized without the corresponding evidence.
 
 The user deferred Apple Developer, Developer ID signing, notarization/stapling, Gatekeeper checks on another Mac and commercial publication. Packaging accepts a configurable identity; ad hoc remains the default. A future signing change requires retesting Keychain access, upgrades and recovery.
 

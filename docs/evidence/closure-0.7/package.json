@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "version": "0.7.0",
-  "build": "8",
+  "build": "11",
   "configuration": "Release",
   "archive": "dist/Bael-0.7.0.zip",
-  "bytes": 1455689,
-  "sha256": "1f23e3b6a806dc34b211109090ef119b419d023206d00c264e16647e7964575a",
+  "bytes": 1469008,
+  "sha256": "ece3d2acc44181b681ed21cd960b3b84fee96e993db897eee0a4b3e8cc33ed33",
   "strictSignatureVerifiedAfterExtraction": true,
   "signing": "ad hoc",
   "notarized": false,
@@ -21,7 +21,7 @@
   "licensesBundled": true,
   "debugClosureHarnessExcluded": true,
   "systemLibrariesOnly": true,
-  "nativeAcceptance": "pending: locked desktop",
-  "installed": false,
-  "sourceCommit": "90e0aa3100e03f2dd2ddab4a121d3b288ed45a6d"
+  "nativeAcceptance": "Completed synthetic lifecycle in Debug10; final Debug11 safety guards tested; visual base13 plus2 separately identified AppKit supplements approved.",
+  "installed": true,
+  "sourceCommit": "2035497fc5693042be4693621f0c2dc612bf72a1"
 }

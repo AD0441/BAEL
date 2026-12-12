@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.en.md)
 
-## 0.7.0 · 2026-12-11 · candidata de cierre
+## 0.7.0 · 2026-12-11 · build 11 · entrega local
 
 ### Añadido
 - Gestión por proyecto: ficha cifrada, fecha de revisión, inventario de archivos y eliminación controlada, consulta/extractos y decisiones verificadas sobre datos, historial técnico limitado.

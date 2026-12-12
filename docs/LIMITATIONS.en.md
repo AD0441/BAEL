@@ -1,4 +1,4 @@
-# Bael 0.7.0 limits · closure candidate
+# Bael 0.7.0 limits
 
 [Español](LIMITATIONS.md)
 

@@ -1,4 +1,6 @@
-# Revisión de la candidata 0.7.0
+# Revisión histórica de la candidata 0.7.0
+
+Superada por la [revisión interna final aprobada](CLOSURE_CODE_REVIEW.md) y la [aceptación nativa completada](VALIDATION.md). Los pendientes de este documento describen el punto anterior, no el estado vigente.
 
 11 de diciembre de 2026. Revisión del principal sobre los cambios desde `9b6cddf`; no es una auditoría externa ni una aceptación visual independiente. Resultado: **mantener candidata; aceptación nativa requerida antes de integrar/instalar/etiquetar como cerrada**.
 

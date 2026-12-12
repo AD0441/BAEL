@@ -1,4 +1,4 @@
-# Límites de 0.7.0 · candidata
+# Límites de Bael 0.7.0
 
 - Seudonimización reversible, sin garantía de anonimato. No evaluación estadística de reidentificación ni clasificación semántica mediante IA.
 - Protección de texto UTF-8 y libros XLSX sin contraseña. Una hoja seleccionada por operación; primera fila como encabezado único. No reconstrucción del estilo, gráficos, comentarios o estructura original de Excel.

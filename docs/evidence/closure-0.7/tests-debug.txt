@@ -1,146 +1,281 @@
-◇ Suite VaultTests started.
-◇ Suite InspectionTests started.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SessionTests started.
+◇ Suite ProjectOperationsTests started.
+◇ Suite ManagedFilesTests started.
+◇ Suite DataRightsTests started.
+◇ Suite FileIntegrityTests started.
+◇ Suite ProjectBookmarkTests started.
+◇ Suite SessionSecurityTests started.
+◇ Suite CapacityTests started.
 ◇ Suite UnicodeTests started.
-◇ Suite GraphemeTests started.
+◇ Suite TokenTests started.
 ◇ Suite TeacherReportEndToEndTests started.
 ◇ Suite StorageBudgetTests started.
-◇ Suite TableTests started.
-◇ Suite CapacityTests started.
-◇ Suite ProjectOperationsTests started.
-◇ Suite ProjectBookmarkTests started.
+◇ Suite LocalizationTests started.
+◇ Suite LegacyOpeningTests started.
+◇ Suite InspectionTests started.
+◇ Suite ManagementPersistenceTests started.
 ◇ Suite BoundaryTests started.
 ◇ Suite ReportBatchTests started.
-◇ Suite LocalizationTests started.
-◇ Suite ProjectFileTests started.
-◇ Suite DataRightsTests started.
-◇ Suite TokenTests started.
-◇ Suite ManagementAuthorizationTests started.
-◇ Suite ManagedFilesTests started.
+◇ Suite RestorationJournalTests started.
 ◇ Suite AIWordBatchTests started.
-◇ Suite ManagementPersistenceTests started.
-◇ Suite FileIntegrityTests started.
-◇ Suite IndependentFixtureTests started.
-◇ Suite SessionSecurityTests started.
 ◇ Suite FormatTests started.
-◇ Suite SessionTests started.
+◇ Suite ManagementAuthorizationTests started.
+◇ Suite IndependentFixtureTests started.
+◇ Suite TableTests started.
+◇ Suite GraphemeTests started.
+◇ Suite ProjectFileTests started.
+◇ Test removingInventoryReferencesNeverDeletesTheUnderlyingFile() started.
+◇ Suite VaultTests started.
+◇ Test "cancelling a session change locks UI and workspace together" started.
+◇ Test unrelatedFileAtSamePathIsNeverDeleted() started.
+◇ Test realLegacyProjectMigratesAndRecoversItsManagement() started.
+◇ Test privateWritesDoNotFollowLinksAndRemoveOnlyTheRegisteredFile() started.
+◇ Test backupRecoveryAcceptsOnlyItsOriginalManifestAndBlockedWordCannotEscape() started.
+◇ Test blankTokenizedCellsDoNotLinkIndependentRecords() started.
+◇ Test removingOneStoredFieldDoesNotDeleteTheRecordOrSharedName() started.
+◇ Test extractIsScopedAndBookkeepingFailureCannotLoseTheRecoveryKey() started.
+◇ Test relocatingALegacyVaultKeepsItsCompatibleCopyAndProducesAWritableModernSession() started.
+◇ Test suppressingASharedFieldDoesNotPreventLaterBlockingOneRecord() started.
+◇ Test correctionAndSuppressionPreserveOtherIdentifiersAndPersist() started.
+◇ Test blockedReferencesAlsoPreventWordRestoration() started.
+◇ Test sharedNamesRequireExplicitScopeAndDoNotMergePeople() started.
+◇ Test "file import and new exports keep original bytes intact" started.
+◇ Test "recent project bookmarks persist and update without storing document contents" started.
+◇ Test "maximum text positions including record IDs fit the XML parser budget" started.
+◇ Test deletingAConvertedCompatibilityCopyPreservesTheMainKeyUnlessGloballyRevoked() started.
+◇ Test "canonically equivalent spellings keep their original UTF8 bytes" started.
+◇ Test "restoration never processes a restored original again" started.
+◇ Test "selective restoration preserves other categories and unknown tokens" started.
+◇ Test "input positions over budget fail before creating records" started.
+◇ Test "capacity errors identify the actual cause" started.
+◇ Test "large workbook with a new ID column remains reloadable" started.
+◇ Test changedOutputPreventsProjectDeletionAndSuccessfulRetryRemovesItsKey() started.
+◇ Test "reserved delimiters are rejected before protection" started.
+◇ Test openingACompatibilityCopyCannotDeleteTheSharedKeyOfTheCurrentVault() started.
+◇ Test "repeated removed shared strings are bounded before JSON encoding" started.
 ◇ Test "original Excel through existing teacher generator to restored Word and PDF" started.
-✔ Test "canonically equivalent spellings keep their original UTF8 bytes" passed after 0.266 seconds.
-✔ Test "restores removed fields after reordering rows and adding analysis columns" passed after 0.266 seconds.
-✔ Test "a fragment cannot consume only part of a grapheme" with 3 test cases passed after 0.266 seconds.
-✔ Test "counts every residual pattern and excludes complete tokens" passed after 0.266 seconds.
-✔ Test "selective table restore keeps removed RUT out of output" passed after 0.266 seconds.
-✔ Test "typed cells survive protection and restoration" passed after 0.266 seconds.
-✔ Test "authenticated ciphertext contains no original plaintext and round trips" passed after 0.266 seconds.
-✔ Test "known tokens cannot be reassigned to a different record" passed after 0.266 seconds.
-✔ Test "ambiguous or unknown record IDs fail closed" with 3 test cases passed after 0.266 seconds.
-✔ Test "ciphertext tampering and metadata tampering are rejected" passed after 0.266 seconds.
-✔ Test "column reordering follows headers rather than positions" passed after 0.266 seconds.
-✔ Test "no exact matches cannot be presented as protected text" passed after 0.266 seconds.
-✔ Test "inspects complete output including retained headers and more than 500 repetitions" passed after 0.266 seconds.
-✔ Test "capacity errors identify the actual cause" passed after 0.266 seconds.
-✔ Test "atomic file save reopens and enforces bounded reads" passed after 0.266 seconds.
-✔ Test "inspected frozen bytes are saved and receipt contains only descriptive metadata" passed after 0.266 seconds.
+◇ Test "broken token beside a valid token is still an incident" started.
+◇ Test "display language does not change persisted aliases or restored values" started.
+◇ Test "dictionaries are isolated by category and scope" started.
+◇ Test "protection uses exact longest matches and stable project tokens" started.
+◇ Test cancelledOrMismatchedFolderClosesTheNewSessionAndClearsOldPreparedData() started.
+◇ Test "denied and cancelled authorization cannot leave an older restored preview" started.
+◇ Test "capacity messages explain the true limit in both languages" started.
+◇ Test "a batch authorizes once and denied authorization creates no output" started.
+◇ Test "review and forgetting recents preserve the vault file" started.
+◇ Test "backup authorization protects both the encrypted file and its recovery key" started.
+◇ Test "late successful authorization after a lock cannot restore or reopen the session" started.
+◇ Test "inspects complete output including retained headers and more than 500 repetitions" started.
+◇ Test unlockingAnUnconvertedVaultRequestsItsParentAgainBeforeWriting() started.
+◇ Test "changing input during authentication invalidates the pending restoration" started.
+◇ Test "local suggestions do not invent person detection" started.
+◇ Test "messages translate while interpolated data stays opaque" started.
+◇ Test oldPayloadVersionCannotSilentlyCarryNewControls() started.
+◇ Test "XLSX receipt hashes the actual package and omits all original labels" started.
+◇ Test "inspected frozen bytes are saved and receipt contains only descriptive metadata" started.
+◇ Test "counts every residual pattern and excludes complete tokens" started.
+◇ Test "security preferences validate and persist safe choices" started.
+◇ Test "unlocking updates last-opening metadata after the ordered actor lock" started.
+◇ Test "rejects an unrecognized first column rather than silently skipping user data" started.
+◇ Test "128 input columns remain readable after adding record ID" started.
+◇ Test legacyPayloadOpensWithoutInventingDeclarations() started.
+◇ Test "restoration requires a fresh authorization and returns originals only after approval" started.
+◇ Test "generated header collision is rejected before changing vault" started.
+◇ Test "failed destination cannot return a completed receipt" started.
+◇ Test "rejects swapped teachers and foreign vaults" started.
+◇ Test "token expansion is bounded to a reloadable result" started.
+◇ Test "manifest rejects traversal and symbolic links" started.
+◇ Test retentionAndHistoryHaveExplicitBounds() started.
+◇ Test "input invalidation clears delivery evidence and blocks export" started.
+◇ Test "record IDs fit when data has nearly 100000 positions" started.
+◇ Test "restores split runs tables headers and footers without replacing styles" started.
+◇ Test "rejects external links entity declarations and macro packages" started.
+◇ Test "inactivity uses app activity and clears output at the deadline" started.
+◇ Test "profile exports schema aliases and no original cell identities" started.
+◇ Test "does not bypass nested or broken manifest files" started.
+◇ Test "unknown tokens block export and cancellation prevents a new output folder" started.
+◇ Test "validates identity hashes and avoids source overwrite" started.
+◇ Test "CDATA cell text is preserved instead of silently discarded" started.
+◇ Test "restores arbitrary AI Word folders without RUT NRC period or manifest" started.
+◇ Test "detects a changed AI document and never falls back from an invalid manifest" started.
+◇ Test readOnlyStorageDoesNotPreventRestorationButExternalChangesStillDo() started.
+◇ Test "unknown and incomplete references are reported" started.
+◇ Test "restored plaintext expansion is bounded too" started.
+◇ Test generalCustomerWorkbookRestoresWordWithoutAcademicIdentifiersOrManifest() started.
+◇ Test aValidFullLegacyVaultStillRestoresTextAndTablesWithoutChangingItsBytes() started.
+◇ Test "reports foreign tokens and refuses documents without tokens" started.
+◇ Test "boundary whitespace survives compact XLSX text emission" started.
+◇ Test "hostile or unsupported worksheet fails without evaluation" started.
+◇ Test "requires Word files and refuses symbolic Word links" started.
+◇ Test refusedDeletionLeavesTheFileAndKeyAvailable(_:) started.
+◇ Test "unsafe ZIP paths are rejected" started.
+◇ Test "protected export contains no private marker in any ZIP part" started.
+◇ Test "XLSX round trip preserves cell types and date system without active content" started.
+◇ Test "independent OOXML fixture resolves relationships and omits hidden data" started.
+◇ Test deniedOrLateAuthorizationCannotDeleteVaultOrKey() started.
+◇ Test decisionsRequireFreshAuthorization(_:) started.
+◇ Test case passing 1 argument text → "Texto [[PER_ya]]" to "reserved delimiters are rejected before protection" started.
+◇ Test case passing 1 argument text → "Texto [[abierto" to "reserved delimiters are rejected before protection" started.
+◇ Test case passing 1 argument text → "Texto cerrado]]" to "reserved delimiters are rejected before protection" started.
+◇ Test "known tokens cannot be reassigned to a different record" started.
+◇ Test "column reordering follows headers rather than positions" started.
+◇ Test "no exact matches cannot be presented as protected text" started.
+◇ Test "a fragment cannot consume only part of a grapheme" started.
+◇ Test "selective table restore keeps removed RUT out of output" started.
+◇ Test "ambiguous or unknown record IDs fail closed" started.
+◇ Test "typed cells survive protection and restoration" started.
+◇ Test "restores removed fields after reordering rows and adding analysis columns" started.
+◇ Test "readable filenames sanitize path separators and stay within filesystem limits" started.
+◇ Test "chosen vault survives a new workspace and relocation preserves its key and mappings" started.
+◇ Test "exclusive creation never truncates an existing file or follows a symlink" started.
+◇ Test case passing 1 argument kind → "formula" to "hostile or unsupported worksheet fails without evaluation" started.
+◇ Test case passing 1 argument kind → "entity" to "hostile or unsupported worksheet fails without evaluation" started.
+◇ Test case passing 1 argument kind → "oversized" to "hostile or unsupported worksheet fails without evaluation" started.
+◇ Test case passing 1 argument failure → .denied to refusedDeletionLeavesTheFileAndKeyAvailable(_:) started.
+◇ Test case passing 1 argument failure → .cancelled to refusedDeletionLeavesTheFileAndKeyAvailable(_:) started.
+◇ Test case passing 1 argument failure → .unavailable to refusedDeletionLeavesTheFileAndKeyAvailable(_:) started.
+◇ Test "authenticated ciphertext contains no original plaintext and round trips" started.
+◇ Test "atomic file save reopens and enforces bounded reads" started.
+◇ Test "ciphertext tampering and metadata tampering are rejected" started.
+◇ Test case passing 1 argument allowed → false to decisionsRequireFreshAuthorization(_:) started.
+◇ Test case passing 1 argument allowed → true to decisionsRequireFreshAuthorization(_:) started.
+✔ Test removingOneStoredFieldDoesNotDeleteTheRecordOrSharedName() passed after 0.265 seconds.
+✔ Test blankTokenizedCellsDoNotLinkIndependentRecords() passed after 0.265 seconds.
+✔ Test suppressingASharedFieldDoesNotPreventLaterBlockingOneRecord() passed after 0.265 seconds.
+✔ Test correctionAndSuppressionPreserveOtherIdentifiersAndPersist() passed after 0.265 seconds.
+✔ Test unrelatedFileAtSamePathIsNeverDeleted() passed after 0.265 seconds.
+✔ Test sharedNamesRequireExplicitScopeAndDoNotMergePeople() passed after 0.265 seconds.
+✔ Test blockedReferencesAlsoPreventWordRestoration() passed after 0.265 seconds.
+✔ Test privateWritesDoNotFollowLinksAndRemoveOnlyTheRegisteredFile() passed after 0.265 seconds.
+✔ Test "file import and new exports keep original bytes intact" passed after 0.265 seconds.
+✔ Test "canonically equivalent spellings keep their original UTF8 bytes" passed after 0.265 seconds.
+✔ Test "restoration never processes a restored original again" passed after 0.265 seconds.
+✔ Test "selective restoration preserves other categories and unknown tokens" passed after 0.265 seconds.
+✔ Test "input positions over budget fail before creating records" passed after 0.265 seconds.
+✔ Test "capacity errors identify the actual cause" passed after 0.265 seconds.
 ✔ Test removingInventoryReferencesNeverDeletesTheUnderlyingFile() passed after 0.266 seconds.
-✔ Test "input positions over budget fail before creating records" passed after 0.266 seconds.
 ✔ Test extractIsScopedAndBookkeepingFailureCannotLoseTheRecoveryKey() passed after 0.266 seconds.
-✔ Test "rejects external links entity declarations and macro packages" passed after 0.266 seconds.
-✔ Test "restores split runs tables headers and footers without replacing styles" passed after 0.266 seconds.
-✔ Test "128 input columns remain readable after adding record ID" passed after 0.266 seconds.
-✔ Test backupRecoveryAcceptsOnlyItsOriginalManifestAndBlockedWordCannotEscape() passed after 0.266 seconds.
-✔ Test "restored plaintext expansion is bounded too" passed after 0.266 seconds.
-✔ Test "rejects swapped teachers and foreign vaults" passed after 0.271 seconds.
-✔ Test "validates identity hashes and avoids source overwrite" passed after 0.271 seconds.
-✔ Test "generated header collision is rejected before changing vault" passed after 0.271 seconds.
-✔ Test "display language does not change persisted aliases or restored values" passed after 0.271 seconds.
-✔ Test "unknown and incomplete references are reported" passed after 0.271 seconds.
-✔ Test "readable filenames sanitize path separators and stay within filesystem limits" passed after 0.271 seconds.
-✔ Test "profile exports schema aliases and no original cell identities" passed after 0.271 seconds.
-✔ Test sharedNamesRequireExplicitScopeAndDoNotMergePeople() passed after 0.271 seconds.
-✔ Test "capacity messages explain the true limit in both languages" passed after 0.271 seconds.
-✔ Test "exclusive creation never truncates an existing file or follows a symlink" passed after 0.271 seconds.
-✔ Test "protection uses exact longest matches and stable project tokens" passed after 0.271 seconds.
-✔ Test "dictionaries are isolated by category and scope" passed after 0.284 seconds.
-✔ Test "reserved delimiters are rejected before protection" with 3 test cases passed after 0.284 seconds.
-✔ Test "broken token beside a valid token is still an incident" passed after 0.284 seconds.
-✔ Test "selective restoration preserves other categories and unknown tokens" passed after 0.308 seconds.
-✔ Test removingOneStoredFieldDoesNotDeleteTheRecordOrSharedName() passed after 0.335 seconds.
-✔ Test "restoration never processes a restored original again" passed after 0.335 seconds.
-✔ Test blockedReferencesAlsoPreventWordRestoration() passed after 0.364 seconds.
-✔ Test unrelatedFileAtSamePathIsNeverDeleted() passed after 0.364 seconds.
-✔ Test "detects a changed AI document and never falls back from an invalid manifest" passed after 0.364 seconds.
-✔ Test "messages translate while interpolated data stays opaque" passed after 0.364 seconds.
-✔ Test "requires Word files and refuses symbolic Word links" passed after 0.364 seconds.
-✔ Test "file import and new exports keep original bytes intact" passed after 0.364 seconds.
-✔ Test realLegacyProjectMigratesAndRecoversItsManagement() passed after 0.365 seconds.
-✔ Test "reports foreign tokens and refuses documents without tokens" passed after 0.364 seconds.
-✔ Test "independent OOXML fixture resolves relationships and omits hidden data" passed after 0.369 seconds.
-✔ Test correctionAndSuppressionPreserveOtherIdentifiersAndPersist() passed after 0.372 seconds.
-✔ Test "local suggestions do not invent person detection" passed after 0.372 seconds.
-✔ Test changedOutputPreventsProjectDeletionAndSuccessfulRetryRemovesItsKey() passed after 0.373 seconds.
-✔ Test "does not bypass nested or broken manifest files" passed after 0.372 seconds.
-✔ Test "restores arbitrary AI Word folders without RUT NRC period or manifest" passed after 0.373 seconds.
-✔ Test "manifest rejects traversal and symbolic links" passed after 0.372 seconds.
-✔ Test oldPayloadVersionCannotSilentlyCarryNewControls() passed after 0.372 seconds.
-✔ Test legacyPayloadOpensWithoutInventingDeclarations() passed after 0.372 seconds.
-✔ Test "input invalidation clears delivery evidence and blocks export" passed after 0.373 seconds.
-✔ Test privateWritesDoNotFollowLinksAndRemoveOnlyTheRegisteredFile() passed after 0.373 seconds.
-✔ Test retentionAndHistoryHaveExplicitBounds() passed after 0.373 seconds.
-✔ Test "failed destination cannot return a completed receipt" passed after 0.187 seconds.
-✔ Test "XLSX receipt hashes the actual package and omits all original labels" passed after 0.187 seconds.
-✔ Test "rejects an unrecognized first column rather than silently skipping user data" passed after 0.192 seconds.
-✔ Test "CDATA cell text is preserved instead of silently discarded" passed after 0.131 seconds.
-✔ Test "boundary whitespace survives compact XLSX text emission" passed after 0.131 seconds.
-✔ Test "XLSX round trip preserves cell types and date system without active content" passed after 0.131 seconds.
-✔ Test "protected export contains no private marker in any ZIP part" passed after 0.131 seconds.
-✔ Test "hostile or unsupported worksheet fails without evaluation" with 3 test cases passed after 0.128 seconds.
-✔ Test "unsafe ZIP paths are rejected" passed after 0.128 seconds.
-✔ Suite UnicodeTests passed after 0.375 seconds.
-✔ Suite TableTests passed after 0.375 seconds.
-✔ Suite GraphemeTests passed after 0.375 seconds.
-✔ Suite VaultTests passed after 0.375 seconds.
-✔ Suite ProjectOperationsTests passed after 0.375 seconds.
-✔ Test "unknown tokens block export and cancellation prevents a new output folder" passed after 0.374 seconds.
-✔ Suite LocalizationTests passed after 0.375 seconds.
-✔ Suite DataRightsTests passed after 0.375 seconds.
-✔ Suite TokenTests passed after 0.375 seconds.
-✔ Suite ManagedFilesTests passed after 0.375 seconds.
-✔ Suite FileIntegrityTests passed after 0.375 seconds.
-✔ Suite IndependentFixtureTests passed after 0.375 seconds.
-✔ Suite ManagementPersistenceTests passed after 0.375 seconds.
-✔ Suite InspectionTests passed after 0.375 seconds.
-✔ Suite FormatTests passed after 0.375 seconds.
-✔ Suite ReportBatchTests passed after 0.375 seconds.
-✔ Test "chosen vault survives a new workspace and relocation preserves its key and mappings" passed after 0.385 seconds.
-✔ Suite ProjectFileTests passed after 0.386 seconds.
-✔ Test "token expansion is bounded to a reloadable result" passed after 0.580 seconds.
-✔ Test generalCustomerWorkbookRestoresWordWithoutAcademicIdentifiersOrManifest() passed after 0.748 seconds.
-✔ Suite AIWordBatchTests passed after 0.749 seconds.
-✔ Test "recent project bookmarks persist and update without storing document contents" passed after 0.788 seconds.
-✔ Suite ProjectBookmarkTests passed after 0.789 seconds.
-✔ Test "repeated removed shared strings are bounded before JSON encoding" passed after 2.098 seconds.
-✔ Suite StorageBudgetTests passed after 2.098 seconds.
-✔ Test "record IDs fit when data has nearly 100000 positions" passed after 2.357 seconds.
-✔ Suite BoundaryTests passed after 2.358 seconds.
-✔ Test "large workbook with a new ID column remains reloadable" passed after 4.462 seconds.
-✔ Test "review and forgetting recents preserve the vault file" passed after 4.498 seconds.
-✔ Test "security preferences validate and persist safe choices" passed after 4.499 seconds.
-✔ Test "original Excel through existing teacher generator to restored Word and PDF" passed after 4.500 seconds.
-✔ Suite TeacherReportEndToEndTests passed after 4.501 seconds.
-✔ Test refusedDeletionLeavesTheFileAndKeyAvailable(_:) with 3 test cases passed after 4.529 seconds.
-✔ Test decisionsRequireFreshAuthorization(_:) with 2 test cases passed after 4.546 seconds.
-✔ Test deniedOrLateAuthorizationCannotDeleteVaultOrKey() passed after 4.556 seconds.
-✔ Suite ManagementAuthorizationTests passed after 4.556 seconds.
-✔ Test "changing input during authentication invalidates the pending restoration" passed after 4.556 seconds.
-✔ Test "late successful authorization after a lock cannot restore or reopen the session" passed after 4.558 seconds.
-✔ Test "inactivity uses app activity and clears output at the deadline" passed after 4.558 seconds.
-✔ Test "cancelling a session change locks UI and workspace together" passed after 4.313 seconds.
-✔ Suite SessionTests passed after 4.559 seconds.
-✔ Test "backup authorization protects both the encrypted file and its recovery key" passed after 4.571 seconds.
-✔ Test "restoration requires a fresh authorization and returns originals only after approval" passed after 4.571 seconds.
-✔ Test "unlocking updates last-opening metadata after the ordered actor lock" passed after 4.577 seconds.
-✔ Test "a batch authorizes once and denied authorization creates no output" passed after 4.587 seconds.
-✔ Test "denied and cancelled authorization cannot leave an older restored preview" passed after 4.590 seconds.
-✔ Suite SessionSecurityTests passed after 4.591 seconds.
-✔ Test "maximum text positions including record IDs fit the XML parser budget" passed after 6.197 seconds.
-✔ Suite CapacityTests passed after 6.198 seconds.
-✔ Test run with 94 tests in 25 suites passed after 6.198 seconds.
+✔ Test relocatingALegacyVaultKeepsItsCompatibleCopyAndProducesAWritableModernSession() passed after 0.266 seconds.
+✔ Test "reserved delimiters are rejected before protection" with 3 test cases passed after 0.265 seconds.
+✔ Test changedOutputPreventsProjectDeletionAndSuccessfulRetryRemovesItsKey() passed after 0.266 seconds.
+✔ Test "broken token beside a valid token is still an incident" passed after 0.266 seconds.
+✔ Test "display language does not change persisted aliases or restored values" passed after 0.266 seconds.
+✔ Test "dictionaries are isolated by category and scope" passed after 0.266 seconds.
+✔ Test "protection uses exact longest matches and stable project tokens" passed after 0.266 seconds.
+✔ Test "capacity messages explain the true limit in both languages" passed after 0.267 seconds.
+◇ Test case passing 1 argument cluster → "Á" to "a fragment cannot consume only part of a grapheme" started.
+◇ Test case passing 1 argument cluster → "👍🏽" to "a fragment cannot consume only part of a grapheme" started.
+◇ Test case passing 1 argument cluster → "👩‍💻" to "a fragment cannot consume only part of a grapheme" started.
+◇ Test case passing 1 argument kind → "duplicate" to "ambiguous or unknown record IDs fail closed" started.
+◇ Test case passing 1 argument kind → "missing" to "ambiguous or unknown record IDs fail closed" started.
+◇ Test case passing 1 argument kind → "foreign" to "ambiguous or unknown record IDs fail closed" started.
+✔ Test backupRecoveryAcceptsOnlyItsOriginalManifestAndBlockedWordCannotEscape() passed after 0.269 seconds.
+✔ Test "local suggestions do not invent person detection" passed after 0.269 seconds.
+✔ Test "messages translate while interpolated data stays opaque" passed after 0.269 seconds.
+✔ Test oldPayloadVersionCannotSilentlyCarryNewControls() passed after 0.268 seconds.
+✔ Test realLegacyProjectMigratesAndRecoversItsManagement() passed after 0.269 seconds.
+✔ Test "inspects complete output including retained headers and more than 500 repetitions" passed after 0.269 seconds.
+✔ Test "counts every residual pattern and excludes complete tokens" passed after 0.269 seconds.
+✔ Test "inspected frozen bytes are saved and receipt contains only descriptive metadata" passed after 0.269 seconds.
+✔ Test "XLSX receipt hashes the actual package and omits all original labels" passed after 0.269 seconds.
+✔ Test legacyPayloadOpensWithoutInventingDeclarations() passed after 0.269 seconds.
+✔ Test "generated header collision is rejected before changing vault" passed after 0.269 seconds.
+✔ Test openingACompatibilityCopyCannotDeleteTheSharedKeyOfTheCurrentVault() passed after 0.269 seconds.
+✔ Test "128 input columns remain readable after adding record ID" passed after 0.269 seconds.
+✔ Test "rejects swapped teachers and foreign vaults" passed after 0.269 seconds.
+✔ Test "failed destination cannot return a completed receipt" passed after 0.269 seconds.
+✔ Test "manifest rejects traversal and symbolic links" passed after 0.269 seconds.
+✔ Test "restores split runs tables headers and footers without replacing styles" passed after 0.269 seconds.
+✔ Test "rejects external links entity declarations and macro packages" passed after 0.269 seconds.
+✔ Test retentionAndHistoryHaveExplicitBounds() passed after 0.269 seconds.
+✔ Test "profile exports schema aliases and no original cell identities" passed after 0.269 seconds.
+✔ Test "does not bypass nested or broken manifest files" passed after 0.284 seconds.
+✔ Test deletingAConvertedCompatibilityCopyPreservesTheMainKeyUnlessGloballyRevoked() passed after 0.286 seconds.
+✔ Test "validates identity hashes and avoids source overwrite" passed after 0.285 seconds.
+✔ Test "CDATA cell text is preserved instead of silently discarded" passed after 0.285 seconds.
+✔ Test "detects a changed AI document and never falls back from an invalid manifest" passed after 0.285 seconds.
+✔ Test "unknown and incomplete references are reported" passed after 0.285 seconds.
+✔ Test "restores arbitrary AI Word folders without RUT NRC period or manifest" passed after 0.285 seconds.
+✔ Test "restored plaintext expansion is bounded too" passed after 0.285 seconds.
+✔ Test "rejects an unrecognized first column rather than silently skipping user data" passed after 0.286 seconds.
+✔ Test "reports foreign tokens and refuses documents without tokens" passed after 0.286 seconds.
+✔ Test "boundary whitespace survives compact XLSX text emission" passed after 0.286 seconds.
+✔ Test "hostile or unsupported worksheet fails without evaluation" with 3 test cases passed after 0.286 seconds.
+✔ Test "unsafe ZIP paths are rejected" passed after 0.286 seconds.
+✔ Test "protected export contains no private marker in any ZIP part" passed after 0.286 seconds.
+✔ Test "XLSX round trip preserves cell types and date system without active content" passed after 0.286 seconds.
+✔ Test "requires Word files and refuses symbolic Word links" passed after 0.286 seconds.
+✔ Test "independent OOXML fixture resolves relationships and omits hidden data" passed after 0.286 seconds.
+✔ Test "known tokens cannot be reassigned to a different record" passed after 0.116 seconds.
+✔ Test "column reordering follows headers rather than positions" passed after 0.116 seconds.
+✔ Test "no exact matches cannot be presented as protected text" passed after 0.113 seconds.
+✔ Test "a fragment cannot consume only part of a grapheme" with 3 test cases passed after 0.113 seconds.
+✔ Test "selective table restore keeps removed RUT out of output" passed after 0.113 seconds.
+✔ Test "ambiguous or unknown record IDs fail closed" with 3 test cases passed after 0.113 seconds.
+✔ Test "typed cells survive protection and restoration" passed after 0.113 seconds.
+✔ Test "restores removed fields after reordering rows and adding analysis columns" passed after 0.112 seconds.
+✔ Test readOnlyStorageDoesNotPreventRestorationButExternalChangesStillDo() passed after 0.287 seconds.
+✔ Test "input invalidation clears delivery evidence and blocks export" passed after 0.287 seconds.
+✔ Test "readable filenames sanitize path separators and stay within filesystem limits" passed after 0.070 seconds.
+✔ Test "exclusive creation never truncates an existing file or follows a symlink" passed after 0.046 seconds.
+✔ Test "authenticated ciphertext contains no original plaintext and round trips" passed after 0.025 seconds.
+✔ Test "ciphertext tampering and metadata tampering are rejected" passed after 0.025 seconds.
+✔ Suite DataRightsTests passed after 0.290 seconds.
+✔ Suite ManagedFilesTests passed after 0.290 seconds.
+✔ Suite FileIntegrityTests passed after 0.290 seconds.
+✔ Suite UnicodeTests passed after 0.290 seconds.
+✔ Suite TokenTests passed after 0.290 seconds.
+✔ Suite ProjectOperationsTests passed after 0.290 seconds.
+✔ Suite LocalizationTests passed after 0.290 seconds.
+✔ Suite ManagementPersistenceTests passed after 0.290 seconds.
+✔ Test "unknown tokens block export and cancellation prevents a new output folder" passed after 0.289 seconds.
+✔ Suite FormatTests passed after 0.290 seconds.
+✔ Test "atomic file save reopens and enforces bounded reads" passed after 0.025 seconds.
+✔ Suite IndependentFixtureTests passed after 0.290 seconds.
+✔ Suite TableTests passed after 0.290 seconds.
+✔ Suite GraphemeTests passed after 0.290 seconds.
+✔ Suite InspectionTests passed after 0.290 seconds.
+✔ Suite VaultTests passed after 0.290 seconds.
+✔ Suite ReportBatchTests passed after 0.290 seconds.
+✔ Test "chosen vault survives a new workspace and relocation preserves its key and mappings" passed after 0.083 seconds.
+✔ Suite ProjectFileTests passed after 0.320 seconds.
+✔ Test generalCustomerWorkbookRestoresWordWithoutAcademicIdentifiersOrManifest() passed after 0.725 seconds.
+✔ Suite AIWordBatchTests passed after 0.726 seconds.
+✔ Test "token expansion is bounded to a reloadable result" passed after 0.798 seconds.
+✔ Test "recent project bookmarks persist and update without storing document contents" passed after 0.825 seconds.
+✔ Suite ProjectBookmarkTests passed after 0.825 seconds.
+✔ Test "repeated removed shared strings are bounded before JSON encoding" passed after 2.103 seconds.
+✔ Suite StorageBudgetTests passed after 2.104 seconds.
+✔ Test aValidFullLegacyVaultStillRestoresTextAndTablesWithoutChangingItsBytes() passed after 2.221 seconds.
+✔ Suite RestorationJournalTests passed after 2.222 seconds.
+✔ Test "record IDs fit when data has nearly 100000 positions" passed after 2.347 seconds.
+✔ Suite BoundaryTests passed after 2.348 seconds.
+✔ Test "review and forgetting recents preserve the vault file" passed after 3.989 seconds.
+✔ Test "security preferences validate and persist safe choices" passed after 3.990 seconds.
+✔ Test "original Excel through existing teacher generator to restored Word and PDF" passed after 3.994 seconds.
+✔ Suite TeacherReportEndToEndTests passed after 3.995 seconds.
+✔ Test refusedDeletionLeavesTheFileAndKeyAvailable(_:) with 3 test cases passed after 4.018 seconds.
+✔ Test deniedOrLateAuthorizationCannotDeleteVaultOrKey() passed after 4.035 seconds.
+✔ Test "inactivity uses app activity and clears output at the deadline" passed after 4.052 seconds.
+✔ Test "changing input during authentication invalidates the pending restoration" passed after 4.054 seconds.
+✔ Test decisionsRequireFreshAuthorization(_:) with 2 test cases passed after 4.059 seconds.
+✔ Suite ManagementAuthorizationTests passed after 4.060 seconds.
+✔ Test "unlocking updates last-opening metadata after the ordered actor lock" passed after 4.066 seconds.
+✔ Test "cancelling a session change locks UI and workspace together" passed after 4.068 seconds.
+✔ Suite SessionTests passed after 4.068 seconds.
+✔ Test "late successful authorization after a lock cannot restore or reopen the session" passed after 4.068 seconds.
+✔ Test "backup authorization protects both the encrypted file and its recovery key" passed after 4.068 seconds.
+✔ Test "restoration requires a fresh authorization and returns originals only after approval" passed after 4.068 seconds.
+✔ Test unlockingAnUnconvertedVaultRequestsItsParentAgainBeforeWriting() passed after 4.078 seconds.
+✔ Test "denied and cancelled authorization cannot leave an older restored preview" passed after 4.083 seconds.
+✔ Test cancelledOrMismatchedFolderClosesTheNewSessionAndClearsOldPreparedData() passed after 4.091 seconds.
+✔ Suite LegacyOpeningTests passed after 4.092 seconds.
+✔ Test "a batch authorizes once and denied authorization creates no output" passed after 4.099 seconds.
+✔ Suite SessionSecurityTests passed after 4.099 seconds.
+✔ Test "large workbook with a new ID column remains reloadable" passed after 4.196 seconds.
+✔ Test "maximum text positions including record IDs fit the XML parser budget" passed after 5.300 seconds.
+✔ Suite CapacityTests passed after 5.301 seconds.
+✔ Test run with 103 tests in 27 suites passed after 5.301 seconds.

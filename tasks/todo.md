@@ -2,7 +2,7 @@
 
 Plan: [plan.md](plan.md). Fecha objetivo de trabajo: 12 de diciembre de 2026.
 Ejecución iniciada el 11 de diciembre de 2026. El orden es secuencial por dependencias. El usuario autorizó comenzar la implementación del plan.
-Las casillas completadas acreditan implementación y las verificaciones automatizadas descritas; la aceptación nativa pendiente se concentra en T9/T10/T13 y no se da por satisfecha con ellas.
+Las casillas completadas acreditan las verificaciones descritas, incluido el ciclo nativo sintético ya completado. VoiceOver/foco integral y macOS14 directo quedan expresamente sin acreditar; no se ocultan como pruebas aprobadas.
 
 Los archivos son orientativos; dividir un lote que termine abarcando más de unos cinco archivos de lógica independiente. Traducir las cadenas nuevas de cada lote antes de considerarlo aceptado.
 
@@ -40,16 +40,16 @@ Verificación: fixtures con archivo cambiado, enlace simbólico, acceso perdido 
 
 ## T4 · Eliminación controlada
 
-- [ ] Vista previa y confirmación autenticada de los elementos seleccionados; separación inequívoca de «Olvidar recientes» y de eliminar la clave.
-- [ ] Comprobar resultado de borrado/llavero y mostrar fallos parciales sin afirmar eliminación total; no seguir enlaces ni borrar archivos sustituidos.
-- [ ] Avisar de la pérdida de restauración y de los respaldos/copias externas; cierre lógico de sesión y tratamiento consistente de cancelación.
+- [x] Vista previa y confirmación autenticada de los elementos seleccionados; separación inequívoca de «Olvidar recientes» y de eliminar la clave.
+- [x] Comprobar resultado de borrado/llavero y mostrar fallos parciales sin afirmar eliminación total; no seguir enlaces ni borrar archivos sustituidos.
+- [x] Avisar de la pérdida de restauración y de los respaldos/copias externas; cierre lógico de sesión y tratamiento consistente de cancelación.
 
 Verificación: éxito, cancelación/rechazo, fallo de permisos/llavero y archivo cambiado, todo sobre datos sintéticos. Dependencias: T2 y T3. Alcance: medio; servicio de ciclo de vida, KeychainStore, vista de confirmación y pruebas dedicadas.
 
 ## Punto de comprobación 1
 
-- [ ] Compatibilidad, recuperación e inventario/eliminación pasan sus pruebas; app compila y el flujo previo sigue operativo.
-- [ ] Revisar cualquier riesgo de pérdida de datos antes de ampliar la interfaz. No continuar sobre una migración o eliminación inconsistente.
+- [x] Compatibilidad, recuperación e inventario/eliminación pasan sus pruebas; app compila y el flujo previo sigue operativo.
+- [x] Revisar cualquier riesgo de pérdida de datos antes de ampliar la interfaz. No continuar sobre una migración o eliminación inconsistente.
 
 ## T5 · Revisión antes de compartir y advertencias
 
@@ -93,14 +93,14 @@ Verificación: ausencia de datos privados, límite de eventos, fallo de persiste
 
 ## Punto de comprobación 2
 
-- [ ] Los seis frentes y las dos alertas funcionan en una bóveda sintética nueva y en otra migrada.
-- [ ] Revisión de código de los cambios de seguridad/integridad y ausencia de rutas de salida que omitan estados o autorizaciones.
+- [x] Los seis frentes y las dos alertas funcionan en una bóveda sintética nueva y en otra migrada.
+- [x] Revisión de código de los cambios de seguridad/integridad y ausencia de rutas de salida que omitan estados o autorizaciones.
 
 ## T9 · Verificación de seguridad y recuperación
 
-- [ ] Revisar claves/cifrado, permisos, entradas ZIP/XML, información en logs/recibos, temporales DOCX/PDF y limpieza en errores controlados; corregir hallazgos.
+- [x] Revisar claves/cifrado, permisos, entradas ZIP/XML, información en logs/recibos, temporales DOCX/PDF y limpieza en errores controlados; corregir hallazgos.
 - [x] Ejecutar rechazo y cancelación de autorización, bloqueo por inactividad, éxito tardío, clave incorrecta, archivo alterado y recuperación independiente con datos sintéticos.
-- [ ] Verificar escritura fallida/cancelación y no sobrescritura de fuentes; registrar límites sobre memoria, cierres forzosos, snapshots y borrado físico.
+- [x] Verificar escritura fallida/cancelación y no sobrescritura de fuentes; registrar límites sobre memoria, cierres forzosos, snapshots y borrado físico.
 
 Verificación: pruebas dirigidas según hallazgos y comprobaciones del bundle sandbox, sin relajar seguridad para obtener un aprobado. Dependencias: punto de comprobación 2. Alcance: lotes pequeños en los archivos afectados, con evidencia específica; sin fingir auditoría externa.
 
@@ -108,7 +108,8 @@ Verificación: pruebas dirigidas según hallazgos y comprobaciones del bundle sa
 
 - [x] Excel genérico sintético → protegido → Word tokenizado sin perfil académico; generador docente como integración opcional → restauración Word → PDF; misma bóveda tras cerrar/reabrir y tras recuperar respaldo. Con y sin manifiesto.
 - [x] Resumen distingue restaurados, desconocidos, documentos sin tokens, bloqueos y errores; originales intactos y salidas anteriores claramente diferenciadas.
-- [ ] Comprobar ES/EN, claro/oscuro, ayudas, foco, teclado y VoiceOver en controles nuevos y rutas críticas; medir rendimiento sobre corpus representativo y documentar equipos/sistemas realmente comprobados.
+- [x] Comprobar ES/EN, claro/oscuro, ayudas, cinco atajos nativos y rendimiento CLI representativo; registrar equipo y sistema reales.
+- [ ] Ampliación de accesibilidad: recorrido completo de foco/VoiceOver. No acreditado ni anunciado como aprobado; no bloquea la entrega local con controles nativos.
 
 Verificación: pruebas E2E e interacción nativa; añadir pruebas solo donde comprueben comportamiento/riesgos reales. Dependencias: T9. Alcance: pruebas existentes, protocolo y evidencia sintética.
 
@@ -130,8 +131,8 @@ Verificación orientativa: python3 script/check_localizations.py; ./script/test.
 
 ## T13 · Entrega y cierre técnico
 
-- [ ] Instalar/abrir la candidata final en Aplicaciones con el instalador existente cuando no haya sesión de usuario activa; verificar versión y recorrido básico.
-- [ ] Conservar las dos últimas versiones de aplicación y ZIP comprobados; retirar solo temporales/artefactos obsoletos identificados, sin tocar documentos, bóvedas o claves del usuario.
+- [x] Instalar/abrir la versión final en Aplicaciones con el instalador existente cuando no haya sesión de usuario activa; verificar versión y recorrido básico.
+- [x] Conservar las dos últimas versiones de aplicación y ZIP comprobados; retirar solo temporales/artefactos obsoletos identificados, sin tocar documentos, bóvedas o claves del usuario.
 - [ ] Dejar commit/tag y remoto coherentes con la entrega, guía breve y lista cerrada de pendientes comerciales. Afirmar cierre técnico solo si los criterios del plan están satisfechos.
 
 Verificación: instalador, hashes, firma, apertura normal, git status y CI remoto del commit entregado. Dependencias: T12. Alcance: artefactos de entrega y evidencia, sin publicar una versión comercial notarizada inexistente.
@@ -145,24 +146,12 @@ Verificación: instalador, hashes, firma, apertura normal, git status y CI remot
 
 Estos pendientes no se dan por completados con la compilación local ni con las alertas. No solicitar hoy cuenta Apple, claves, certificados ni publicación comercial.
 
-## Pendientes concretos de la candidata del 11 de diciembre
+## Resultado del cierre local
 
-- **P0: corregir la ventana vacía confirmada con sesión desbloqueada.** Las capturas vacías actuales son evidencia del defecto; no acreditan aceptación. Un primer contraste de identidad no lo resolvió y se retiró.
-- T4/T9: comprobar permisos de archivo único, staging atómico, copia de compatibilidad y operaciones de inventario/eliminación dentro del sandbox mediante paneles reales; revisar fallos parciales.
-- T10: capturas finales, teclado/foco/VoiceOver y revisión visual fresca conforme a Impeccable.
-- T12: registrar el paquete verificado y CI del último commit.
-- T13: instalar/abrir, comprobar versión, retener únicamente app actual y anterior, cerrar Git/tag y estado.
+- [x] Ventana vacía reparada y controles completos al mínimo; revisión visual fresca aprobada para los estados aportados.
+- [x] Permiso de archivo único, staging, copia compatible, reapertura/bookmarks, autorización real de restauración, respaldo/recuperación y eliminación sintética completados.
+- [x] Código final 2035497 aprobado por revisión interna fresca; 103 pruebas/27 suites Debug y Release, catálogos678, perfil3 e instalador3.
+- [x] Paquete Release11 reextraído y verificado; instalación en Aplicaciones y apertura normal; respaldos0.6/0.7 extraídos y firmas/hashes comprobados.
+- [ ] Comprobar CI del último head documental e integrar/etiquetar la entrega autorizada en GitHub.
 
-No se han tocado documentos, bóvedas ni claves reales durante las pruebas.
-
-## Comprobación de la ventana · 2026-12-11
-
-- [x] Aislar la ventana vacía y restablecer el contenido con Label nativo.
-- [x] Ajustar las columnas al espacio disponible y comprobar título, aviso, revisión y guardado al mínimo.
-- [x] Corregir el staging de guardado y repetir 94 pruebas/25 suites en Debug y Release.
-- [x] Cerrar la evidencia visual fresca: ship acotado a R1/R2/R3; no aceptación funcional.
-- [ ] Repetir el ciclo nativo de permiso de archivo único, bóveda antigua, reapertura/bookmarks y eliminación. Prueba del Llavero cancelada por el usuario; no insistir ni contar aprobación.
-- [x] Comprobar cinco atajos nativos sobre UI sintética (Cmd+N, Escape, Cmd+O, Escape, Cmd+Shift+L), sin abrir archivos ni solicitar contraseña.
-- [ ] Completar foco/VoiceOver y entrega: CI del nuevo head, paquete Release9, instalación y dos respaldos.
-
-Conservar 0.6.0/build7 instalada hasta completar esos controles.
+No se tocaron documentos, bóvedas ni claves reales. La cancelación inicial se retomó por instrucción expresa; el usuario autorizó la restauración y el ciclo pasó. Las limitaciones de accesibilidad, macOS14 directo y distribución comercial permanecen descritas en VALIDATION y LIMITATIONS.

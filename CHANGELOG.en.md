@@ -2,7 +2,7 @@
 
 [Español](CHANGELOG.md)
 
-## 0.7.0 · 2026-12-11 · closure candidate
+## 0.7.0 · 2026-12-11 · build 11 · local delivery
 
 ### Added
 - Encrypted project treatment declarations and review dates, tracked file inventory and checked deletion, scoped lookup/extracts and data actions, bounded technical history.

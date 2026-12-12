@@ -9,19 +9,19 @@
   },
   "change": "Use Foundation itemReplacementDirectory on the destination volume and replaceItemAt with private new metadata; never create an arbitrary sibling temporary file.",
   "after": {
-    "debugTests": 94,
-    "debugSuites": 25,
-    "debugTestSeconds": 5.789,
-    "releaseTests": 94,
-    "releaseSuites": 25,
-    "releaseTestSeconds": 4.547,
+    "debugTests": 103,
+    "debugSuites": 27,
+    "debugTestSeconds": 5.301,
+    "releaseTests": 103,
+    "releaseSuites": 27,
+    "releaseTestSeconds": 3.419,
     "permissions0600": true,
     "rejectSymlinksAndDirectories": true,
-    "nativeFileGrantRetest": "Pending; user cancelled the Keychain-dependent validation."
+    "nativeFileGrantRetest": "Passed: create, protect/commit, protected export/inventory and persisted file bookmark; arbitrary sibling writes denied. Bookmark reopened in a new process. See native/lifecycle-create.json."
   },
   "limitations": [
-    "SwiftPM tests are not a native Powerbox grant test.",
-    "Legacy conversion, relaunch/bookmarks and checked deletion remain pending in the candidate bundle."
+    "SwiftPM tests alone are not a native Powerbox grant test; the separate completed native lifecycle supplies that evidence.",
+    "No exhaustive disk-failure, forced-termination or multiprocess transaction validation."
   ],
   "references": [
     "https://developer.apple.com/documentation/foundation/filemanager/url(for:in:appropriatefor:create:)",

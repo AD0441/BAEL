@@ -17,7 +17,7 @@ El proveedor de Bael mantiene responsabilidades por el producto y por cualquier 
 
 ## Estado de preparación
 
-La versión 0.7.0 es una candidata de cierre local. El estado final depende de las pruebas, revisión nativa y entrega registradas en [STATUS.md](STATUS.md) y [VALIDATION.md](VALIDATION.md). No debe presentarse como producto certificado jurídicamente, anónimo, auditado integralmente o notarizado si esas comprobaciones no existen.
+La versión 0.7.0/build11 tiene entrega local, pruebas y ciclo nativo completados, con el alcance registrado en [STATUS.md](STATUS.md) y [VALIDATION.md](VALIDATION.md). No debe presentarse como producto certificado jurídicamente, anónimo, auditado integralmente o notarizado si esas comprobaciones no existen.
 
 Por decisión del usuario se aplazan Apple Developer, firma Developer ID, notarización/stapling, Gatekeeper en otro Mac y publicación comercial. El empaquetado admite una identidad configurable; la configuración predeterminada sigue siendo ad hoc. El cambio futuro de firma requiere volver a probar el acceso al llavero y la actualización/recuperación.
 
