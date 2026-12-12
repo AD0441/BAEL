@@ -103,12 +103,12 @@ enum NativeClosureCheck {
                 try require(recoveredSummary.url == recovered && recoveredManagement.artifacts.isEmpty)
                 try require(try await model.service.restoreText(safe,categories:[.person]).text == original)
                 checks["recoveredMappingsAndClearedFileAuthority"]=true
-                let recoveredDeletion=try await model.service.previewDeletion(ids:[],includingVault:true)
+                let recoveredDeletion=try await model.service.previewDeletion(ids:[],includingVault:true,revokingSharedKey:true)
                 let recoveredResult=try await model.service.delete(recoveredDeletion)
                 try require(recoveredResult.complete && recoveredResult.keyRemoved)
                 _ = try await model.service.open(url)
                 let artifacts=try await model.service.management().artifacts
-                let preview=try await model.service.previewDeletion(ids:Set(artifacts.map(\.id)),includingVault:true)
+                let preview=try await model.service.previewDeletion(ids:Set(artifacts.map(\.id)),includingVault:true,revokingSharedKey:true)
                 let result=try await model.service.delete(preview)
                 try require(result.complete && result.keyRemoved && result.removed.count == artifacts.count)
                 checks["checkedDeletionRemovedOnlySyntheticFilesAndKeys"]=true
@@ -136,7 +136,7 @@ enum NativeClosureCheck {
                 try require(try PrivateFiles.read(URL(fileURLWithPath:copy.path),maximum:48_000_000) == bytes)
                 try require(try await model.service.restoreText(token,categories:[.person]).text == original)
                 checks["legacyCopyExactAndConvertedMappingsRestorable"]=true
-                let preview=try await model.service.previewDeletion(ids:Set(artifacts.map(\.id)),includingVault:true)
+                let preview=try await model.service.previewDeletion(ids:Set(artifacts.map(\.id)),includingVault:true,revokingSharedKey:true)
                 let result=try await model.service.delete(preview)
                 try require(result.complete && result.keyRemoved)
                 checks["legacyFixtureCopyAndKeyRemoved"]=true

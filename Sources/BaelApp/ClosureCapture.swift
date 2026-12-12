@@ -44,9 +44,9 @@ enum ClosureCapture {
             model.projectManagement?.artifacts=[ManagedArtifact(kind:.restoredFile,path:"/Ejemplos/Bael/Informe-Clara-Modelo.docx",bookmark:Data(),sha256:Data(repeating:0,count:32),fileNumber:0,volume:0,bytes:1024)]
             if let id=model.projectManagement?.artifacts.first?.id {model.artifactStates[id] = .changed}
             try await VisualCapture.capture(window,to:directory.appendingPathComponent("files-es-light.png"))
-            model.summary?.requiresUpgrade=true
+            model.summary?.requiresUpgrade=true;model.deleteVault=true;model.revokeSharedKey=false
             try await VisualCapture.capture(window,to:directory.appendingPathComponent("legacy-key-guard-es-light.png"))
-            model.summary?.requiresUpgrade=false
+            model.summary?.requiresUpgrade=false;model.deleteVault=false
             model.managementSection = .data
             model.dataQuery="Clara Modelo";model.dataMatches=try await model.service.findData(model.dataQuery)
             if let match=model.dataMatches.first {model.chooseMatch(match)}

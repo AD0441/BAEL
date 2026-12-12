@@ -701,3 +701,15 @@
 "La clave es compartida: al eliminarla quedarán irrecuperables TODAS las bóvedas y copias que dependan de ella, incluidas copias no seleccionadas. Los respaldos portátiles con otra clave no se eliminan por esta acción." = "La clave es compartida: al eliminarla quedarán irrecuperables TODAS las bóvedas y copias que dependan de ella, incluidas copias no seleccionadas. Los respaldos portátiles con otra clave no se eliminan por esta acción.";
 
 "Los datos se restauraron, pero no se pudo guardar el historial. La bóveda no cambió. Revisa su capacidad y permisos; este resultado no tiene una operación registrada." = "Los datos se restauraron, pero no se pudo guardar el historial. La bóveda no cambió. Revisa su capacidad y permisos; este resultado no tiene una operación registrada.";
+
+"Incluir el archivo de bóveda" = "Incluir el archivo de bóveda";
+
+"Revocar la clave compartida de todas las copias del proyecto" = "Revocar la clave compartida de todas las copias del proyecto";
+
+"Borrar un archivo de bóveda conserva la clave por defecto. Revocarla es una decisión adicional que afecta a todas sus copias." = "Borrar un archivo de bóveda conserva la clave por defecto. Revocarla es una decisión adicional que afecta a todas sus copias.";
+
+"Clave conservada. Las otras copias siguen pudiendo abrirse." = "Clave conservada. Las otras copias siguen pudiendo abrirse.";
+
+"Una bóveda anterior puede compartir la clave con la bóveda actual. Puedes borrar el archivo conservando la clave; la revocación compartida no está disponible desde este formato." = "Una bóveda anterior puede compartir la clave con la bóveda actual. Puedes borrar el archivo conservando la clave; la revocación compartida no está disponible desde este formato.";
+
+"Archivos seleccionados: %@. Bóveda: %@. Revocar clave compartida: %@. El archivo y la clave son decisiones distintas. Una clave revocada deja de abrir todas las copias que dependan de ella. No se garantiza borrado físico." = "Archivos seleccionados: %@. Bóveda: %@. Revocar clave compartida: %@. El archivo y la clave son decisiones distintas. Una clave revocada deja de abrir todas las copias que dependan de ella. No se garantiza borrado físico.";

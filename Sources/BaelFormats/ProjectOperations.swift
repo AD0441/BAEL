@@ -11,6 +11,7 @@ public struct PortableBackupDelivery: Sendable {
 public struct DeletionPreview: Sendable {
     public let artifacts: [ManagedArtifact]
     public let vault: ManagedArtifact?
+    public let revokesSharedKey: Bool
     let fingerprint: Data?
     let projectID: UUID
 }
@@ -19,9 +20,10 @@ public struct DeletionResult: Sendable {
     public var failed: Set<UUID> = []
     public var vaultRemoved = false
     public var keyRemoved = false
+    public var keyRevocationRequested = false
     public var vaultFailed = false
     public var historySaved = true
-    public var complete: Bool {failed.isEmpty && !vaultFailed && historySaved && (!vaultRemoved || keyRemoved)}
+    public var complete: Bool {failed.isEmpty && !vaultFailed && historySaved && (!keyRevocationRequested || keyRemoved)}
     public func receipt() throws -> Data {
         struct Receipt: Encodable {
             let date=Date()
@@ -29,10 +31,11 @@ public struct DeletionResult: Sendable {
             let failed: Int
             let vaultRemoved: Bool
             let keyRemoved: Bool
+            let keyRevocationRequested: Bool
             let complete: Bool
         }
         let encoder=JSONEncoder();encoder.dateEncodingStrategy = .iso8601;encoder.outputFormatting=[.prettyPrinted,.sortedKeys]
-        return try encoder.encode(Receipt(removed:removed.count,failed:failed.count+(vaultFailed ? 1:0),vaultRemoved:vaultRemoved,keyRemoved:keyRemoved,complete:complete))
+        return try encoder.encode(Receipt(removed:removed.count,failed:failed.count+(vaultFailed ? 1:0),vaultRemoved:vaultRemoved,keyRemoved:keyRemoved,keyRevocationRequested:keyRevocationRequested,complete:complete))
     }
 }
 
@@ -106,23 +109,24 @@ extension Workspace {
         vault.governance.artifacts.removeAll {ids.contains($0.id)}
         _ = try commit(vault,from:old,action:.filesUnlinked,count:ids.count)
     }
-    public func previewDeletion(ids: Set<UUID>, includingVault: Bool) throws -> DeletionPreview {
+    public func previewDeletion(ids: Set<UUID>, includingVault: Bool, revokingSharedKey: Bool = false) throws -> DeletionPreview {
         let old=try current()
-        guard !includingVault || old.vault.version != 1 else {throw BaelError.invalid("Esta bóveda anterior puede compartir su clave con otras copias. Elimina la copia como archivo registrado desde la bóveda actual; no se permite borrar la clave desde este formato anterior.")}
+        guard !revokingSharedKey || (includingVault && old.vault.version != 1) else {throw BaelError.invalid("Esta bóveda anterior puede compartir su clave con otras copias. Elimina la copia como archivo registrado desde la bóveda actual; no se permite borrar la clave desde este formato anterior.")}
         let references=old.vault.governance.artifacts.filter {ids.contains($0.id)}
         guard references.count == ids.count, !ids.isEmpty || includingVault else {throw BaelError.invalid("Selecciona archivos registrados o la bóveda para revisar su eliminación.")}
         let vault=includingVault ? try ManagedFiles.reference(old.url,kind:.technicalRecord) : nil
         guard vault == nil || vault?.sha256 == old.fingerprint else {throw BaelError.invalid("La bóveda cambió fuera de esta sesión. Bloquéala y vuelve a abrirla antes de continuar.")}
-        return DeletionPreview(artifacts:references,vault:vault,fingerprint:old.fingerprint,projectID:old.vault.id)
+        return DeletionPreview(artifacts:references,vault:vault,revokesSharedKey:revokingSharedKey,fingerprint:old.fingerprint,projectID:old.vault.id)
     }
     public func delete(_ preview: DeletionPreview) throws -> DeletionResult {
         let old=try current()
-        guard preview.vault == nil || old.vault.version != 1 else {throw BaelError.invalid("Esta bóveda anterior puede compartir su clave con otras copias. Elimina la copia como archivo registrado desde la bóveda actual; no se permite borrar la clave desde este formato anterior.")}
+        guard !preview.revokesSharedKey || (preview.vault != nil && old.vault.version != 1) else {throw BaelError.invalid("Esta bóveda anterior puede compartir su clave con otras copias. Elimina la copia como archivo registrado desde la bóveda actual; no se permite borrar la clave desde este formato anterior.")}
         guard old.vault.id == preview.projectID, old.fingerprint == preview.fingerprint,
               preview.artifacts.allSatisfy({old.vault.governance.artifacts.contains($0)}) else {throw BaelError.invalid("La selección cambió. Busca los datos de nuevo antes de continuar.")}
         // Verify the live vault before deleting any associated output.
         guard old.fingerprint == Data(SHA256.hash(data:try PrivateFiles.read(old.url,maximum:48_000_000))) else {throw BaelError.invalid("La bóveda cambió fuera de esta sesión. Bloquéala y vuelve a abrirla antes de continuar.")}
         var result=DeletionResult()
+        result.keyRevocationRequested=preview.revokesSharedKey
         for artifact in preview.artifacts {
             if Task.isCancelled {result.failed.formUnion(preview.artifacts.map(\.id).filter {!result.removed.contains($0)});break}
             do {try ManagedFiles.remove(artifact);result.removed.insert(artifact.id)}
@@ -131,8 +135,10 @@ extension Workspace {
         if let vault=preview.vault, result.failed.isEmpty, !Task.isCancelled {
             do {
                 try ManagedFiles.remove(vault);result.vaultRemoved=true;session=nil
-                do {try KeychainStore.deleteChecked(id:old.vault.id);result.keyRemoved=true}
-                catch {result.vaultFailed=true}
+                if preview.revokesSharedKey {
+                    do {try KeychainStore.deleteChecked(id:old.vault.id);result.keyRemoved=true}
+                    catch {result.vaultFailed=true}
+                }
             } catch {result.vaultFailed=true}
         } else if preview.vault != nil {result.vaultFailed=true}
         if !result.vaultRemoved {

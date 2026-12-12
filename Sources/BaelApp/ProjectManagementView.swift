@@ -105,8 +105,10 @@ struct ProjectManagementView: View {
             }
             WorkPanel {
                 VStack(alignment:.leading,spacing:12) {
-                    Toggle(L10n.text("Incluir la bóveda y su clave compartida del llavero"),isOn:$model.deleteVault).disabled(model.summary?.requiresUpgrade == true)
-                    if model.summary?.requiresUpgrade == true {StatusMessage(tone:.caution,text:L10n.text("Una bóveda anterior puede compartir la clave con la bóveda actual. Desde este formato no se elimina la bóveda y su clave. Gestiona la copia registrada desde el proyecto actual."))}
+                    Toggle(L10n.text("Incluir el archivo de bóveda"),isOn:$model.deleteVault).onChange(of:model.deleteVault) {_,value in if !value {model.revokeSharedKey=false}}
+                    Toggle(L10n.text("Revocar la clave compartida de todas las copias del proyecto"),isOn:$model.revokeSharedKey).disabled(!model.deleteVault || model.summary?.requiresUpgrade == true)
+                    Text(L10n.text("Borrar un archivo de bóveda conserva la clave por defecto. Revocarla es una decisión adicional que afecta a todas sus copias.")).font(.caption).foregroundStyle(Brand.secondary)
+                    if model.summary?.requiresUpgrade == true {StatusMessage(tone:.caution,text:L10n.text("Una bóveda anterior puede compartir la clave con la bóveda actual. Puedes borrar el archivo conservando la clave; la revocación compartida no está disponible desde este formato."))}
                     StatusMessage(tone:.caution,text:L10n.text("Eliminar archivos es distinto de olvidar Recientes. Eliminar la clave impide restaurar todas las bóvedas y copias que usen esa misma clave, aunque no estén seleccionadas. Los respaldos con clave independiente y los documentos externos pueden permanecer."))
                     HStack {Button(L10n.text("Actualizar inventario"),systemImage:"arrow.clockwise") {model.loadManagement()};Button(L10n.text("Retirar del inventario…")) {model.unlinkSelectedArtifacts()}.disabled(model.selectedArtifacts.isEmpty);Spacer();Button(L10n.text("Revisar eliminación…"),systemImage:"trash",role:.destructive) {model.deleteManagedFiles()}.disabled(model.selectedArtifacts.isEmpty && !model.deleteVault)}
                 }
@@ -147,7 +149,7 @@ struct ProjectManagementView: View {
                 Text(L10n.text("Archivos eliminados: \(result.removed.count) · Fallidos: \(result.failed.count)"))
                 Text(result.vaultRemoved ? L10n.text("Bóveda eliminada.") : L10n.text("Bóveda conservada."))
                 if !result.historySaved {Text(L10n.text("No se pudo guardar el historial de esta eliminación. Reabre el proyecto y revisa el inventario."))}
-                if result.vaultRemoved {Text(result.keyRemoved ? L10n.text("Clave del llavero eliminada.") : L10n.text("La clave del llavero no se pudo eliminar. Revisa el llavero de macOS."))}
+                if result.vaultRemoved {Text(result.keyRemoved ? L10n.text("Clave del llavero eliminada.") : result.keyRevocationRequested ? L10n.text("La clave del llavero no se pudo eliminar. Revisa el llavero de macOS.") : L10n.text("Clave conservada. Las otras copias siguen pudiendo abrirse."))}
                 Button(L10n.text("Guardar resumen de eliminación…")) {model.saveDeletionReceipt()}
             }
         }

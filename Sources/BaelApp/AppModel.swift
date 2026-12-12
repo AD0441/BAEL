@@ -78,6 +78,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     var artifactStates: [UUID: ManagedFileState] = [:]
     var selectedArtifacts: Set<UUID> = []
     var deleteVault=false
+    var revokeSharedKey=false
     var deletionResult: DeletionResult?
     var dataQuery=""
     var dataMatches: [DataMatch] = []
@@ -135,7 +136,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         revision += 1; restorationHistoryWarning=false; protectedExport = nil; treatmentReceipt = nil; deliveredURL = nil; outputText = nil; outputSheet = nil; reviewed = false; issues = []
     }
     func clearSensitive() {
-        projectManagement=nil;treatmentDraft=TreatmentFile();artifactStates=[:];selectedArtifacts=[];deleteVault=false;deletionResult=nil
+        projectManagement=nil;treatmentDraft=TreatmentFile();artifactStates=[:];selectedArtifacts=[];deleteVault=false;revokeSharedKey=false;deletionResult=nil
         dataQuery="";dataMatches=[];selectedMatch=nil;correctedValue="";sharedUsesConfirmed=false
         reportFolder = nil; reportPlan = nil; reportResult = nil; reportConsent = false
         storedProjects = []; input = ""; rules = []; newValue = ""; workbook = nil; columns = []; selectedSheet = ""; activeSource = nil; recoveryKey = ""; backupKey = nil; backupWarning=nil; invalidate()

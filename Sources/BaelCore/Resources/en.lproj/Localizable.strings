@@ -701,3 +701,15 @@
 "La clave es compartida: al eliminarla quedarán irrecuperables TODAS las bóvedas y copias que dependan de ella, incluidas copias no seleccionadas. Los respaldos portátiles con otra clave no se eliminan por esta acción." = "The key is shared: deleting it makes ALL vaults and copies that depend on it unrecoverable, including unselected copies. Portable backups using another key are not deleted by this action.";
 
 "Los datos se restauraron, pero no se pudo guardar el historial. La bóveda no cambió. Revisa su capacidad y permisos; este resultado no tiene una operación registrada." = "The data was restored, but the history could not be saved. The vault is unchanged. Check its capacity and permissions; this result has no recorded operation.";
+
+"Incluir el archivo de bóveda" = "Include the vault file";
+
+"Revocar la clave compartida de todas las copias del proyecto" = "Revoke the shared key of every project copy";
+
+"Borrar un archivo de bóveda conserva la clave por defecto. Revocarla es una decisión adicional que afecta a todas sus copias." = "Deleting a vault file keeps the key by default. Revoking it is an additional decision affecting all its copies.";
+
+"Clave conservada. Las otras copias siguen pudiendo abrirse." = "Key retained. Other copies can still be opened.";
+
+"Una bóveda anterior puede compartir la clave con la bóveda actual. Puedes borrar el archivo conservando la clave; la revocación compartida no está disponible desde este formato." = "An earlier vault may share the current vault’s key. You can delete the file while keeping the key; shared-key revocation is unavailable in this format.";
+
+"Archivos seleccionados: %@. Bóveda: %@. Revocar clave compartida: %@. El archivo y la clave son decisiones distintas. Una clave revocada deja de abrir todas las copias que dependan de ella. No se garantiza borrado físico." = "Selected files: %@. Vault: %@. Revoke shared key: %@. The file and key are separate decisions. A revoked key can no longer open any copy depending on it. Physical erasure is not guaranteed.";

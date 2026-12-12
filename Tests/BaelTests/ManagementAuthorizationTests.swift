@@ -36,7 +36,7 @@ import BaelFormats
         model.summary=try await model.service.create(name:"Sintético",at:url)
         let id=try VaultCipher.id(in:PrivateFiles.read(url,maximum:48_000_000))
         defer {KeychainStore.delete(id:id)}
-        let preview=try await model.service.previewDeletion(ids:[],includingVault:true)
+        let preview=try await model.service.previewDeletion(ids:[],includingVault:true,revokingSharedKey:true)
         let revision=model.revision
         let operation=Task {try await model.performConfirmedDeletion(preview,expectedRevision:revision)}
         while continuation == nil {await Task.yield()}
@@ -57,7 +57,7 @@ extension ManagementAuthorizationTests {
         let url=folder.appendingPathComponent("Sintético.bael")
         model.summary=try await model.service.create(name:"Sintético",at:url)
         let id=try VaultCipher.id(in:PrivateFiles.read(url,maximum:48_000_000));defer {KeychainStore.delete(id:id)}
-        let preview=try await model.service.previewDeletion(ids:[],includingVault:true)
+        let preview=try await model.service.previewDeletion(ids:[],includingVault:true,revokingSharedKey:true)
         await #expect(throws:(any Error).self) {try await model.performConfirmedDeletion(preview,expectedRevision:model.revision)}
         #expect(FileManager.default.fileExists(atPath:url.path))
         #expect(try KeychainStore.load(id:id).count == 32)

@@ -51,12 +51,38 @@ struct ProjectOperationsTests {
         let primary=Workspace();_ = try await primary.open(file);_ = try await primary.updateTreatment(TreatmentFile())
         let copy=try #require(await primary.management().artifacts.first(where:{$0.kind == .compatibilityVault}))
         let previous=Workspace();_ = try await previous.open(URL(fileURLWithPath:copy.path))
-        await #expect(throws:(any Error).self) {try await previous.previewDeletion(ids:[],includingVault:true)}
+        await #expect(throws:(any Error).self) {try await previous.previewDeletion(ids:[],includingVault:true,revokingSharedKey:true)}
         #expect(try KeychainStore.load(id:legacy.id) == key)
         let preview=try await primary.previewDeletion(ids:[copy.id],includingVault:false)
         let result=try await primary.delete(preview)
         #expect(result.complete && !result.keyRemoved && result.removed == [copy.id])
         #expect(try await primary.restoreText(token,categories:[.person]).text == "Persona Sintética")
+    }
+    @Test func deletingAConvertedCompatibilityCopyPreservesTheMainKeyUnlessGloballyRevoked() async throws {
+        let folder=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        defer {try? FileManager.default.removeItem(at:folder)}
+        var legacy=Vault(name:"Copia convertida sintética")
+        let token=try TokenEngine.token(for:.text("Persona Sintética"),category:.person,scope:"text",vault:&legacy)
+        legacy.version=1;legacy.management=nil
+        let key=VaultCipher.key(),file=folder.appendingPathComponent("Principal.bael")
+        try KeychainStore.save(key,id:legacy.id);defer {KeychainStore.delete(id:legacy.id)}
+        try PrivateFiles.create(VaultCipher.seal(legacy,key:key),to:file)
+        let primary=Workspace();_ = try await primary.open(file);_ = try await primary.updateTreatment(TreatmentFile())
+        let copy=try #require(await primary.management().artifacts.first(where:{$0.kind == .compatibilityVault}))
+        let secondary=Workspace();_ = try await secondary.open(URL(fileURLWithPath:copy.path))
+        #expect(try await secondary.restoreText(token,categories:[.person]).text == "Persona Sintética")
+        await secondary.lock();let converted=try await secondary.open(URL(fileURLWithPath:copy.path));#expect(!converted.requiresUpgrade)
+        let preview=try await secondary.previewDeletion(ids:[],includingVault:true)
+        #expect(!preview.revokesSharedKey)
+        let result=try await secondary.delete(preview)
+        #expect(result.complete && result.vaultRemoved && !result.keyRemoved && !result.keyRevocationRequested)
+        #expect(try KeychainStore.load(id:legacy.id) == key)
+        #expect(try await primary.restoreText(token,categories:[.person]).text == "Persona Sintética")
+        let revoked=try await primary.previewDeletion(ids:[],includingVault:true,revokingSharedKey:true)
+        #expect(revoked.revokesSharedKey)
+        let global=try await primary.delete(revoked)
+        #expect(global.complete && global.keyRemoved && global.keyRevocationRequested)
     }
     @Test func relocatingALegacyVaultKeepsItsCompatibleCopyAndProducesAWritableModernSession() async throws {
         let folder=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -89,7 +115,7 @@ struct ProjectOperationsTests {
         try PrivateFiles.create(Data("original ficticio".utf8),to:original)
         try await workspace.exportText("salida ficticia",to:output)
         let first=try #require(await workspace.management().artifacts.first)
-        let preview=try await workspace.previewDeletion(ids:[first.id],includingVault:true)
+        let preview=try await workspace.previewDeletion(ids:[first.id],includingVault:true,revokingSharedKey:true)
         try PrivateFiles.write(Data("cambio externo".utf8),to:output)
         let partial=try await workspace.delete(preview)
         #expect(!partial.complete && !partial.vaultRemoved && partial.failed.count == 1)
@@ -97,7 +123,7 @@ struct ProjectOperationsTests {
         #expect(try KeychainStore.load(id:id).count == 32)
         try await workspace.registerArtifact(output,kind:.restoredFile)
         let fresh=try #require(await workspace.management().artifacts.first)
-        let next=try await workspace.previewDeletion(ids:[fresh.id],includingVault:true)
+        let next=try await workspace.previewDeletion(ids:[fresh.id],includingVault:true,revokingSharedKey:true)
         let done=try await workspace.delete(next)
         #expect(done.complete && done.vaultRemoved && done.keyRemoved)
         #expect(!FileManager.default.fileExists(atPath:output.path))
