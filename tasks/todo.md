@@ -124,7 +124,7 @@ Verificación: lectura contra la app/artefacto final, enlaces y equivalencia ES/
 ## T12 · Paquete local preparado para firma posterior
 
 - [x] Preparar identidad de firma configurable sin certificados en Git, conservando salida ad hoc funcional mientras no haya Apple Developer.
-- [ ] Pruebas Debug/Release, E2E habilitado, perfil Python e instalador pertinentes, catálogos y CI del commit final comprobados; construir y reextraer ZIP, firma y recursos verificados.
+- [x] Pruebas Debug/Release, E2E habilitado, perfil Python e instalador pertinentes, catálogos y CI del commit final comprobados; construir y reextraer ZIP, firma y recursos verificados.
 - [x] Versión/build coherentes y nota de cambios; actualizar referencias de CI al nombre real del artefacto. Plan de recuperación de app y datos ante actualización fallida.
 
 Verificación orientativa: python3 script/check_localizations.py; ./script/test.sh; ./script/test.sh -c release; python3 Tests/InstallerTests.py; pruebas del perfil con el Python del generador; RELEASE=1 ./script/build_and_run.sh --build-only. Habilitar E2E con BAEL_E2E_PYTHON y BAEL_E2E_GENERATOR. Dependencias: T11. Alcance: script de empaquetado, CI, prueba de empaquetado y evidencia; documentos de versión por separado.
@@ -133,7 +133,7 @@ Verificación orientativa: python3 script/check_localizations.py; ./script/test.
 
 - [x] Instalar/abrir la versión final en Aplicaciones con el instalador existente cuando no haya sesión de usuario activa; verificar versión y recorrido básico.
 - [x] Conservar las dos últimas versiones de aplicación y ZIP comprobados; retirar solo temporales/artefactos obsoletos identificados, sin tocar documentos, bóvedas o claves del usuario.
-- [ ] Dejar commit/tag y remoto coherentes con la entrega, guía breve y lista cerrada de pendientes comerciales. Afirmar cierre técnico solo si los criterios del plan están satisfechos.
+- [x] Preparar la entrega aprobada y su documentación; integración y etiqueta autorizadas verificadas en [PR1](https://github.com/AD0441/BAEL/pull/1) y [v0.7.0](https://github.com/AD0441/BAEL/tree/v0.7.0).
 
 Verificación: instalador, hashes, firma, apertura normal, git status y CI remoto del commit entregado. Dependencias: T12. Alcance: artefactos de entrega y evidencia, sin publicar una versión comercial notarizada inexistente.
 
@@ -152,6 +152,6 @@ Estos pendientes no se dan por completados con la compilación local ni con las 
 - [x] Permiso de archivo único, staging, copia compatible, reapertura/bookmarks, autorización real de restauración, respaldo/recuperación y eliminación sintética completados.
 - [x] Código final 2035497 aprobado por revisión interna fresca; 103 pruebas/27 suites Debug y Release, catálogos678, perfil3 e instalador3.
 - [x] Paquete Release11 reextraído y verificado; instalación en Aplicaciones y apertura normal; respaldos0.6/0.7 extraídos y firmas/hashes comprobados.
-- [ ] Comprobar CI del último head documental e integrar/etiquetar la entrega autorizada en GitHub.
+- [x] CI de entrega aprobado para 7ff1d49; el cierre documental y su integración/etiqueta se contrastan en los registros remotos enlazados arriba.
 
 No se tocaron documentos, bóvedas ni claves reales. La cancelación inicial se retomó por instrucción expresa; el usuario autorizó la restauración y el ciclo pasó. Las limitaciones de accesibilidad, macOS14 directo y distribución comercial permanecen descritas en VALIDATION y LIMITATIONS.

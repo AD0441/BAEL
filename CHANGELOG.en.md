@@ -13,8 +13,7 @@
 - Private file updates use the macOS replacement directory, keep 0600 permissions, reject links/directories and pass the native single-file grant check.
 - Explicit parent-folder authorization for legacy compatibility copies. Cancelling or choosing another folder closes the new session and clears prior prepared data; relocating a legacy vault preserves its compatible copy first.
 - Restored native content and complete review/save controls at minimum window size, preserving composition A.
-
-- Earlier-format copies cannot delete a shared key. Confirmation explains the effect on every dependent copy.
+- Deleting a vault file keeps its key by default. Revocation is a separate global choice, disabled for earlier-format copies; confirmation explains the effect on every dependent copy.
 - Empty cells and revoked references no longer link independent records; unlocking reacquires the necessary parent-folder authorization.
 - Authorized restoration remains available with a warning if only history persistence fails, including full or read-only storage; restrictions and external changes still block it.
 

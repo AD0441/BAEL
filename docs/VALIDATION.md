@@ -34,7 +34,7 @@ Release 0.7.0/build 11: 1.469.008 bytes, SHA-256 `ece3d2acc44181b681ed21cd960b3b
 
 Instalada en `/Applications/Bael.app`, firma verificada y binario idéntico al paquete; apertura normal ejecutada. Respaldos 0.6.0/build7 y 0.7.0/build11 reextraídos, firma y hash comprobados. Solo se detuvo el proceso de captura sintético identificado; no sesiones de usuario. [Instalación](evidence/closure-0.7/install.json). El archivo de distribución obsoleto 0.5.0 se retiró; código e historial Git se conservan.
 
-CI y fusión se contrastan en los checks de [PR1](https://github.com/AD0441/BAEL/pull/1). El E2E docente opcional está habilitado localmente; CI no dispone de ese generador externo. Firma ad hoc; Developer ID, notarización y preparación comercial aplazados. No certificación jurídica, de seguridad ni anonimato.
+El [CI de entrega](https://github.com/AD0441/BAEL/actions/runs/48925695017) pasó para `7ff1d49`, incluido paquete y artefacto; [registro](evidence/closure-0.7/ci.json). La comprobación posterior del cierre exclusivamente documental y la integración se contrastan en los checks de [PR1](https://github.com/AD0441/BAEL/pull/1). El E2E docente opcional está habilitado localmente; CI no dispone de ese generador externo. Firma ad hoc; Developer ID, notarización y preparación comercial aplazados. No certificación jurídica, de seguridad ni anonimato.
 
 ---
 

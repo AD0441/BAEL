@@ -42,5 +42,11 @@
     "Full focus/VoiceOver audit not completed.",
     "macOS14 deployment target not directly executed.",
     "Developer ID, notarization, second-Mac validation and commercial terms deferred."
-  ]
+  ],
+  "githubCI": {
+    "testedHead": "7ff1d49981f3c1d493b34c3f0808b2c71e8d531d",
+    "url": "https://github.com/AD0441/BAEL/actions/runs/48925695017",
+    "conclusion": "success",
+    "finalMergeChecks": "https://github.com/AD0441/BAEL/pull/1/checks"
+  }
 }

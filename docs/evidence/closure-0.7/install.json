@@ -22,5 +22,6 @@
       "strictSignatureVerifiedAfterExtraction": true
     }
   ],
-  "data": "No real vaults or keys accessed; only owned capture process stopped before installation."
+  "data": "No real vaults or keys accessed; only owned capture process stopped before installation.",
+  "normalLaunchVerified": true
 }

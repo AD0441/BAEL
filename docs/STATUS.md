@@ -1,6 +1,6 @@
 # Bael · cierre técnico local 0.7.0
 
-0.7.0/build 11 instalada y abierta desde Aplicaciones. Se conservaron y comprobaron los respaldos 0.6.0/build 7 y 0.7.0/build 11. El código final revisado es `2035497fc5693042be4693621f0c2dc612bf72a1`; la fusión y etiqueta se comprueban en [GitHub](https://github.com/AD0441/BAEL/pull/1).
+0.7.0/build 11 instalada y abierta desde Aplicaciones. Se conservaron y comprobaron los respaldos 0.6.0/build 7 y 0.7.0/build 11. El código final revisado es `2035497fc5693042be4693621f0c2dc612bf72a1`; la integración y etiqueta de entrega se registran en [PR1](https://github.com/AD0441/BAEL/pull/1) y [v0.7.0](https://github.com/AD0441/BAEL/tree/v0.7.0).
 
 ## Resultado
 
@@ -17,6 +17,8 @@ La eliminación del archivo de bóveda conserva su clave por defecto. Revocar la
 La ventana vacía confirmada por el usuario quedó reparada: Label nativo para avisos y columnas que ceden altura. El ciclo nativo sintético pasó con paneles reales, permiso de archivo único, reapertura entre procesos, restauración autorizada por el sistema, respaldo/recuperación, eliminación y copia de compatibilidad antigua. La cancelación inicial fue seguida por reanudación y autorización expresas; no es un bloqueo vigente.
 
 La revisión visual fresca aprobó los estados aportados y los dos suplementos de selección archivo/clave. La revisión interna de código aprobó el commit indicado. Ninguna de ellas constituye auditoría independiente integral. [Dictamen visual](CLOSURE_DESIGN_REVIEW.md) · [revisión de código](CLOSURE_CODE_REVIEW.md).
+
+El [CI de entrega](https://github.com/AD0441/BAEL/actions/runs/48925695017) pasó catálogos/instalador, Debug, Release y paquete; el [registro](evidence/closure-0.7/ci.json) fija el commit comprobado. Los checks de PR1 reflejan la comprobación posterior de su cierre documental.
 
 ## Límites y etapa comercial
 
