@@ -90,9 +90,11 @@ public enum TableEngine {
         var output = [outputHeaders + extra.map { headers[$0] }], issues: [String] = []
         let map = Dictionary(uniqueKeysWithValues: vault.mappings.map { ($0.id, $0) })
         let restorer = try ContentRestorer(vault: vault, categories: categories)
+        let restricted = vault.governance.blockedTokens.union(vault.governance.revokedTokens)
         for (offset, row) in sheet.rows.dropFirst().enumerated() {
             try Task.checkCancellation()
             guard let record = records[ids[offset]] else { throw BaelError.invalid("Registro desconocido.") }
+            guard !vault.governance.blockedRecords.contains(record.id), !record.emitted.values.contains(where: {restricted.contains($0.display)}) else {throw BaelError.invalid("La tabla contiene registros bloqueados o suprimidos. Revisa los datos del proyecto.")}
             var result: [Cell] = []
             for index in batch.rules.indices {
                 let rule = batch.rules[index]

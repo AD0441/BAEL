@@ -1,4 +1,44 @@
-# Evidencia de Bael 0.1.0
+# Evidencia vigente · Bael 0.7.0/build 11
+
+Entrega local instalada; código final `2035497fc5693042be4693621f0c2dc612bf72a1`. Los apartados inferiores a la separación histórica no describen esta entrega.
+
+## Pruebas del cierre
+
+103 pruebas/27 suites pasan en Debug (5,301 s) y Release (3,419 s), excluida compilación. Ambas ejecuciones habilitaron `BAEL_E2E_PYTHON` y `BAEL_E2E_GENERATOR`, con el generador docente separado y datos sintéticos. El caso general de clientes escribe/reabre XLSX protegido, reabre el cifrado y verifica Word/PDF restaurados y bytes originales intactos, sin esquema académico ni manifiesto. [Debug](evidence/closure-0.7/tests-debug.txt) · [Release](evidence/closure-0.7/tests-release.txt).
+
+Cobertura dirigida: copia exacta de compatibilidad v1 antes del primer cambio; permisos de carpeta, cancelación y traslado; recuperación de identidad nueva sin autoridad sobre archivos originales; límites de gestión; búsquedas con vacíos y referencias revocadas; homónimos/tokens compartidos; rectificación, bloqueo y supresión; archivos cambiados/enlaces; fallos parciales; autorización rechazada/cancelada/tardía; escritura y restauración con cuota agotada o almacenamiento de solo lectura. La restauración autorizada sigue disponible si falla únicamente el historial y los bytes cifrados permanecen iguales; la interfaz lo advierte. Cancelación o cambio externo no quedan ocultos.
+
+Borrar un archivo conserva la clave por defecto, incluso si la copia v1 ya se convirtió y reabrió como v2. Solo la revocación explícita global elimina la clave, con validación tanto en vista previa como en ejecución. Una prueba reproduce la conversión de la copia, borrado, restauración del principal y revocación final explícita.
+
+Tres pruebas del perfil Python y tres del instalador pasan. Los catálogos validan 678 mensajes por idioma y placeholders equivalentes. [Registro](evidence/closure-0.7/verification.json). La revisión interna fresca aprobó el código final; [alcance y límites](CLOSURE_CODE_REVIEW.md).
+
+## Interfaz y permisos nativos
+
+La ventana vacía era un defecto real con la sesión desbloqueada, confirmado por el usuario. Se reparó el aviso de tamaño rígido con Label nativo y la asignación de altura del split. Título, cautelas, revisión y guardado permanecen completos al mínimo. Revisión visual `ship` sobre las superficies aportadas; [dictamen](CLOSURE_DESIGN_REVIEW.md).
+
+Trece capturas Debug11: doce WindowServer y un bitmap AppKit de ayuda. Se añaden dos suplementos AppKit finales para la separación entre archivo y clave, con manifiesto independiente; no se presentan como capturas físicas ni interacción. Cinco controles locales de textos visibles pasan; cuatro capturas defectuosas fallan como control negativo. Cinco atajos nativos pasan. No acreditan una auditoría completa de foco/VoiceOver. [Procedencia](evidence/closure-0.7/native/README.md).
+
+El ciclo funcional nativo Debug10 terminó satisfactoriamente: creación por NSSavePanel con permiso de archivo único; protección/commit y exportación/inventario; escritura hermana denegada; bookmark reabierto en un proceso nuevo; restauración real mediante AppModel con autorización del sistema; commit posterior; respaldo portátil verificado, recuperación y eliminación de fixtures/claves; permiso de carpeta v1, copia exacta y limpieza. [Creación](evidence/closure-0.7/native/lifecycle-create.json) · [reapertura](evidence/closure-0.7/native/lifecycle-reopen.json) · [compatibilidad](evidence/closure-0.7/native/lifecycle-legacy.json). El usuario reanudó y autorizó tras cancelar el primer intento. No se registraron credenciales ni se accedió a bóvedas reales.
+
+El reemplazo de archivo usa `.itemReplacementDirectory` en el mismo volumen y `replaceItemAt` con metadatos privados. Permiso 0600, rechazo de enlaces/carpetas y conservación ante fallos comprobados. [Evidencia y fuentes Apple](evidence/closure-0.7/file-replacement.json).
+
+## Rendimiento y dependencias
+
+M1 de 8 GB, macOS 27.3, Swift 6.4.2 y SDK 26.5 CLT. Corpus CLI Release 0.7 de 10.000 filas: `correct=true`, protección 75,1 ms, restauración 113,3 ms, XLSX ida/vuelta 403,8 ms, total interno 869,2 ms; proceso 1,69 s y máximo RSS 120,4 MiB. Es una medición del motor, no de GUI, batería, mejora causal o Instruments. Los cambios finales de gestión no justificaron repetirla.
+
+ZIPFoundation 0.9.21 fijado por lockfile, con licencia MIT exacta junto a AGPL-3.0. [Revisión](DEPENDENCIES.md). No se afirma ausencia universal de vulnerabilidades. macOS 14 es el mínimo declarado sin ejecución directa.
+
+## Paquete e instalación
+
+Release 0.7.0/build 11: 1.469.008 bytes, SHA-256 `ece3d2acc44181b681ed21cd960b3b84fee96e993db897eee0a4b3e8cc33ed33`. ZIP reextraído y firma estricta verificada. Sandbox y bookmarks con solo tres entitlements, sin red; ambos catálogos y licencias incluidos; arneses Debug excluidos y bibliotecas dinámicas del sistema. [Paquete](evidence/closure-0.7/package.json).
+
+Instalada en `/Applications/Bael.app`, firma verificada y binario idéntico al paquete; apertura normal ejecutada. Respaldos 0.6.0/build7 y 0.7.0/build11 reextraídos, firma y hash comprobados. Solo se detuvo el proceso de captura sintético identificado; no sesiones de usuario. [Instalación](evidence/closure-0.7/install.json). El archivo de distribución obsoleto 0.5.0 se retiró; código e historial Git se conservan.
+
+El [CI de entrega](https://github.com/AD0441/BAEL/actions/runs/48925695017) pasó para `7ff1d49`, incluido paquete y artefacto; [registro](evidence/closure-0.7/ci.json). La comprobación posterior del cierre exclusivamente documental y la integración se contrastan en los checks de [PR1](https://github.com/AD0441/BAEL/pull/1). El E2E docente opcional está habilitado localmente; CI no dispone de ese generador externo. Firma ad hoc; Developer ID, notarización y preparación comercial aplazados. No certificación jurídica, de seguridad ni anonimato.
+
+---
+
+## Evidencia histórica · Bael 0.1.0 a 0.6.0
 
 Fecha del cliente: 2026-12-04, America/Santiago. Versión 0.1.0, build 1, preliminar local.
 

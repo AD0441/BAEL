@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-11",
+  "synthetic": true,
+  "scope": "Native Command-N, Escape, Command-O, Escape, Command-Shift-L against prepared Debug UI; no files opened or passwords requested.",
+  "newProjectSheet": true,
+  "escapeClosesSheet": true,
+  "openPanel": true,
+  "escapeClosesOpenPanel": true,
+  "lockRemovesUnlockedToolbar": true,
+  "fullVoiceOverAudit": false,
+  "fileGrantAcceptance": false
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "installed": "/Applications/Bael.app",
+  "version": "0.7.0",
+  "build": "11",
+  "sourceCommit": "2035497fc5693042be4693621f0c2dc612bf72a1",
+  "signatureVerified": true,
+  "installedBinaryMatchesPackage": true,
+  "backups": [
+    {
+      "archive": "Respaldos/Bael-0.6.0.zip",
+      "version": "0.6.0",
+      "build": "7",
+      "sha256": "ff04c7be1a6152b1ab9f78f01ad9d5af24ec7faebff23bf5660002a55ac67dc3",
+      "strictSignatureVerifiedAfterExtraction": true
+    },
+    {
+      "archive": "Respaldos/Bael-0.7.0.zip",
+      "version": "0.7.0",
+      "build": "11",
+      "sha256": "a281850f9799a2aabcaf3d7bf737b674cf9ad7cd88739fc36ce7ba7a8375b703",
+      "strictSignatureVerifiedAfterExtraction": true
+    }
+  ],
+  "data": "No real vaults or keys accessed; only owned capture process stopped before installation.",
+  "normalLaunchVerified": true
+}

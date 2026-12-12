@@ -48,10 +48,12 @@ extension Workspace {
         let written=try PrivateFiles.read(url,maximum:prepared.bytes.count)
         guard written == prepared.bytes else { throw BaelError.invalid("No se pudo verificar el archivo guardado. Vuelve a guardar el resultado.") }
         try Task.checkCancellation()
+        try registerArtifact(url,kind:.protectedFile)
         return prepared.receipt(delivery:.verifiedFile,appVersion:appVersion)
     }
     public func exportReceipt(_ receipt: TreatmentReceipt, to url: URL) throws {
         try Task.checkCancellation()
         try PrivateFiles.write(receipt.encoded(),to:url)
+        try registerArtifact(url,kind:.technicalRecord)
     }
 }

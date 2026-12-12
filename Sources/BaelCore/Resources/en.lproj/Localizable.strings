@@ -508,3 +508,208 @@
 
 "Fuente: %@" = "Source: %@";
 "Bloqueo por inactividad" = "Inactivity locking";
+"Los datos de gestión del proyecto superan sus límites o son incompatibles." = "The project management data exceeds its limits or is incompatible.";
+"Actualizar inventario" = "Refresh inventory";
+"Apartado" = "Section";
+"Aplicar decisión sobre los datos" = "Apply a data decision";
+"Archivo asociado. Su contenido e identidad se comprobarán antes de eliminarlo." = "File linked. Its content and identity will be checked before deletion.";
+"Archivos eliminados: %@ · Fallidos: %@" = "Files deleted: %@ · Failed: %@";
+"Archivos registrados" = "Registered files";
+"Archivos seleccionados: %@. Bóveda y clave: %@. Otras copias y respaldos pueden permanecer. No se garantiza borrado físico. Si se elimina la bóveda y su clave, esta copia dejará de permitir la restauración." = "Selected files: %@. Vault and key: %@. Other copies and backups may remain. Physical erasure is not guaranteed. Deleting the vault and its key prevents restoration from this copy.";
+"Asocia únicamente una copia que puedas gestionar con este proyecto. No selecciones el documento original. Asociarla permitirá proponer su eliminación, siempre con otra confirmación." = "Only link a copy you can manage with this project. Do not select the original document. Linking it allows a later deletion proposal, always with a separate confirmation.";
+"Asociar archivo" = "Link file";
+"Asociar archivo…" = "Link file…";
+"Asociar una salida o un respaldo" = "Link an output or backup";
+"Bael protege y restaura datos localmente, ejecuta las acciones que confirmas y conserva evidencia técnica de su alcance." = "Bael protects and restores data locally, performs the actions you confirm and keeps technical evidence of their scope.";
+"Bloquear…" = "Block…";
+"Busca un valor exacto, un token o un _SAFE_ID. Los nombres iguales no identifican por sí solos a una persona. La bóveda conserva correspondencias y campos retirados, no todas las columnas del documento original." = "Search for an exact value, token or _SAFE_ID. Matching names do not establish a person’s identity. The vault stores mappings and removed fields, not every column of the original document.";
+"Buscar" = "Search";
+"Bóveda conservada." = "Vault kept.";
+"Bóveda eliminada." = "Vault deleted.";
+"Búsqueda exacta completada dentro de la bóveda abierta." = "Exact search completed within the open vault.";
+"Cantidad: %@" = "Count: %@";
+"Clave del llavero eliminada." = "Keychain key deleted.";
+"Comprueba la selección y los registros afectados. Los archivos ya compartidos y los respaldos anteriores no se modifican. La supresión no se puede deshacer desde esta bóveda." = "Check the selection and affected records. Previously shared files and earlier backups will not change. Erasure cannot be undone from this vault.";
+"Comprueba nombres y referencias en texto libre; revisa grupos pequeños y combinaciones de campus, asignatura, NRC, fechas y comentarios. Conserva solo lo necesario. La inspección por patrones no determina si esa combinación permite identificar a alguien." = "Check names and references in free text, small groups and combinations of campus, subject, NRC, dates and comments. Keep only what is needed. Pattern inspection cannot determine whether that combination identifies someone.";
+"Dato bloqueado para el procesamiento ordinario." = "Data blocked from ordinary processing.";
+"Dato disponible en este proyecto." = "Data available in this project.";
+"Decisión guardada. Revisa también las copias y los informes externos." = "Decision saved. Also review external copies and reports.";
+"Desbloquear…" = "Unblock…";
+"El archivo cambió de ubicación. Vuelve a asociarlo antes de eliminarlo." = "The file moved. Link it again before deleting it.";
+"El archivo cambió desde que se registró. No se eliminó." = "The file changed since registration. It was not deleted.";
+"El archivo cambió durante la comprobación. Vuelve a revisarlo." = "The file changed during verification. Review it again.";
+"El archivo está seudonimizado. Los campos conservados y el texto libre pueden permitir identificar a una persona por contexto. Revisa qué información necesitas compartir. La inspección no detecta todos los datos personales." = "The file is pseudonymized. Retained fields and free text may identify a person through context. Review what you need to share. Inspection does not detect all personal data.";
+"El archivo se guardó, pero no se pudo actualizar su inventario e historial. Reabre el proyecto y asócialo antes de dar la operación por terminada." = "The file was saved, but its inventory and history could not be updated. Reopen the project and link it before considering the operation complete.";
+"El dato está bloqueado en este proyecto. Revisa su estado antes de protegerlo." = "The data is blocked in this project. Review its status before protecting it.";
+"El destino no es un archivo normal. Elige otro archivo." = "The destination is not a regular file. Choose another file.";
+"El extracto contiene datos originales y requiere revisión antes de entregarlo. Los datos bloqueados siguen disponibles para esta consulta autorizada; no se restauran en el flujo ordinario." = "The extract contains original data and must be reviewed before delivery. Blocked data remains available for this authorized lookup; it cannot be restored through ordinary processing.";
+"El registro comparte referencias con otros registros. Selecciona campos concretos para evitar afectar a terceros." = "The record shares references with other records. Select specific fields to avoid affecting others.";
+"Eliminación cancelada. No se modificaron los archivos." = "Deletion canceled. No files were changed.";
+"Eliminar archivos es distinto de olvidar Recientes. Eliminar la bóveda y su clave impide restaurar desde esta copia. Los respaldos y documentos no seleccionados pueden permanecer." = "Deleting files differs from forgetting Recents. Deleting the vault and its key prevents restoration from this copy. Unselected backups and documents may remain.";
+"Eliminar selección" = "Delete selection";
+"Escribe una corrección de hasta 16.000 bytes sin delimitadores de tokens." = "Enter a correction of up to 16,000 bytes without token delimiters.";
+"Esta referencia se comparte entre varios registros. Una acción sobre el token afecta a todos sus usos, aunque dos personas tengan el mismo nombre. No se aplicará una decisión sin confirmar ese alcance." = "This reference is shared by several records. An action on the token affects every use, even when different people share the same name. A decision requires confirmation of that scope.";
+"Establecer fecha de revisión o conservación" = "Set a review or retention date";
+"Este campo requiere TRUE o FALSE." = "This field requires TRUE or FALSE.";
+"Este campo requiere un número válido. Conserva su tipo de dato." = "This field requires a valid number. Keep its data type.";
+"Exportar historial…" = "Export history…";
+"Exportar selección…" = "Export selection…";
+"Extracto sensible guardado. Revisa su contenido antes de entregarlo." = "Sensitive extract saved. Review its contents before delivery.";
+"Ficha cifrada guardada. No constituye una aprobación jurídica." = "Encrypted treatment file saved. It is not legal approval.";
+"Gestionar" = "Manage";
+"Gestión del proyecto" = "Project management";
+"Gestión local del proyecto. Las decisiones corresponden a su responsable." = "Local project management. Decisions belong to the data controller.";
+"Guardar ficha" = "Save treatment file";
+"Guardar resumen de eliminación…" = "Save deletion summary…";
+"Ha llegado la fecha de revisión del proyecto. Comprueba si debes conservar, actualizar o eliminar sus datos." = "The project review date has arrived. Check whether its data should be kept, updated or deleted.";
+"Hay demasiadas coincidencias. Busca por _SAFE_ID o por un identificador más específico." = "Too many matches. Search by _SAFE_ID or a more specific identifier.";
+"Hay elementos sin eliminar. No des por terminado el borrado." = "Some items were not deleted. Do not consider deletion complete.";
+"He comprobado todos los registros afectados y confirmo ese alcance" = "I checked every affected record and confirm this scope";
+"Historial exportado. Es un registro técnico local sin certificación." = "History exported. It is an uncertified local technical record.";
+"Historial técnico local" = "Local technical history";
+"Incluir la bóveda de este proyecto y su clave del llavero" = "Include this project’s vault and its Keychain key";
+"La clave del llavero no se pudo eliminar. Revisa el llavero de macOS." = "The Keychain key could not be deleted. Check macOS Keychain.";
+"La corrección coincide con otra correspondencia del mismo campo. No se fusionan identidades automáticamente." = "The correction matches another mapping in the same field. Identities are not merged automatically.";
+"La entrada contiene referencias bloqueadas o suprimidas. Revisa los datos del proyecto." = "The input contains blocked or erased references. Review the project data.";
+"La fecha corresponde al proyecto y no elimina datos automáticamente. La organización decide el plazo y las excepciones de conservación." = "This date belongs to the project and does not delete data automatically. The organization determines retention periods and exceptions.";
+"La ficha documenta declaraciones del responsable, no una autorización jurídica. Archivos muestra solo copias registradas; eliminar exige confirmación y autorización de macOS. Datos permite consultar y gestionar selecciones verificadas dentro de esta bóveda. El historial es técnico y limitado. La organización decide qué tratamientos y peticiones corresponden y gestiona sus copias externas." = "The treatment file documents the controller’s declarations, not legal authorization. Files shows only registered copies; deletion requires confirmation and macOS authorization. Data lets you look up and manage verified selections in this vault. History is technical and limited. The organization decides which processing and requests are appropriate and manages external copies.";
+"La ficha tiene campos sin completar. Completarlos no acredita por sí solo cumplimiento legal." = "The treatment file has incomplete fields. Completing them does not establish legal compliance.";
+"La ficha, las advertencias y el historial no certifican por sí solos cumplimiento jurídico. La publicación comercial firmada y notarizada se prepara en una etapa posterior." = "The treatment file, warnings and history do not certify legal compliance. Signed and notarized commercial distribution is a later stage.";
+"La organización comprueba la identidad y decide si corresponde atender la petición. Estas acciones afectan esta bóveda; no modifican documentos entregados, respaldos anteriores ni otras copias." = "The organization verifies identity and decides whether the request should be fulfilled. These actions affect this vault; they do not change delivered documents, earlier backups or other copies.";
+"La organización decide la finalidad y el fundamento jurídico, los plazos, los destinatarios, el proveedor de IA y la respuesta a solicitudes de las personas." = "The organization determines the purpose and legal basis, retention periods, recipients, AI provider and responses to people’s requests.";
+"La organización declara y valida esta información. Bael la guarda cifrada; no determina si existe autorización jurídica." = "The organization declares and validates this information. Bael stores it encrypted; it does not determine whether legal authorization exists.";
+"La referencia afecta a varios registros. Revisa todos sus usos y confirma el alcance antes de continuar." = "The reference affects several records. Review every use and confirm the scope before continuing.";
+"La selección cambió. Busca los datos de nuevo antes de continuar." = "The selection changed. Search for the data again before continuing.";
+"La tabla contiene registros bloqueados o suprimidos. Revisa los datos del proyecto." = "The table contains blocked or erased records. Review the project data.";
+"Localizar datos del proyecto" = "Find project data";
+"No se pudo eliminar la clave del llavero. Revisa el resultado antes de dar el proyecto por eliminado." = "The Keychain key could not be deleted. Check the result before considering the project deleted.";
+"Otro registro bloqueado utiliza esta referencia. Revisa sus dependencias antes de desbloquear." = "Another blocked record uses this reference. Review its dependencies before unblocking it.";
+"Para bloquear un campo retirado, busca y selecciona su _SAFE_ID." = "To block a removed field, search for and select its _SAFE_ID.";
+"Rectificar…" = "Correct…";
+"Registro cifrado y limitado a las últimas 1.000 acciones. Se muestran las últimas 100. No contiene originales, claves, tokens ni rutas; no es una auditoría inalterable. Al eliminar la bóveda también se elimina este historial local." = "Encrypted record limited to the latest 1,000 actions. The latest 100 are shown. It contains no original values, keys, tokens or paths; it is not a tamper-proof audit. Deleting the vault also deletes this local history.";
+"Registros afectados: %@" = "Affected records: %@";
+"Resultado de eliminación" = "Deletion result";
+"Resumen de eliminación guardado sin nombres ni rutas." = "Deletion summary saved without names or paths.";
+"Revisa los informes antes de usarlos o distribuirlos. Comprueba nombres, RUT, atribuciones y conclusiones. Bael restaura tokens; no verifica la exactitud de lo generado por una IA. Los documentos restaurados contienen datos personales." = "Review reports before using or distributing them. Check names, RUT identifiers, attribution and conclusions. Bael restores tokens; it does not verify AI-generated content. Restored documents contain personal data.";
+"Revisar el proyecto el" = "Review the project on";
+"Revisar eliminación irreversible" = "Review irreversible deletion";
+"Revisar eliminación…" = "Review deletion…";
+"Revisión del contexto" = "Context review";
+"Selecciona archivos registrados o la bóveda para revisar su eliminación." = "Select registered files or the vault to review their deletion.";
+"Selecciona una correspondencia o un campo concreto para rectificar." = "Select a specific mapping or field to correct.";
+"Seleccionar dato: %@" = "Select data: %@";
+"Selección eliminada. Las copias externas no están incluidas." = "Selection deleted. External copies are not included.";
+"Selección y alcance" = "Selection and scope";
+"Solo se muestran salidas y respaldos conocidos. Bael no busca en tu disco y puede haber copias externas. Los originales no se registran automáticamente." = "Only known outputs and backups are shown. Bael does not search your disk and external copies may exist. Original files are not registered automatically.";
+"Solo se pueden asociar archivos normales de hasta 128 MB." = "Only regular files up to 128 MB can be linked.";
+"Suprimir…" = "Erase…";
+"Todavía no hay salidas registradas en esta versión del proyecto." = "No outputs have been registered in this version of the project yet.";
+"Una herramienta de apoyo" = "A supporting tool";
+"Usos: %@" = "Uses: %@";
+"Valor corregido" = "Corrected value";
+"Valor exacto, token o _SAFE_ID" = "Exact value, token or _SAFE_ID";
+"Gestión" = "Management";
+"Gestión y responsabilidades" = "Management and responsibilities";
+"Ficha" = "Treatment file";
+"Archivos" = "Files";
+"Datos" = "Data";
+"Historial" = "History";
+"Alcance" = "Scope";
+"Responsable" = "Controller";
+"Contacto" = "Contact";
+"Finalidad" = "Purpose";
+"Fundamento jurídico declarado" = "Declared legal basis";
+"Destinatarios previstos" = "Intended recipients";
+"Consultar los datos originales de este proyecto." = "Look up original data in this project.";
+"Aplicar una decisión a los datos originales del proyecto." = "Apply a decision to the project’s original data.";
+"Exportar un extracto de los datos originales seleccionados." = "Export an extract of the selected original data.";
+"Exportar el historial técnico de este proyecto." = "Export this project’s technical history.";
+"Asociar un archivo al inventario del proyecto." = "Link a file to the project inventory.";
+"Eliminar los archivos seleccionados y, si lo elegiste, la bóveda y su clave." = "Delete the selected files and, if selected, the vault and its key.";
+"Eliminación completada para los elementos seleccionados. Otras copias pueden permanecer." = "Deletion completed for the selected items. Other copies may remain.";
+"Eliminación parcial. Revisa los archivos fallidos y el estado de la clave." = "Partial deletion. Check failed files and the key status.";
+"created" = "Project created";
+"policyUpdated" = "Treatment file updated";
+"protectedData" = "Data protected";
+"restoredData" = "Data restored";
+"exported" = "File delivered";
+"copied" = "Text copied";
+"backupCreated" = "Backup created";
+"recovered" = "Project recovered";
+"relocated" = "Vault relocated";
+"corrected" = "Data corrected";
+"blocked" = "Data blocked";
+"unblocked" = "Data unblocked";
+"suppressed" = "Data erased";
+"filesDeleted" = "File deletion";
+"subjectExtracted" = "Extract generated";
+"protectedFile" = "Protected file";
+"restoredFile" = "Restored file";
+"backup" = "Backup";
+"report" = "Restored report";
+"technicalRecord" = "Technical record";
+"subjectExtract" = "Data extract";
+"available" = "Verified";
+"changed" = "Changed or moved";
+"missing" = "Not found";
+"inaccessible" = "Inaccessible";
+"Los estados de gestión no coinciden con los datos de la bóveda." = "The management states do not match the vault data.";
+"Revisar ficha" = "Review treatment file";
+"No se pudo guardar el historial de esta eliminación. Reabre el proyecto y revisa el inventario." = "The deletion history could not be saved. Reopen the project and check the inventory.";
+"compatibilityVault" = "Vault from before the upgrade";
+"La copia anterior a la actualización usa la misma clave del llavero que esta bóveda. Permite volver a la app anterior, pero no sustituye un respaldo con clave independiente. Eliminar la clave afecta también a esa copia." = "The pre-upgrade copy uses the same Keychain key as this vault. It allows returning to the previous app, but does not replace a backup with an independent key. Deleting the key also affects that copy.";
+"Retirar referencias del inventario" = "Remove inventory references";
+"Los archivos y sus copias permanecerán donde están. Solo se quitarán estas referencias del inventario; esto no equivale a eliminar datos." = "Files and their copies will remain where they are. Only these inventory references will be removed; this does not delete data.";
+"Retirar referencias" = "Remove references";
+"Retirar referencias del inventario de este proyecto." = "Remove references from this project’s inventory.";
+"Referencias retiradas. Los archivos no se eliminaron." = "References removed. Files were not deleted.";
+"Retirar del inventario…" = "Remove from inventory…";
+"filesUnlinked" = "References removed from inventory";
+"No se pudo registrar el respaldo y se retiró la copia fallida. Reabre el proyecto antes de intentarlo de nuevo." = "The backup could not be registered and the failed copy was removed. Reopen the project before trying again.";
+"El respaldo falló y su archivo no se pudo retirar. No se mostró su clave; no lo consideres una copia recuperable. Revisa el archivo y vuelve a crear el respaldo." = "The backup failed and its file could not be removed. Its key was not displayed; do not consider it a recoverable copy. Review the file and create the backup again.";
+"Registros: %@" = "Records: %@";
+"El respaldo guardado no pasó la verificación. No lo uses para recuperar datos; crea otra copia." = "The saved backup failed verification. Do not use it for recovery; create another copy.";
+"El respaldo se guardó y verificó, pero su inventario e historial no se actualizaron. Conserva esta clave por separado y reabre el proyecto antes de continuar." = "The backup was saved and verified, but its inventory and history were not updated. Keep this key separately and reopen the project before continuing.";
+"Respaldo recuperable guardado sin registrar. Revisa el proyecto y conserva su clave." = "Recoverable backup saved without registration. Review the project and keep its key.";
+"La ficha, las advertencias y el historial no certifican por sí solos cumplimiento jurídico." = "The treatment file, warnings and history do not certify legal compliance.";
+"Revisa los informes antes de usarlos o distribuirlos. Comprueba nombres, identificadores, atribuciones y conclusiones. Bael restaura tokens; no verifica la exactitud de lo generado por una IA. Los documentos restaurados contienen datos personales." = "Review reports before using or distributing them. Check names, identifiers, attribution and conclusions. Bael restores tokens; it does not verify AI-generated content. Restored documents contain personal data.";
+"Comprueba nombres y referencias en texto libre; revisa grupos pequeños y combinaciones de organización, ubicación, cargo, fechas y comentarios. Conserva solo lo necesario. La inspección por patrones no determina si esa combinación permite identificar a alguien." = "Check names and references in free text, small groups and combinations of organization, location, role, dates and comments. Keep only what is needed. Pattern inspection cannot determine whether that combination identifies someone.";
+"Clara Modelo (clara@example.invalid), cliente ficticia de Bruma Comercial, tiene el pedido FICT-001 por $125.000.\n\nTomás Ejemplo (tomas@example.invalid) es un proveedor ficticio con el código PROV-002." = "Clara Modelo (clara@example.invalid), a fictional customer of Bruma Comercial, has order FICT-001 for $125,000.\n\nTomás Ejemplo (tomas@example.invalid) is a fictional supplier with code PROV-002.";
+
+"Conservar una copia antes de actualizar" = "Keep a copy before upgrading";
+
+"Esta bóveda se creó con una versión anterior. Elige la carpeta que la contiene para conservar una copia cifrada antes del primer guardado. Abrirla no cambia su formato. Si cancelas, la bóveda quedará cerrada." = "This vault was created with an earlier version. Choose its containing folder to keep an encrypted copy before the first save. Opening it does not change its format. If you cancel, the vault will remain closed.";
+
+"Autorizar carpeta" = "Authorize folder";
+
+"Elige la carpeta que contiene esta bóveda." = "Choose the folder containing this vault.";
+
+"La captura nativa no se confirmó a tiempo." = "The native capture was not confirmed in time.";
+
+"La comprobación sintética no pasó." = "The synthetic check did not pass.";
+
+"No se pudo completar la comprobación sintética." = "Could not complete the synthetic check.";
+
+"Esta bóveda anterior puede compartir su clave con otras copias. Elimina la copia como archivo registrado desde la bóveda actual; no se permite borrar la clave desde este formato anterior." = "This earlier vault may share its key with other copies. Delete the registered copy from the current vault; this earlier format cannot remove the key.";
+
+"Incluir la bóveda y su clave compartida del llavero" = "Include the vault and its shared Keychain key";
+
+"Una bóveda anterior puede compartir la clave con la bóveda actual. Desde este formato no se elimina la bóveda y su clave. Gestiona la copia registrada desde el proyecto actual." = "An earlier vault may share the current vault’s key. This format cannot delete the vault and key together. Manage the registered copy from the current project.";
+
+"Eliminar archivos es distinto de olvidar Recientes. Eliminar la clave impide restaurar todas las bóvedas y copias que usen esa misma clave, aunque no estén seleccionadas. Los respaldos con clave independiente y los documentos externos pueden permanecer." = "Deleting files differs from forgetting Recents. Deleting the key prevents restoration from every vault and copy using that same key, including unselected copies. Backups with independent keys and external documents may remain.";
+
+"La clave es compartida: al eliminarla quedarán irrecuperables TODAS las bóvedas y copias que dependan de ella, incluidas copias no seleccionadas. Los respaldos portátiles con otra clave no se eliminan por esta acción." = "The key is shared: deleting it makes ALL vaults and copies that depend on it unrecoverable, including unselected copies. Portable backups using another key are not deleted by this action.";
+
+"Los datos se restauraron, pero no se pudo guardar el historial. La bóveda no cambió. Revisa su capacidad y permisos; este resultado no tiene una operación registrada." = "The data was restored, but the history could not be saved. The vault is unchanged. Check its capacity and permissions; this result has no recorded operation.";
+
+"Incluir el archivo de bóveda" = "Include the vault file";
+
+"Revocar la clave compartida de todas las copias del proyecto" = "Revoke the shared key of every project copy";
+
+"Borrar un archivo de bóveda conserva la clave por defecto. Revocarla es una decisión adicional que afecta a todas sus copias." = "Deleting a vault file keeps the key by default. Revoking it is an additional decision affecting all its copies.";
+
+"Clave conservada. Las otras copias siguen pudiendo abrirse." = "Key retained. Other copies can still be opened.";
+
+"Una bóveda anterior puede compartir la clave con la bóveda actual. Puedes borrar el archivo conservando la clave; la revocación compartida no está disponible desde este formato." = "An earlier vault may share the current vault’s key. You can delete the file while keeping the key; shared-key revocation is unavailable in this format.";
+
+"Archivos seleccionados: %@. Bóveda: %@. Revocar clave compartida: %@. El archivo y la clave son decisiones distintas. Una clave revocada deja de abrir todas las copias que dependan de ella. No se garantiza borrado físico." = "Selected files: %@. Vault: %@. Revoke shared key: %@. The file and key are separate decisions. A revoked key can no longer open any copy depending on it. Physical erasure is not guaranteed.";

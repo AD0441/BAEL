@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "version": "0.7.0",
+  "build": "9",
+  "configuration": "Release",
+  "archive": "dist/Bael-0.7.0.zip",
+  "bytes": 1457770,
+  "sha256": "7a5f630f731d94e0090e814db5971b5adbc08af94e2f4a0f14243a1af26fcf9d",
+  "strictSignatureVerifiedAfterExtraction": true,
+  "signing": "ad hoc",
+  "notarized": false,
+  "entitlements": {
+    "com.apple.security.app-sandbox": true,
+    "com.apple.security.files.bookmarks.app-scope": true,
+    "com.apple.security.files.user-selected.read-write": true
+  },
+  "localizationCatalogs": [
+    "BAEL_BaelCore.bundle/Contents/Resources/en.lproj/Localizable.strings",
+    "BAEL_BaelCore.bundle/Contents/Resources/es.lproj/Localizable.strings"
+  ],
+  "licensesBundled": true,
+  "debugClosureHarnessExcluded": true,
+  "systemLibrariesOnly": true,
+  "nativeAcceptance": "Historical build9 package; superseded by final build11 after completed native acceptance.",
+  "installed": false,
+  "sourceCommit": "ed707e331ba197137f3bb88024385a565546187d"
+}

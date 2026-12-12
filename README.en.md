@@ -6,7 +6,7 @@
   <p>
     <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-183B4A?style=flat-square&amp;logo=apple&amp;logoColor=white">
     <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-arm64-365D72?style=flat-square">
-    <img alt="Source 0.6.0" src="https://img.shields.io/badge/source-0.6.0-58616B?style=flat-square">
+    <img alt="Source 0.7.0" src="https://img.shields.io/badge/source-0.7.0-58616B?style=flat-square">
     <img alt="AGPL-3.0 license" src="https://img.shields.io/badge/license-AGPL--3.0-58616B?style=flat-square">
   </p>
   <p><a href="README.md">Español</a> · <strong>English</strong> · <a href="#getting-started">Get started</a> · <a href="docs/OPTIONS.en.md">Options</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Support</a></p>
@@ -20,7 +20,7 @@
 
 **Creado por Sebastián Pastén F.** Native tools, local processing and voluntary support, following the visual family of [METATRON](https://github.com/AD0441/METATRON), [NABERIUS](https://github.com/AD0441/NABERIUS), [PAIMON](https://github.com/AD0441/PAIMON), [VAPULA](https://github.com/AD0441/VAPULA), [RAZIEL](https://github.com/AD0441/RAZIEL) and [ASTAROTH](https://github.com/AD0441/ASTAROTH).
 
-**0.6.0 · build 7 · preview.** A layout with central table and inspector, red issues, yellow precautions, green checks and contextual “?” help. Inactivity locking and macOS authorization before sensitive actions.  Restores AI-created Word folders without requiring a manifest and generates PDFs afterward. Adds chosen vault folders and readable filenames, recent and earlier project access, and vault relocation. Spanish and English UI, with a 200,000-position input budget. AGPL-3.0 source; locally built, ad hoc signed development package. No Developer ID or notarization. Tested on M1/macOS 27.3; macOS 14 is the deployment target and has not been tested directly.
+**0.7.0 · build 11 · local delivery.** Encrypted treatment information, project retention review, registered output inventory and checked deletion. Project-local lookup, selected extracts, correction, blocking and erasure, plus bounded technical history. Contextual identification and human-review warnings clarify what the tool checks and what the organization decides. Native lifecycle completed, 103 Debug/Release tests passed and installation verified in Applications; [evidence and limits](docs/VALIDATION.md). Offline TXT/XLSX and Word/PDF restoration, Spanish/English and the approved A layout remain. AGPL-3.0 source; ad hoc local package. Apple Developer, Developer ID, notarization and commercial publication are deferred. Tested on M1/macOS 27.3; macOS 14 remains an unverified deployment target.
 
 ## Simplicity with impact
 
@@ -39,7 +39,7 @@
 
 ## Getting started
 
-1. Build and open Bael using the commands below. The local ZIP is `dist/Bael-0.6.0.zip`.
+1. Build and open Bael using the commands below. The local ZIP is `dist/Bael-0.7.0.zip`.
 2. Create a project and choose its `.bael` filename and location. The default folder is configured in Options; the key is saved in Keychain.
 3. In **Protect**, paste text and add exact fragments, or open an XLSX and choose treatments by column.
 4. Select **Review protection**, inspect the result and confirm before copying or saving. The AI instructions help preserve tokens.
@@ -120,3 +120,10 @@ The [installation guide](docs/INSTALL.en.md) explains how to place Bael in Appli
 Options offers inactivity locking after 1/5/15/30 minutes. Restoration, batches, and creating or importing a backup request macOS authorization; a batch requests it once. Retention reminders cover up to ten recents without deleting files. [Session security guide](docs/SESSION_SECURITY.en.md).
 
 “?” buttons explain treatments, tokens, `_SAFE_ID`, inspection and recovery. Green confirms only the stated check, not anonymity. Red marks issues to review or resolve; yellow indicates precautions.
+
+
+## Project management
+
+Open **Management** to record treatment information, review known files, assist with selected data requests and inspect technical history. [User guide](docs/PROJECT_MANAGEMENT.en.md) · [Institutional scope and readiness](docs/INSTITUTIONAL_READINESS.en.md).
+
+Bael is general-purpose: customers, suppliers, staff, research and teaching are examples. The standard workflow requires no RUT, NRC, reporting period, academic profile or external generator.

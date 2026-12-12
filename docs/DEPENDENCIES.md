@@ -12,4 +12,6 @@ Lectura de código fuente con herramientas normales. Evaluar también reutilizac
 
 ## Decisión implementada
 
-Se utiliza únicamente ZIPFoundation 0.9.20, revisión 22787ffb59de99e5dc1fbfe80b19c97a904ad48d, MIT. LICENSE leído del checkout y redistribuido íntegro en THIRD_PARTY_LICENSES.md y el bundle. Sin dependencias transitivas externas en Apple. CoreXLSX, libxlsxwriter y GRDB siguen como alternativas investigadas, no instaladas. Motivos en ADR001. Consulta de aviso conocido y límites de auditoría en SECURITY.md.
+Se utiliza únicamente ZIPFoundation 0.9.21, revisión e7048f0569f0ba37df26f8357f560b9d25e9a284, MIT. LICENSE leído del checkout y redistribuido íntegro en THIRD_PARTY_LICENSES.md y el bundle. Sin dependencias transitivas externas en Apple. CoreXLSX, libxlsxwriter y GRDB siguen como alternativas investigadas, no instaladas. Motivos en ADR001. Consulta de aviso conocido y límites de auditoría en SECURITY.md.
+
+Actualización del 2026-12-11: [0.9.21](https://github.com/weichsel/ZIPFoundation/releases/tag/0.9.21) corrige lectura de contenedores malformados, uso de memoria liberada y comprobaciones de rutas. Se mantiene el parsing acotado propio; el cambio no certifica ausencia de vulnerabilidades.

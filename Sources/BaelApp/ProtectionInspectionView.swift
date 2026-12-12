@@ -26,6 +26,9 @@ struct ProtectionInspectionView: View {
                 VStack(alignment: .leading, spacing: 5) {ForEach(inspection.findings) {finding in Text(L10n.text("\(L10n.lookup(finding.category.title)): \(finding.occurrences)"))}}.font(.caption).foregroundStyle(Brand.secondary)
             }
             StatusMessage(tone: .caution, text: L10n.text("Cero coincidencias no garantiza anonimato. Revisa también los datos conservados."))
+            DisclosureGroup(L10n.text("Revisión del contexto")) {
+                Text(L10n.text("Comprueba nombres y referencias en texto libre; revisa grupos pequeños y combinaciones de organización, ubicación, cargo, fechas y comentarios. Conserva solo lo necesario. La inspección por patrones no determina si esa combinación permite identificar a alguien.")).font(.caption).foregroundStyle(Brand.secondary).padding(.top,6)
+            }
             DisclosureGroup(L10n.text("Alcance de la inspección")) {
                 VStack(alignment:.leading,spacing:8) {
                     Text(L10n.text("Revisa las coincidencias antes de compartir. Se buscan patrones de correo, RUT con separadores y móvil chileno; no se validan identidades ni se clasifican nombres, datos sensibles o identificadores indirectos. Cero coincidencias no garantiza anonimato."))

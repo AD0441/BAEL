@@ -69,6 +69,10 @@ public enum KeychainStore {
         return data
     }
     public static func delete(id: UUID) { SecItemDelete(query(id) as CFDictionary) }
+    public static func deleteChecked(id: UUID) throws {
+        let result=SecItemDelete(query(id) as CFDictionary)
+        guard result == errSecSuccess || result == errSecItemNotFound else {throw BaelError.invalid("No se pudo eliminar la clave del llavero. Revisa el resultado antes de dar el proyecto por eliminado.")}
+    }
 }
 
 public enum PrivateFiles {
@@ -93,7 +97,21 @@ public enum PrivateFiles {
         catch { try? handle.close(); try? FileManager.default.removeItem(at: url); throw error }
     }
     public static func write(_ data: Data, to url: URL) throws {
-        try data.write(to: url, options: [.atomic])
-        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+        let manager=FileManager.default
+        let attributes=try? manager.attributesOfItem(atPath:url.path)
+        if let attributes, attributes[.type] as? FileAttributeType != .typeRegular {
+            throw BaelError.invalid("El destino no es un archivo normal. Elige otro archivo.")
+        }
+        // A user-selected file does not grant access to arbitrary sibling files.
+        // Foundation supplies a private replacement directory on the same volume.
+        let directory=try manager.url(for:.itemReplacementDirectory,in:.userDomainMask,appropriateFor:url,create:true)
+        defer {try? manager.removeItem(at:directory)}
+        let temporary=directory.appendingPathComponent(UUID().uuidString)
+        try create(data,to:temporary)
+        if attributes != nil {
+            _ = try manager.replaceItemAt(url,withItemAt:temporary,options:.usingNewMetadataOnly)
+        } else {
+            try manager.moveItem(at:temporary,to:url)
+        }
     }
 }

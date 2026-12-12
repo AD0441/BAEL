@@ -1,7 +1,9 @@
 import Foundation
 import Testing
+import PDFKit
 import BaelCore
 @testable import BaelFormats
+@testable import BaelApp
 
 struct AIWordBatchTests {
     private func folder() throws -> URL {
@@ -84,4 +86,43 @@ struct AIWordBatchTests {
         #expect(throws:(any Error).self) {try ReportBatch.plan(in:root)}
     }
 
+}
+
+extension AIWordBatchTests {
+    @MainActor @Test func generalCustomerWorkbookRestoresWordWithoutAcademicIdentifiersOrManifest() throws {
+        let folder=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        defer {try? FileManager.default.removeItem(at:folder)}
+        let sheet=Sheet(name:"Clientes ficticios",rows:[[.text("Cliente"),.text("Contacto"),.text("Factura"),.text("Importe")],[.text("Clara Modelo"),.text("cliente@example.invalid"),.text("FACT-001"),.number("125000")]])
+        let original=try XLSX.write(Workbook(sheets:[sheet]))
+        let originalURL=folder.appendingPathComponent("Clientes-original.xlsx")
+        try PrivateFiles.create(original,to:originalURL)
+        let input=try XLSX.read(originalURL).sheets[0]
+        var vault=Vault(name:"Proyecto general sintético")
+        let protected=try TableEngine.protect(input,rules:[ColumnRule(.tokenize,.person),ColumnRule(.tokenize,.email),ColumnRule(.tokenize,.value),ColumnRule()],vault:&vault)
+        let key=VaultCipher.key(), reopened=try VaultCipher.open(VaultCipher.seal(vault,key:key),key:key)
+        let fixture=ReportBatchTests()
+        let protectedURL=folder.appendingPathComponent("Clientes-protegido.xlsx")
+        try PrivateFiles.create(XLSX.write(Workbook(sheets:[protected])),to:protectedURL)
+        let shared=try XLSX.read(protectedURL).sheets[0]
+        let body=fixture.paragraph("Cliente: \(shared.rows[1][1].display). Contacto: \(shared.rows[1][2].display). Factura: \(shared.rows[1][3].display). Importe: 125000.")
+        let reports=folder.appendingPathComponent("Informes-tokenizados")
+        try FileManager.default.createDirectory(at:reports,withIntermediateDirectories:true)
+        try fixture.word(body).write(to:reports.appendingPathComponent("Resumen-cliente.docx"))
+        let plan=try ReportBatch.plan(in:reports)
+        #expect(plan.manifest == nil)
+        let source=try #require(plan.sources.first)
+        let restored=try ReportBatch.prepare(source,in:reports,vault:reopened)
+        #expect(restored.word.body.contains("Clara Modelo"))
+        #expect(restored.word.body.contains("cliente@example.invalid"))
+        #expect(restored.word.body.contains("FACT-001"))
+        #expect(restored.word.unknown.isEmpty)
+        let output=try ReportBatch.newOutput(in:folder,source:reports)
+        let word=try ReportBatch.write(restored,to:output)
+        try ReportPDF.write(restored,docx:word)
+        let pdf=try #require(PDFDocument(url:word.deletingPathExtension().appendingPathExtension("pdf")))
+        #expect(pdf.string?.contains("Clara Modelo") == true)
+        #expect(pdf.string?.contains("FACT-001") == true)
+        #expect(try PrivateFiles.read(originalURL,maximum:16_000_000) == original)
+    }
 }

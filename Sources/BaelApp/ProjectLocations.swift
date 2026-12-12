@@ -49,6 +49,10 @@ struct RecentVault: Codable, Identifiable {
         guard days > 0 else {return []}
         return recent.filter {now.timeIntervalSince($0.opened) >= Double(days)*86400}
     }
+    func forget(_ url: URL) {
+        recent.removeAll {$0.path == url.path}
+        if let data=try? JSONEncoder().encode(recent) {defaults.set(data,forKey:"recentVaultBookmarks")}
+    }
     func forgetHistory() {defaults.removeObject(forKey:"recentVaultBookmarks");recent=[]}
     #if DEBUG
     func useSyntheticRecents(_ records: [RecentVault]) {

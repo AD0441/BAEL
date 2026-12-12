@@ -2,6 +2,27 @@
 
 [English](CHANGELOG.en.md)
 
+## 0.7.0 · 2026-12-11 · build 11 · entrega local
+
+### Añadido
+- Gestión por proyecto: ficha cifrada, fecha de revisión, inventario de archivos y eliminación controlada, consulta/extractos y decisiones verificadas sobre datos, historial técnico limitado.
+- Advertencias visibles de reidentificación por contexto y revisión humana de informes; español e inglés y ayuda nativa.
+- Copia cifrada compatible antes de convertir una bóveda anterior; procedencia de manifiestos preservada al recuperar respaldos.
+
+### Corregido
+- Actualización privada mediante el directorio de reemplazo de macOS: permisos 0600, rechazo de enlaces/carpetas y guardado probado con permiso limitado al archivo.
+- Permiso explícito de la carpeta de bóvedas anteriores para conservar la copia de compatibilidad. Cancelar o elegir otra carpeta cierra la nueva sesión y limpia la vista previa anterior; trasladar una bóveda anterior conserva primero su copia compatible.
+- Contenido nativo restablecido y controles de revisión/guardado visibles al tamaño mínimo, conservando la composición A.
+- Borrar el archivo de bóveda conserva la clave por defecto. Revocarla es una elección global aparte, deshabilitada en formato anterior; la confirmación explica el efecto sobre todas las copias dependientes.
+- Los vacíos y las referencias ya suprimidas no vinculan registros independientes; desbloquear recupera la autorización de carpeta necesaria.
+- Restauración disponible con advertencia si solo falla guardar el historial, incluso al límite de capacidad o con almacenamiento de solo lectura; restricciones y cambios externos siguen bloqueando.
+
+### Seguridad y distribución
+- Restricciones aplicadas a texto, tablas y Word; autenticación nueva para acciones sensibles, revalidación de selecciones y rechazo de cambios ambiguos sobre referencias compartidas.
+- Identidad y hash de archivos antes de eliminar, fallos parciales y borrado de clave comprobado; retirar del inventario no elimina archivos.
+- ZIPFoundation fijado en 0.9.21. Firma configurable y licencia propia incluida en el paquete; Developer ID/notarización y venta aplazados.
+- La aceptación nativa final y la entrega se registran en STATUS/VALIDATION; no es certificación legal ni auditoría independiente integral.
+
 ## 0.6.0 · 2026-12-10 · preliminar
 
 - Implementar el mockup A elegido: documento/tabla central, inspector derecho y barra fija de revisión y guardado.

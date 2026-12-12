@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-12",
+  "version": "0.7.0",
+  "build": "11",
+  "configuration": "Release",
+  "archive": "dist/Bael-0.7.0.zip",
+  "bytes": 1469008,
+  "sha256": "ece3d2acc44181b681ed21cd960b3b84fee96e993db897eee0a4b3e8cc33ed33",
+  "strictSignatureVerifiedAfterExtraction": true,
+  "signing": "ad hoc",
+  "notarized": false,
+  "entitlements": {
+    "com.apple.security.app-sandbox": true,
+    "com.apple.security.files.bookmarks.app-scope": true,
+    "com.apple.security.files.user-selected.read-write": true
+  },
+  "localizationCatalogs": [
+    "BAEL_BaelCore.bundle/Contents/Resources/en.lproj/Localizable.strings",
+    "BAEL_BaelCore.bundle/Contents/Resources/es.lproj/Localizable.strings"
+  ],
+  "licensesBundled": true,
+  "debugClosureHarnessExcluded": true,
+  "systemLibrariesOnly": true,
+  "nativeAcceptance": "Completed synthetic lifecycle in Debug10; final Debug11 safety guards tested; visual base13 plus2 separately identified AppKit supplements approved.",
+  "installed": true,
+  "sourceCommit": "2035497fc5693042be4693621f0c2dc612bf72a1"
+}

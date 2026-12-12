@@ -2,6 +2,27 @@
 
 [Español](CHANGELOG.md)
 
+## 0.7.0 · 2026-12-11 · build 11 · local delivery
+
+### Added
+- Encrypted project treatment declarations and review dates, tracked file inventory and checked deletion, scoped lookup/extracts and data actions, bounded technical history.
+- Context reidentification and human review warnings, Spanish/English and native help.
+- Encrypted compatibility copy before upgrading a legacy vault; manifest provenance retained after recovery.
+
+### Fixed
+- Private file updates use the macOS replacement directory, keep 0600 permissions, reject links/directories and pass the native single-file grant check.
+- Explicit parent-folder authorization for legacy compatibility copies. Cancelling or choosing another folder closes the new session and clears prior prepared data; relocating a legacy vault preserves its compatible copy first.
+- Restored native content and complete review/save controls at minimum window size, preserving composition A.
+- Deleting a vault file keeps its key by default. Revocation is a separate global choice, disabled for earlier-format copies; confirmation explains the effect on every dependent copy.
+- Empty cells and revoked references no longer link independent records; unlocking reacquires the necessary parent-folder authorization.
+- Authorized restoration remains available with a warning if only history persistence fails, including full or read-only storage; restrictions and external changes still block it.
+
+### Security and distribution
+- Restrictions apply to text, tables and Word; fresh authorization for sensitive actions, stale selection checks and rejection of ambiguous shared-reference changes.
+- File identity/hash checks before deletion, partial-failure reporting and checked Keychain removal; unlinking inventory metadata does not delete files.
+- ZIPFoundation pinned to 0.9.21, configurable signing and bundled project license. Developer ID, notarization and commercialization remain deferred.
+- Native acceptance and delivery are recorded in STATUS/VALIDATION. No legal-compliance certification or comprehensive independent security audit.
+
 ## 0.6.0 · 2026-12-10 · preview
 
 - Implement the selected A mockup: central document/table, right inspector and persistent review/save strip.

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11",
+  "repository": "AD0441/BAEL",
+  "commit": "7ff1d49981f3c1d493b34c3f0808b2c71e8d531d",
+  "runID": 48925695017,
+  "url": "https://github.com/AD0441/BAEL/actions/runs/48925695017",
+  "conclusion": "success",
+  "checks": [
+    "localizations and installer",
+    "Debug tests",
+    "Release tests",
+    "Release package and uploaded artifact"
+  ],
+  "optionalTeacherGenerator": "Local E2E enabled and passed; external generator unavailable in GitHub runner.",
+  "finalFollowup": "The next commit changes closure documentation/evidence only. Final merge/tag checks are authoritative on GitHub."
+}

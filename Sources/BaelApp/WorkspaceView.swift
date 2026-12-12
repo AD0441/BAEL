@@ -16,24 +16,32 @@ struct WorkspaceView: View {
                 }.foregroundStyle(Brand.accent).padding(.horizontal,20).padding(.vertical,18)
                 List(selection: Binding<Page?>(get: { model.page }, set: { if let page = $0 { model.page = page } })) {
                     ForEach([Page.project,.protect,.restore,.reports]) { page in navigationRow(page) }
-                    Section {ForEach([Page.vault,.options]) {page in navigationRow(page)}}
+                    Section {ForEach([Page.vault,.management,.options]) {page in navigationRow(page)}}
                 }
-                    .listStyle(.sidebar).disabled(model.busy)
-                Divider(); BrandFooter(compact:true)
-            }.navigationSplitViewColumnWidth(min: 190, ideal: 210, max: 260)
+                    .id(language).listStyle(.sidebar).disabled(model.busy)
+                Divider(); BrandFooter(compact:true).id(language)
+            }.frame(minHeight: 0, maxHeight: .infinity).navigationSplitViewColumnWidth(min: 190, ideal: 210, max: 260)
         } detail: {
             VStack(spacing: 0) {
+                if model.summary?.reviewDue == true {
+                    HStack {
+                        StatusMessage(tone:.caution,text:L10n.text("Ha llegado la fecha de revisión del proyecto. Comprueba si debes conservar, actualizar o eliminar sus datos."))
+                        Button(L10n.text("Revisar ficha")) {model.managementSection = .treatment;model.page = .management}
+                    }.padding(.horizontal,22).padding(.vertical,8)
+                    Divider()
+                }
                 Group {
                     switch model.page {
                     case .project: ProjectView(model: model)
                     case .vault: VaultView(model: model)
                     case .options: OptionsView(model:model)
+                    case .management: if model.unlocked || model.deletionResult != nil {ProjectManagementView(model:model)} else {LockedView(model:model)}
                     case .reports: if model.unlocked || model.reportResult != nil { ReportBatchView(model:model) } else { LockedView(model:model) }
                     case .protect, .restore:
                         if model.unlocked { ProcessingView(model: model) }
                         else { LockedView(model: model) }
                     }
-                }.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }.id(language).frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
                 Divider()
                 HStack(spacing: 10) {
                     if model.busy { ProgressView().controlSize(.small); Button(L10n.text("Cancelar")) { model.cancel() }.controlSize(.small) }
@@ -42,12 +50,11 @@ struct WorkspaceView: View {
                     Spacer()
                     Text(L10n.text("Local · Sin conexión")).font(.caption).foregroundStyle(Brand.secondary)
                 }.padding(.horizontal, 20).padding(.vertical, 10)
-            }.background(Brand.canvas)
+            }.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity).background(Brand.canvas)
         }
         .frame(minWidth: 940, minHeight: 640)
         .tint(Brand.accent)
         .environment(\.locale, Locale(identifier: language))
-        .id(language + "-" + appearance)
         .preferredColorScheme(appearance == "Claro" ? .light : appearance == "Oscuro" ? .dark : nil)
         .navigationTitle("Bael")
         .toolbar {
@@ -92,6 +99,7 @@ private struct ProjectView: View {
                             Image(systemName:"lock.open").foregroundStyle(Brand.accent)
                             VStack(alignment:.leading,spacing:4) {Text(summary.name).font(.headline);Text(L10n.text("Bóveda abierta")).font(.caption).foregroundStyle(Brand.secondary)}
                             Spacer()
+                            Button(L10n.text("Gestionar")) {model.page = .management}
                             Button(L10n.text("Continuar")) {model.page = .protect}
                         }
                     }
@@ -174,8 +182,8 @@ struct ProcessingView: View {
                         .background(Color(nsColor: .textBackgroundColor).opacity(0.65))
                 }
             }.clipped()
+            deliveryBar
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { deliveryBar }
         .disabled(model.busy)
         .onChange(of: model.kind) { _, _ in model.invalidate() }
         .onAppear { inputExpanded = !model.hasOutput }
@@ -237,6 +245,8 @@ struct ProcessingView: View {
     private var deliveryBar: some View {
         VStack(alignment: .leading, spacing: 12) {
             if model.hasOutput {
+                if restoring && model.restorationHistoryWarning {StatusMessage(tone:.caution,text:L10n.text("Los datos se restauraron, pero no se pudo guardar el historial. La bóveda no cambió. Revisa su capacidad y permisos; este resultado no tiene una operación registrada."))}
+                StatusMessage(tone:.caution,text:restoring ? ReviewWarnings.human : ReviewWarnings.context)
                 HStack(spacing: 8) {
                     Toggle(L10n.text("He revisado el resultado y las incidencias"), isOn: $model.reviewed).toggleStyle(.checkbox)
                     HelpButton(topic: .review, selection: $model.helpTopic)
@@ -472,6 +482,7 @@ private struct BackupKeyView: View {
         VStack(alignment: .leading, spacing: 18) {
             Label(L10n.text("Guarda tu clave de recuperación"), systemImage: "key").font(.title2).bold()
             Text(L10n.text("Esta clave abre el respaldo que acabas de guardar. Consérvala en un gestor de contraseñas, separada del archivo. Bael no puede recuperarla si la pierdes."))
+            if let warning=model.backupWarning {StatusMessage(tone:.caution,text:L10n.text(warning))}
             Text(model.backupKey ?? "").font(.system(.body, design: .monospaced)).textSelection(.enabled).padding(14).frame(maxWidth: .infinity).background(Color(nsColor: .textBackgroundColor))
             Toggle(L10n.text("He guardado esta clave por separado"), isOn: $saved)
             HStack { Spacer(); Button(L10n.text("Cerrar")) { model.backupKey = nil }.disabled(!saved) }

@@ -1,0 +1,14 @@
+{
+  "checks" : {
+    "createdWithSavePanelFileGrant" : true,
+    "fileBookmarkSaved" : true,
+    "protectedAndCommittedWithFileOnlyGrant" : true,
+    "protectedFileSavedAndInventoried" : true,
+    "siblingWriteDenied" : true,
+    "success" : true
+  },
+  "credentialsRecorded" : false,
+  "phase" : "create",
+  "step" : "complete",
+  "synthetic" : true
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "capture" : "context-review-es-light",
+    "missing" : [
+
+    ],
+    "passed" : true
+  },
+  {
+    "capture" : "context-review-en-minimum-dark",
+    "missing" : [
+
+    ],
+    "passed" : true
+  },
+  {
+    "capture" : "human-review-en-dark",
+    "missing" : [
+
+    ],
+    "passed" : true
+  },
+  {
+    "capture" : "history-warning-en-minimum-dark",
+    "missing" : [
+
+    ],
+    "passed" : true
+  },
+  {
+    "capture" : "batch-human-review-es-minimum",
+    "missing" : [
+
+    ],
+    "passed" : true
+  }
+]

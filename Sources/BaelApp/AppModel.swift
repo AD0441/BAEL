@@ -11,9 +11,9 @@ struct EditableRule: Identifiable {
     var rule: ColumnRule
 }
 enum Page: String, CaseIterable, Identifiable {
-    case project = "Proyecto", protect = "Proteger", restore = "Restaurar", vault = "Bóveda", reports = "Informes", options = "Opciones"
+    case project = "Proyecto", protect = "Proteger", restore = "Restaurar", vault = "Bóveda", reports = "Informes", management = "Gestión", options = "Opciones"
     var id: String { rawValue }
-    var symbol: String { switch self { case .project: "folder"; case .protect: "shield.lefthalf.filled"; case .restore: "arrow.uturn.backward"; case .vault: "lock"; case .reports: "doc.on.doc"; case .options: "gearshape" } }
+    var symbol: String { switch self { case .project: "folder"; case .protect: "shield.lefthalf.filled"; case .restore: "arrow.uturn.backward"; case .vault: "lock"; case .reports: "doc.on.doc"; case .management: "checklist"; case .options: "gearshape" } }
 }
 enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel = "Excel"; var id: String { rawValue } }
 
@@ -32,6 +32,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     var columns: [EditableRule] = []
     var categories = Set(TokenCategory.allCases)
     var outputText: String?
+    var restorationHistoryWarning=false
     var outputSheet: Sheet?
     var protectedExport: ProtectedExport?
     var treatmentReceipt: TreatmentReceipt?
@@ -54,21 +55,37 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     var showStoredProjects = false
     var storedProjects: [ProjectSummary] = []
     var backupKey: String?
+    var backupWarning: LocalizedMessage?
     var reviewed = false
     var activeSource: URL?
     let locations: ProjectLocations
     let security: SecurityPreferences
     private let authorization: DeviceAuthorization
+    // Deterministic picker seam, never a preference or a substitute for a macOS grant.
+    private let legacyFolderPicker: (@MainActor (ProjectSummary) -> URL?)?
     private var lastActivity = ProcessInfo.processInfo.systemUptime
     private var pendingLock: Task<Void,Never>?
     private var lockStatus: LocalizedMessage?
-    init(locations: ProjectLocations = ProjectLocations(), security: SecurityPreferences = SecurityPreferences(), authorization: DeviceAuthorization = DeviceAuthorization()) {
-        self.locations=locations;self.security=security;self.authorization=authorization
+    init(locations: ProjectLocations = ProjectLocations(), security: SecurityPreferences = SecurityPreferences(), authorization: DeviceAuthorization = DeviceAuthorization(), legacyFolderPicker: (@MainActor (ProjectSummary) -> URL?)? = nil) {
+        self.locations=locations;self.security=security;self.authorization=authorization;self.legacyFolderPicker=legacyFolderPicker
     }
     let service = Workspace()
     private var task: Task<Void, Never>?
-    private var lockedURL: URL?
-    private var revision = 0
+    var lockedURL: URL?
+    var projectManagement: ProjectManagement?
+    var treatmentDraft=TreatmentFile()
+    var managementSection=ManagementSection.treatment
+    var artifactStates: [UUID: ManagedFileState] = [:]
+    var selectedArtifacts: Set<UUID> = []
+    var deleteVault=false
+    var revokeSharedKey=false
+    var deletionResult: DeletionResult?
+    var dataQuery=""
+    var dataMatches: [DataMatch] = []
+    var selectedMatch: DataMatch?
+    var correctedValue=""
+    var sharedUsesConfirmed=false
+    var revision = 0
     var canDeliver: Bool { reviewed && (page != .protect || protectedExport != nil) }
     var appVersion: String { Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "development" }
     var hasOutput: Bool { outputText != nil || outputSheet != nil }
@@ -116,11 +133,13 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         noteActivity()
     }
     func invalidate() {
-        revision += 1; protectedExport = nil; treatmentReceipt = nil; deliveredURL = nil; outputText = nil; outputSheet = nil; reviewed = false; issues = []
+        revision += 1; restorationHistoryWarning=false; protectedExport = nil; treatmentReceipt = nil; deliveredURL = nil; outputText = nil; outputSheet = nil; reviewed = false; issues = []
     }
     func clearSensitive() {
+        projectManagement=nil;treatmentDraft=TreatmentFile();artifactStates=[:];selectedArtifacts=[];deleteVault=false;revokeSharedKey=false;deletionResult=nil
+        dataQuery="";dataMatches=[];selectedMatch=nil;correctedValue="";sharedUsesConfirmed=false
         reportFolder = nil; reportPlan = nil; reportResult = nil; reportConsent = false
-        storedProjects = []; input = ""; rules = []; newValue = ""; workbook = nil; columns = []; selectedSheet = ""; activeSource = nil; recoveryKey = ""; backupKey = nil; invalidate()
+        storedProjects = []; input = ""; rules = []; newValue = ""; workbook = nil; columns = []; selectedSheet = ""; activeSource = nil; recoveryKey = ""; backupKey = nil; backupWarning=nil; invalidate()
     }
     private func vaultSaveURL(name: String, directory: URL? = nil) -> URL? {
         let panel = NSSavePanel(); panel.title = L10n.text("Guardar bóveda del proyecto")
@@ -152,9 +171,32 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     func openProject(at url: URL) {
         run {
             let summary = try await self.service.open(url); try Task.checkCancellation()
+            do {try await self.authorizeLegacyMigrationIfNeeded(summary)}
+            catch {
+                // The actor already opened the new vault; never leave an older project in the UI.
+                await self.service.lock();self.summary=nil;self.lockedURL=nil;self.clearSensitive();self.page = .vault
+                throw error
+            }
             self.clearSensitive(); self.storedProjects = []; self.showStoredProjects = false; self.summary = summary; self.noteActivity(); self.lockStatus=nil; self.lockedURL = summary.url; self.page = .restore
             self.remember(summary.url); self.status = "Bóveda abierta. Abre el documento con tokens en Restaurar, o cambia a Proteger para preparar otros datos."
         }
+    }
+    func authorizeLegacyMigrationIfNeeded(_ summary: ProjectSummary) async throws {
+        guard summary.requiresUpgrade else {return}
+        let selected:URL?
+        if let legacyFolderPicker {selected=legacyFolderPicker(summary)}
+        else {
+            let panel=NSOpenPanel()
+            panel.title=L10n.text("Conservar una copia antes de actualizar")
+            panel.message=L10n.text("Esta bóveda se creó con una versión anterior. Elige la carpeta que la contiene para conservar una copia cifrada antes del primer guardado. Abrirla no cambia su formato. Si cancelas, la bóveda quedará cerrada.")
+            panel.prompt=L10n.text("Autorizar carpeta")
+            panel.directoryURL=summary.url.deletingLastPathComponent()
+            panel.canChooseFiles=false;panel.canChooseDirectories=true;panel.canCreateDirectories=false
+            selected=panel.runModal() == .OK ? panel.url : nil
+        }
+        guard let directory=selected else {throw CancellationError()}
+        try await service.authorizeLegacyMigration(in:directory)
+        try Task.checkCancellation()
     }
     func openRecent(_ record: RecentVault) {
         do { openProject(at:try locations.resolve(record)) }
@@ -194,7 +236,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     }
     func unlock() {
         guard let url = lockedURL else { openProject(); return }
-        run { let summary = try await self.service.open(url); try Task.checkCancellation(); self.summary = summary; self.noteActivity(); self.lockStatus=nil; self.remember(summary.url); self.status = "Bóveda desbloqueada." }
+        openProject(at:url)
     }
     func lock(message: LocalizedMessage = "Bóveda bloqueada.") {
         authorization.cancel();task?.cancel();lockStatus=message
@@ -258,7 +300,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
                 if restoring {
                     let result = try await self.service.restoreText(input, categories: categories); try Task.checkCancellation()
                     guard currentRevision == self.revision else { return }
-                    self.outputText = result.text; self.issues = result.unknown
+                    self.outputText = result.text; self.issues = result.unknown; self.restorationHistoryWarning = !result.historyRecorded
                     self.status = "\(result.restored) referencias restauradas · \(result.unknown.count) incidencias."
                 } else {
                     let result = try await self.service.protectText(input, rules: rules); try Task.checkCancellation()
@@ -271,7 +313,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
                 if restoring {
                     let result = try await self.service.restoreSheet(sheet, categories: categories, date1904: date1904); try Task.checkCancellation()
                     guard currentRevision == self.revision else { return }
-                    self.outputSheet = result.sheet; self.issues = result.issues; self.status = "Tabla restaurada. Revisa las incidencias antes de exportar."
+                    self.outputSheet = result.sheet; self.issues = result.issues; self.restorationHistoryWarning = !result.historyRecorded; self.status = "Tabla restaurada. Revisa las incidencias antes de exportar."
                 } else {
                     let result = try await self.service.protectSheet(sheet, rules: columns.map(\.rule), date1904: date1904); try Task.checkCancellation()
                     guard currentRevision == self.revision else { return }
@@ -292,6 +334,7 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         guard ![activeSource, summary?.url].compactMap({$0}).contains(where: { $0.resolvingSymlinksInPath().standardizedFileURL == url.resolvingSymlinksInPath().standardizedFileURL }), url.pathExtension.lowercased() != "bael" else { error = "Elige un archivo nuevo para conservar el original."; return }
         guard hasOutput, canDeliver, unlocked else {return}
         let sheet = outputSheet, text = outputText, date = outputDate1904, prepared = page == .protect ? protectedExport : nil
+        treatmentReceipt=nil;deliveredURL=nil
         run {
             let scope = url.startAccessingSecurityScopedResource(); defer { if scope { url.stopAccessingSecurityScopedResource() } }
             if let prepared {
@@ -304,12 +347,16 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     }
     func copyOutput() {
         guard canDeliver, let outputText else { return }
+        treatmentReceipt=nil;deliveredURL=nil
         NSPasteboard.general.clearContents()
         guard NSPasteboard.general.setString(outputText, forType:.string) else { error = "No se pudo copiar el resultado. Vuelve a intentarlo."; return }
         if page == .protect, let protectedExport {
             treatmentReceipt = protectedExport.receipt(delivery:.clipboardUTF8,appVersion:appVersion); deliveredURL = nil
         }
-        status = "Resultado copiado al portapapeles por tu acción."
+        run {
+            try await self.service.recordClipboardDelivery()
+            self.status = "Resultado copiado al portapapeles por tu acción."
+        }
     }
     func exportTreatmentReceipt() {
         guard let receipt = treatmentReceipt else { return }
@@ -342,13 +389,18 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
     func createBackup(at url: URL) {
         guard unlocked else {return}
         let expected=revision
-        backupKey=nil
+        backupKey=nil;backupWarning=nil
         guard ![activeSource,summary?.url].compactMap({$0}).contains(where:{$0.resolvingSymlinksInPath().standardizedFileURL == url.resolvingSymlinksInPath().standardizedFileURL}) else {error = "Elige un archivo nuevo para conservar el original.";return}
         run {
             try await self.authorizeSensitiveAction("Crear un respaldo recuperable de Bael y mostrar su clave.",revision:expected)
             let access=ScopedFileAccess(url);defer {withExtendedLifetime(access){}}
-            let key = try await self.service.backup(to:url);try Task.checkCancellation()
-            self.backupKey=key;self.status = "Respaldo cifrado guardado. Conserva la clave por separado."
+            let delivery = try await self.service.portableBackup(to:url);try Task.checkCancellation()
+            self.backupKey=delivery.recoveryKey
+            if delivery.inventoryUpdated {self.status = "Respaldo cifrado guardado. Conserva la clave por separado."}
+            else {
+                self.backupWarning="El respaldo se guardó y verificó, pero su inventario e historial no se actualizaron. Conserva esta clave por separado y reabre el proyecto antes de continuar."
+                self.status="Respaldo recuperable guardado sin registrar. Revisa el proyecto y conserva su clave."
+            }
         }
     }
     func recover() {
@@ -423,20 +475,22 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
                     } else {
                         let destination = try ReportBatch.write(prepared,to:output)
                         outcome.file = prepared.relativeOutput; outcome.state = .restored; outcome.message = "Word restaurado."
+                        try await self.service.registerArtifact(destination,kind:.report)
                         if pdf {
-                            do { try ReportPDF.write(prepared,docx:destination); outcome.pdf = true; outcome.message = "Word y PDF restaurados. Revisa la composición del PDF." }
+                            do { try ReportPDF.write(prepared,docx:destination); outcome.pdf = true; try await self.service.registerArtifact(destination.deletingPathExtension().appendingPathExtension("pdf"),kind:.report); outcome.message = "Word y PDF restaurados. Revisa la composición del PDF." }
                             catch is CancellationError { result.cancelled = true }
                             catch { outcome.state = .pdfFailed; outcome.message = (error as? BaelError)?.message.rendered(language:"es") ?? "No se pudo crear el PDF. El Word restaurado se conserva." }
                         }
                     }
                 } catch is CancellationError { result.cancelled = true; break }
-                catch { outcome.message = (error as? BaelError)?.message.rendered(language:"es") ?? outcome.message }
+                catch { outcome.state = .invalid; outcome.message = (error as? BaelError)?.message.rendered(language:"es") ?? outcome.message }
                 result.reports.append(outcome)
                 self.reportResult = result
                 await Task.yield()
             }
             if Task.isCancelled { result.cancelled = true }
             try ReportBatch.saveSummary(result)
+            try await self.service.registerArtifact(output.appendingPathComponent("bael-summary.json"),kind:.technicalRecord)
             self.reportResult = result
             self.status = "Lote terminado. Revisa el resumen y los documentos restaurados."
         }
@@ -445,8 +499,8 @@ enum InputKind: String, CaseIterable, Identifiable { case text = "Texto", excel 
         if let output = reportResult?.output { NSWorkspace.shared.open(output) }
     }
     func demo() {
-        input = "La estudiante Alicia Ejemplo (alicia@example.invalid, RUT 11.111.111-1) tiene promedio 4,2 y asistencia del 65%.\n\nBruno Prueba tiene promedio 6,1 y asistencia del 95%."
-        rules = [TextRule("Alicia Ejemplo", .person), TextRule("Bruno Prueba", .person)] + TokenEngine.suggestions(in: input)
+        input = L10n.text("Clara Modelo (clara@example.invalid), cliente ficticia de Bruma Comercial, tiene el pedido FICT-001 por $125.000.\n\nTomás Ejemplo (tomas@example.invalid) es un proveedor ficticio con el código PROV-002.")
+        rules = [TextRule("Clara Modelo", .person), TextRule("Tomás Ejemplo", .person), TextRule("Bruma Comercial", .organization), TextRule("FICT-001", .value), TextRule("PROV-002", .value)] + TokenEngine.suggestions(in: input)
         kind = .text; page = .protect; invalidate(); status = "Datos ficticios para explorar el recorrido."
     }
     func prepareFixture() async {

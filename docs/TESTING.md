@@ -56,3 +56,11 @@ Para evitar bloqueos de caché en carpetas sincronizadas, `BAEL_SCRATCH_PATH=/pr
 SessionSecurityTests añade diez pruebas significativas: autorización nueva, rechazo/cancelación/sistema no disponible, éxito tardío tras bloqueo, entrada cambiada durante autorización, límite de inactividad y orden del actor, una autorización por lote sin carpeta si se rechaza, respaldo protegido, preferencias persistentes, fecha de reapertura y olvido de metadatos sin borrar el archivo. Total 76 pruebas/20 suites. El generador E2E se habilita mediante BAEL_E2E_PYTHON y BAEL_E2E_GENERATOR.
 
 VisualCapture prepara únicamente datos comerciales ficticios y captura A en claro/oscuro, ancho normal/mínimo, estados de error/precaución/check y ayuda nativa. Es evidencia visual, no automatización exhaustiva de clics, teclado o VoiceOver. El resumen de lote del arnés es un estado sintético tipado; la funcionalidad de restauración se comprueba aparte en las suites.
+
+## Gestión general por proyecto · 0.7.0
+
+`ManagementPersistenceTests`, `DataRightsTests`, `ManagedFilesTests`, `ProjectOperationsTests` y `ManagementAuthorizationTests` verifican lectura/migración de bóvedas, límites cifrados, selección compartida, rectificación/bloqueo/supresión, enlaces o sustitución de archivos, extractos limitados, copia de compatibilidad, respaldo recuperable ante fallo del inventario y autorización fresca. No simulan un borrado físico ni una transacción frente a otros procesos adversarios.
+
+`AIWordBatchTests.generalCustomerWorkbookRestoresWordWithoutAcademicIdentifiersOrManifest` parte de un Excel sintético de clientes, escribe/reabre el Excel protegido, reabre la bóveda cifrada, restaura Word sin manifiesto y genera/verifica PDF. Conserva los bytes del Excel original. No necesita RUT, NRC, periodo ni ejecutar una IA externa. La prueba docente habilitada por variables de entorno es una integración opcional distinta.
+
+Las suites no demuestran permisos obtenidos con selectores nativos ni accesibilidad integral. El arnés Debug `--capture-closure` prepara estados sintéticos de las cinco secciones de Gestión y las dos alertas; capturas con escritorio bloqueado o en blanco no cierran la aceptación nativa. La evidencia vigente y sus pendientes están en [VALIDATION.md](VALIDATION.md).

@@ -7,7 +7,13 @@ import AppKit
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     private static func makeModel() -> AppModel {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains(where: { ["--capture-ui","--verify-report-batch","--capture-inspection","--verify-inspection","--capture-session-security","--verify-session-security","--capture-visual","--capture-options-only"].contains($0) }), let defaults = UserDefaults(suiteName:"BaelUICapture") {
+        if ProcessInfo.processInfo.arguments.contains(where:{$0.hasPrefix("--verify-native-closure-")}),let defaults=UserDefaults(suiteName:"BaelNativeClosure") {
+            return AppModel(locations:ProjectLocations(defaults:defaults),security:SecurityPreferences(defaults:defaults))
+        }
+        if ProcessInfo.processInfo.arguments.contains("--validation-ui"), let defaults=UserDefaults(suiteName:"BaelNativeValidation") {
+            return AppModel(locations:ProjectLocations(defaults:defaults),security:SecurityPreferences(defaults:defaults))
+        }
+        if ProcessInfo.processInfo.arguments.contains(where: { ["--capture-closure","--capture-ui","--verify-report-batch","--capture-inspection","--verify-inspection","--capture-session-security","--verify-session-security","--capture-visual","--capture-options-only"].contains($0) }), let defaults = UserDefaults(suiteName:"BaelUICapture") {
             defaults.removePersistentDomain(forName:"BaelUICapture")
             return AppModel(locations:ProjectLocations(defaults:defaults),security:SecurityPreferences(defaults:defaults))
         }
@@ -24,7 +30,9 @@ import AppKit
                 .task {
                     delegate.startSessionMonitor(model)
                     #if DEBUG
-                    if ProcessInfo.processInfo.arguments.contains("--capture-options-only") { await VisualCapture.optionsOnly(model) }
+                    if let command=ProcessInfo.processInfo.arguments.first(where:{$0.hasPrefix("--verify-native-closure-")}) {await NativeClosureCheck.run(model,phase:String(command.dropFirst("--verify-native-closure-".count)))}
+                    else if ProcessInfo.processInfo.arguments.contains("--capture-closure") {await ClosureCapture.run(model)}
+                    else if ProcessInfo.processInfo.arguments.contains("--capture-options-only") { await VisualCapture.optionsOnly(model) }
                     else if ProcessInfo.processInfo.arguments.contains("--capture-visual") { await VisualCapture.run(model) }
                     else if ProcessInfo.processInfo.arguments.contains("--capture-session-security") { await SecurityCapture.run(model) }
                     else if ProcessInfo.processInfo.arguments.contains("--verify-session-security") { await SecurityCapture.run(model,verifySystem:true) }

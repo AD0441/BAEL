@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "version": "0.7.0",
+  "build": "11",
+  "binarySHA256": "9350aacb241f158df357ac87170176fdf13a28a5ba21a93e5c46ecedce98483e",
+  "synthetic": true,
+  "captureMethod": "AppKit native view content",
+  "reason": "macOS session locked; prior WindowServer controls exist for unchanged layout. This supplement reviews file/key choices."
+}

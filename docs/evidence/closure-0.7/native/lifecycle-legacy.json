@@ -1,0 +1,12 @@
+{
+  "checks" : {
+    "legacyCopyExactAndConvertedMappingsRestorable" : true,
+    "legacyFixtureCopyAndKeyRemoved" : true,
+    "nativeFolderGrantDidNotModifyLegacyVault" : true,
+    "success" : true
+  },
+  "credentialsRecorded" : false,
+  "phase" : "legacy",
+  "step" : "complete",
+  "synthetic" : true
+}

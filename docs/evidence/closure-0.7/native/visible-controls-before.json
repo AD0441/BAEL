@@ -1,0 +1,42 @@
+[
+  {
+    "capture" : "context-review-es-light",
+    "missing" : [
+      "proteger datos",
+      "seudonimizado",
+      "he revisado",
+      "guardar resultado"
+    ],
+    "passed" : false
+  },
+  {
+    "capture" : "context-review-en-minimum-dark",
+    "missing" : [
+      "protect data",
+      "pseudonymized",
+      "i have reviewed",
+      "save result"
+    ],
+    "passed" : false
+  },
+  {
+    "capture" : "human-review-en-dark",
+    "missing" : [
+      "restore data",
+      "review reports",
+      "i have reviewed",
+      "save result"
+    ],
+    "passed" : false
+  },
+  {
+    "capture" : "batch-human-review-es-minimum",
+    "missing" : [
+      "restaurar informes",
+      "revisa los informes",
+      "confirmo que la carpeta",
+      "restaurar lote"
+    ],
+    "passed" : false
+  }
+]

@@ -1,4 +1,34 @@
-# Bael · estado de 0.6.0
+# Bael · cierre técnico local 0.7.0
+
+0.7.0/build 11 instalada y abierta desde Aplicaciones. Se conservaron y comprobaron los respaldos 0.6.0/build 7 y 0.7.0/build 11. El código final revisado es `2035497fc5693042be4693621f0c2dc612bf72a1`; la integración y etiqueta de entrega se registran en [PR1](https://github.com/AD0441/BAEL/pull/1) y [v0.7.0](https://github.com/AD0441/BAEL/tree/v0.7.0).
+
+## Resultado
+
+Bael es de uso general: clientes, proveedores, personal, investigación y docencia son ejemplos. La restauración de una carpeta Word no requiere RUT, NRC, periodo ni manifiesto. El generador docente es una integración externa opcional.
+
+Los seis frentes están implementados: ficha cifrada y conservación; inventario y eliminación comprobada; revisión antes de compartir y después de restaurar; consulta exacta, extractos, rectificación, bloqueo y supresión por proyecto; historial técnico cifrado y acotado; compatibilidad y recuperación. Conserva diseño A, identidad, Ko-fi, ES/EN y Claro/Oscuro/Sistema. [Guía de gestión](PROJECT_MANAGEMENT.md) · [alcance institucional](INSTITUTIONAL_READINESS.md).
+
+La eliminación del archivo de bóveda conserva su clave por defecto. Revocar la clave compartida es otra elección explícita que afecta a todas las copias dependientes; permanece deshabilitada para formato v1. Las copias convertidas tampoco revocan la clave por defecto. Los respaldos portátiles de clave independiente se tratan por separado.
+
+## Comprobaciones completadas
+
+103 pruebas en 27 suites pasan en Debug y Release, incluido el generador docente real opcional con datos sintéticos. El recorrido general comprueba Excel original → Excel protegido guardado/reabierto → bóveda cifrada reabierta → Word y PDF restaurados, con el original intacto. Catálogos: 678 mensajes ES/EN y placeholders equivalentes. [Evidencia](VALIDATION.md).
+
+La ventana vacía confirmada por el usuario quedó reparada: Label nativo para avisos y columnas que ceden altura. El ciclo nativo sintético pasó con paneles reales, permiso de archivo único, reapertura entre procesos, restauración autorizada por el sistema, respaldo/recuperación, eliminación y copia de compatibilidad antigua. La cancelación inicial fue seguida por reanudación y autorización expresas; no es un bloqueo vigente.
+
+La revisión visual fresca aprobó los estados aportados y los dos suplementos de selección archivo/clave. La revisión interna de código aprobó el commit indicado. Ninguna de ellas constituye auditoría independiente integral. [Dictamen visual](CLOSURE_DESIGN_REVIEW.md) · [revisión de código](CLOSURE_CODE_REVIEW.md).
+
+El [CI de entrega](https://github.com/AD0441/BAEL/actions/runs/48925695017) pasó catálogos/instalador, Debug, Release y paquete; el [registro](evidence/closure-0.7/ci.json) fija el commit comprobado. Los checks de PR1 reflejan la comprobación posterior de su cierre documental.
+
+## Límites y etapa comercial
+
+El recorrido completo de foco/VoiceOver y la ejecución directa en macOS 14 no están acreditados. Se comprobó M1/macOS 27.3. Los suplementos finales de archivo/clave son bitmaps AppKit de contenido, distintos de las capturas WindowServer previas; no prueban interacción física.
+
+Apple Developer, Developer ID, notarización/stapling, validación en otro Mac y condiciones de venta siguen aplazados por decisión del usuario. Bael ayuda a gestionar controles como herramienta; no certifica cumplimiento jurídico, anonimato ni las decisiones de la organización. [Límites](LIMITATIONS.md).
+
+---
+
+## Registro histórico de 0.6.0 y anteriores
 
 2026-12-10 · build 7 · preliminar. Estado vigente en el apartado 0.6.0; las cifras de apartados anteriores son históricas.
 
